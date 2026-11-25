@@ -28,7 +28,7 @@
   "hero": {
     "file": "header.png",
     "webp": "header.webp",
-    "alt": "The order is in NetSuite. Order-to-cash still isn't working."
+    "alt": "NetSuite order-to-cash integration issues: the order synced, so why is order-to-cash still broken?"
   },
   "ogImage": "header.png",
   "diagrams": {
