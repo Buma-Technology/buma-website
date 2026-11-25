@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="1000" height="360" fill="#F4F4F2"/>
+<text x="20" y="36" font-size="13" letter-spacing="2" fill="#666">THE FULL RECORD CHAIN · FORWARD AND REVERSE</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#21203F"/></marker></defs>
+<g font-size="14" fill="#21203F" text-anchor="middle">
+<g id="fw">
+<rect x="20" y="70" width="135" height="56" fill="#21203F"/><text x="87" y="103" fill="#fff">Sales order</text>
+<rect x="185" y="70" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2"/><text x="252" y="95">Release to 3PL</text><text x="252" y="113" font-size="12" fill="#666">940 / API / file</text>
+<rect x="350" y="70" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2"/><text x="417" y="95">Item fulfillment</text><text x="417" y="113" font-size="12" fill="#666">945 + tracking</text>
+<rect x="515" y="70" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2"/><text x="582" y="95">Invoice /</text><text x="582" y="113">cash sale</text>
+<rect x="680" y="70" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2"/><text x="747" y="95">Deposit /</text><text x="747" y="113">payment applied</text>
+<rect x="845" y="70" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2"/><text x="912" y="95">Payout</text><text x="912" y="113">reconciled</text>
+</g>
+<g stroke="#21203F" stroke-width="2"><line x1="155" y1="98" x2="181" y2="98" marker-end="url(#a)"/><line x1="320" y1="98" x2="346" y2="98" marker-end="url(#a)"/><line x1="485" y1="98" x2="511" y2="98" marker-end="url(#a)"/><line x1="650" y1="98" x2="676" y2="98" marker-end="url(#a)"/><line x1="815" y1="98" x2="841" y2="98" marker-end="url(#a)"/></g>
+<text x="20" y="214" text-anchor="start" font-size="12" letter-spacing="2" fill="#666">REVERSE PATH</text><text x="20" y="232" text-anchor="start" font-size="11" fill="#888">often unbuilt</text>
+<rect x="185" y="190" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2" stroke-dasharray="6 5"/><text x="252" y="215">Cancel after</text><text x="252" y="233">release</text>
+<rect x="350" y="190" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2" stroke-dasharray="6 5"/><text x="417" y="215">Return</text><text x="417" y="233">authorization</text>
+<rect x="515" y="190" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2" stroke-dasharray="6 5"/><text x="582" y="215">Item receipt</text><text x="582" y="233" font-size="12" fill="#666">stock back</text>
+<rect x="680" y="190" width="135" height="56" fill="#fff" stroke="#21203F" stroke-width="2" stroke-dasharray="6 5"/><text x="747" y="215">Credit memo /</text><text x="747" y="233">cash refund</text>
+<g stroke="#21203F" stroke-width="1.5" stroke-dasharray="4 4"><line x1="252" y1="126" x2="252" y2="186"/><line x1="417" y1="126" x2="417" y2="186"/><line x1="485" y1="218" x2="511" y2="218"/><line x1="650" y1="218" x2="676" y2="218"/></g>
+<rect x="20" y="290" width="960" height="44" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+<text x="500" y="318">Every box needs: a NetSuite record · a defined failure behavior · a named owner</text>
+</g></svg>
