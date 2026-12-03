@@ -1,0 +1,321 @@
+{
+  "sample": false,
+  "slug": "celigo-shopify-order-import-failures",
+  "canonical": "https://bumatechnology.com/blog/celigo-shopify-order-import-failures/",
+  "kicker": "Shopify order sync teardown",
+  "title": "Shopify to NetSuite Order Sync: 7 Celigo Import Failures",
+  "h1": "Shopify to NetSuite order sync: the order landed, so why doesn't it match Shopify?",
+  "description": "Shopify orders landing in NetSuite with wrong totals, missing lines or duplicate customers: seven places the Celigo import breaks, and the fix for each.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "readingTime": "8 min read",
+  "audience": "For ecommerce ops leads, NetSuite admins and finance teams running Shopify on Celigo",
+  "source": "GTM final copy (blog post 2, v2, 2026-12-03) from blog-post-2/post.html. Draft, not published.",
+  "assetSource": "tools/blog/content/celigo-shopify-order-import-failures",
+  "author": {
+    "name": "Buma Technology",
+    "url": "https://bumatechnology.com/about",
+    "line": "By the Buma Technology integration team",
+    "role": "For ecommerce ops leads, NetSuite admins and finance teams running Shopify on Celigo",
+    "person": "",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "summary": {
+    "label": "The short answer",
+    "text": "With Shopify to NetSuite order sync, the order usually arrives. The problem is in the details: the customer, lines, discounts, tax, shipping or payments don't match what Shopify shows. You fix it by setting one external ID for every Shopify order, deciding which system owns each field, carrying Shopify's tax and discount amounts instead of letting NetSuite recalculate them, and syncing edits, fulfillments and refunds back through the same keys."
+  },
+  "hero": {
+    "file": "header.png",
+    "webp": "header.webp",
+    "alt": "Shopify to NetSuite order sync: the order landed, so why doesn't it match Shopify?"
+  },
+  "ogImage": "header.png",
+  "diagrams": {
+    "flow": {
+      "svg": "diagram.svg",
+      "alt": "Shopify order passing through a Celigo flow into a NetSuite sales order, with a break between them caused by totals off, missing or extra lines, wrong customer, unmatched money or stale status",
+      "caption": "The order lands in NetSuite. The question is whether it matches Shopify.",
+      "width": 1000,
+      "height": 340
+    },
+    "chain": {
+      "svg": "diagram2.svg",
+      "alt": "Shopify to NetSuite order import steps: trigger, external ID, customer, lines and money, followed by order edits, item fulfillment and the return path back to Shopify",
+      "caption": "The import steps, then what happens after the order lands. Dashed boxes are the paths most teams never built.",
+      "width": 1000,
+      "height": 420
+    }
+  },
+  "about": [
+    "Shopify",
+    "NetSuite",
+    "Celigo",
+    "Order sync"
+  ],
+  "sections": [
+    {
+      "id": "what-shopify-order-sync-means",
+      "heading": "What does \"Shopify order sync\" actually mean?",
+      "type": "prose",
+      "paragraphs": [
+        "Our [order-to-cash teardown](/blog/netsuite-order-to-cash-failure-points) covers what happens after the order lands: the 3PL release, fulfillment, invoicing and close. This post is about the import itself, and the changes that follow it.",
+        "Some orders never arrive, because the import trigger excludes their financial status or the flow errors. A Shopify order isn't one record on Shopify's side either. It carries line items, discounts, tax lines, shipping lines, payment transactions, fulfillments, and sometimes later edits and refunds. Each piece maps to something in NetSuite, and the Celigo order flow has to get each one right."
+      ],
+      "diagram": "flow"
+    },
+    {
+      "id": "seven-places",
+      "heading": "The seven places Shopify orders go wrong in NetSuite",
+      "type": "prose",
+      "diagram": "chain",
+      "diagramPlacement": "after-heading",
+      "subsections": [
+        {
+          "id": "trigger",
+          "heading": "1. The trigger: which Shopify orders get imported, and when",
+          "paragraphs": [
+            "Shopify orders carry a financial status (pending, authorized, paid, partially paid, refunded). The Celigo Shopify integration app lets you choose the import trigger, and separately whether pending-payment orders sync. Too loose, and authorized-but-not-captured orders land before anyone has been paid. Too tight, and B2B or cash-on-delivery orders sitting in pending never arrive.",
+            "Shopify POS orders become cash sales by default in the integration app, while \"buy in-store, ship to customer\" orders can be routed to sales orders. Decide that on purpose, or reporting gets messy."
+          ],
+          "fix": "Write down the trigger per order type (online paid, authorized, pending or manual payment, POS) and the NetSuite record type each one becomes. Then add a saved search of Shopify orders that should be in NetSuite and aren't."
+        },
+        {
+          "id": "external-ids",
+          "heading": "2. External IDs and duplicates",
+          "paragraphs": [
+            "Every Shopify order needs one stable key in NetSuite: the Shopify order ID, stored as the NetSuite external ID, not the order name (like #1042) people read. If you run more than one Shopify store, prefix the key with the store so two stores can't collide.",
+            "NetSuite rejects a create that reuses an external ID with \"This record already exists,\" so a retry can't silently duplicate an order, as long as the flow sets the external ID. Duplicates come from a lookup on a different field or format that misses the existing order and creates it again, or from re-importing a backlog by hand."
+          ],
+          "fix": "Set the NetSuite external ID from the Shopify order ID on every import, and make the flow find-or-create on it. Treat \"This record already exists\" as a signal to update, not an error to clear by changing the key."
+        },
+        {
+          "id": "customers",
+          "heading": "3. Customers: guests, duplicates and B2B",
+          "paragraphs": [
+            "Guest checkouts may have no Shopify customer record, and repeat buyers may use a different email. If the flow matches on name, two different people with the same name collide. Celigo documents one version: with NetSuite's customer auto-numbering off, the customer ID comes from the name, and a new Shopify customer with an existing name fails with \"A customer record with this ID already exists.\"",
+            "The integration app can also put every order from a store against one default customer. Fine for one Shopify customer per store; a problem if support expects history per buyer.",
+            "Currency adds a catch. An international Shopify order carries both the shop currency and the presentment currency the buyer paid in. If the NetSuite customer isn't set up for that currency, or multi-currency customers isn't enabled, the order can fail or land in the wrong currency."
+          ],
+          "fix": "Pick one customer strategy per store: a single default customer per store, or one NetSuite customer per Shopify customer keyed on the Shopify customer ID. Decide how guests are handled, turn on customer auto-numbering if names feed the customer ID, and test one real international order before go-live."
+        },
+        {
+          "id": "lines",
+          "heading": "4. Lines: SKUs, variants, bundles and placeholder items",
+          "paragraphs": [
+            "Each Shopify line has to resolve to a NetSuite item, usually by matching the Shopify variant SKU to the NetSuite item name/number, the default SKU field in the integration app. The failures: a new product launched on Shopify before it existed in NetSuite, a variant with no SKU, a Shopify bundle that NetSuite tracks as a kit or item group, or a custom item with no SKU at all.",
+            "The convenient fix is the dangerous one: the integration app can post lines with no matching SKU, or no SKU at all, to a default NetSuite item. Orders keep flowing, but revenue and inventory post against a placeholder someone must reclassify later."
+          ],
+          "fix": "Let unknown SKUs fail loudly into the Celigo error queue with the Shopify order and SKU in the message, unless finance has signed off on a placeholder and reviews it daily. Define one item-creation path for new products, Shopify-first or NetSuite-first, never both. Map bundles and kits explicitly, including whether kits explode into components for fulfillment."
+        },
+        {
+          "id": "money",
+          "heading": "5. Money on the order: shipping, discounts, tax and gift cards",
+          "paragraphs": [
+            "**Shipping.** Shopify shipping can post to NetSuite's shipping cost field or to a separate shipping line item (the integration app has a setting for this). The choice changes how shipping revenue is reported.",
+            "**Discounts.** Shopify has cart-level and line-level discounts. The integration app posts cart-level discounts at the order header in NetSuite, as a promo code, a coupon code or a default discount item, and posts line-level discounts on the line. If those items post to accounts finance doesn't expect, discount reporting won't tie.",
+            "**Tax.** NetSuite's own tax calculation often differs from what Shopify charged. Celigo's leading practice is to overwrite NetSuite's tax with the Shopify tax amount. Any difference lands in the ETAIL TAX TOTAL VARIANCE field on the sales order, worth putting on a saved search. With tax-inclusive pricing (common outside the US), the line price already includes tax, and the order carries a flag saying so.",
+            "**Gift cards.** A gift card sold on Shopify is a liability, not revenue. A gift card redeemed on an order is a payment. The integration app can track Shopify gift card redemptions as a line item on the NetSuite order, using a non-inventory, payment or other charge item. Split tender (a card plus a gift card) has to reconcile to each source separately."
+          ],
+          "fix": "Carry Shopify's tax into NetSuite instead of recalculating. Post discounts at the level finance reports on. Pick one shipping treatment. Give gift card sales and gift card redemptions their own items and liability account. Then compare Shopify order totals to NetSuite order totals on a saved search, with zero tolerance."
+        },
+        {
+          "id": "order-edits",
+          "heading": "6. Order edits after import",
+          "paragraphs": [
+            "Shopify lets staff edit an order: add a variant, change a quantity, remove a line, change discounts or shipping. Only unfulfilled line items can be edited. Fulfilled lines can't be removed or have their quantity changed.",
+            "The risk is an edit in Shopify after the order is already in NetSuite, often after release to the warehouse. If the flow ignores edits, NetSuite keeps the original lines. If it creates a new order instead of updating, you get a duplicate. If it updates NetSuite after release without telling the warehouse, the warehouse ships the old version."
+          ],
+          "fix": "Re-import edits keyed on the same external ID so they update the existing sales order. Close the edit window in the flow at release to the warehouse: before release, update the NetSuite order; after release, route the change to the warehouse as a change or cancel request. After fulfillment, the change is a return or refund, not an edit."
+        },
+        {
+          "id": "fulfillment-and-refunds",
+          "heading": "7. Fulfillment, tracking and refunds back to Shopify",
+          "paragraphs": [
+            "Shopify needs a fulfillment with tracking so the customer gets the shipping email and the order shows as fulfilled. If Pick, Pack and Ship is on in NetSuite, the integration app's fulfillment flow only sends the shipment once the NetSuite fulfillment status is Shipped, so a fulfillment sitting at Picked won't reach Shopify.",
+            "NetSuite locations have to map to Shopify locations, one-to-one or many-to-one. Lot-numbered, serialized and bin items need inventory detail on the fulfillment, and missing or mismatched detail stops it from saving.",
+            "Refunds are the last gap. A Shopify refund should become a cash refund or credit memo in NetSuite, against the right order, and a physical return needs a return authorization and an item receipt. The integration app has settings for refund adjustment items and for refunds without restock."
+          ],
+          "fix": "Push fulfillment and tracking to Shopify from the NetSuite item fulfillment, and check which fulfillment status triggers it. Map locations explicitly. Decide who assigns lot and serial detail: the warehouse, or the integration app's auto-assign rule. Map each refund type to a NetSuite transaction."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "heading": "What do common Shopify order sync errors mean?",
+      "type": "failure-table",
+      "headers": [
+        "What you see",
+        "Usual cause",
+        "Where to look"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "\"A customer record with this ID already exists.\"",
+            "Customer auto-numbering off, so the customer ID comes from the name",
+            "NetSuite auto-generated numbers; customer mapping"
+          ]
+        },
+        {
+          "cells": [
+            "\"This record already exists.\"",
+            "Create attempted with an external ID already in use",
+            "Find-or-create logic on external ID"
+          ]
+        },
+        {
+          "cells": [
+            "NetSuite total differs from Shopify total",
+            "Tax recalculated, discount level, shipping treatment, gift card, currency",
+            "Tax setting, discount settings, ETAIL TAX TOTAL VARIANCE"
+          ]
+        },
+        {
+          "cells": [
+            "Order lines on a placeholder item",
+            "Default item for unmatched or missing SKUs",
+            "Item settings in the integration app; SKU data"
+          ]
+        },
+        {
+          "cells": [
+            "Shopify still shows unfulfilled after NetSuite shipped",
+            "Fulfillment export saved search, or Picked/Packed vs Shipped status",
+            "Fulfillment settings and export saved search"
+          ]
+        },
+        {
+          "cells": [
+            "Order missing entirely",
+            "Trigger excludes its financial status, or the flow errored",
+            "Import trigger; Celigo error queue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who-owns",
+      "heading": "Who owns each Shopify order exception?",
+      "type": "failure-table",
+      "intro": "Before changing flows, write down who handles each exception:",
+      "headers": [
+        "Exception",
+        "Where it shows up",
+        "Safe to auto-retry?",
+        "Owner"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Order not imported",
+            "Celigo error queue, or missing-order search",
+            "Yes, if keyed on external ID",
+            "Systems admin"
+          ]
+        },
+        {
+          "cells": [
+            "Duplicate customer",
+            "NetSuite customer list",
+            "No, needs a merge decision",
+            "NetSuite admin"
+          ]
+        },
+        {
+          "cells": [
+            "Unknown SKU",
+            "Celigo error queue",
+            "No, item must exist first",
+            "Ecommerce or merchandising"
+          ]
+        },
+        {
+          "cells": [
+            "Total mismatch",
+            "Tax variance field, total comparison search",
+            "No",
+            "Finance"
+          ]
+        },
+        {
+          "cells": [
+            "Edit after release",
+            "Shopify order timeline vs NetSuite order",
+            "No",
+            "Operations"
+          ]
+        },
+        {
+          "cells": [
+            "Fulfillment not pushed to Shopify",
+            "Shopify order shows unfulfilled",
+            "Yes, after checking status",
+            "Systems admin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "heading": "A 30-minute Shopify order sync self-check",
+      "type": "checklist",
+      "intro": "Compare one week in Shopify and NetSuite:",
+      "items": [
+        "Count of Shopify orders vs count of NetSuite sales orders and cash sales with a Shopify external ID",
+        "Shopify orders whose NetSuite total differs from the Shopify total",
+        "Orders in NetSuite with lines on a placeholder or default item",
+        "Duplicate customers for the same Shopify buyer",
+        "Shopify orders edited after they were imported, and whether NetSuite shows the edit",
+        "NetSuite fulfillments marked Shipped that Shopify still shows as unfulfilled",
+        "Shopify refunds with no matching cash refund or credit memo"
+      ],
+      "closing": "If any come back with more than a handful of records, the sync is delivering orders but not matching them."
+    }
+  ],
+  "faq": {
+    "id": "faq",
+    "heading": "FAQ",
+    "intro": "",
+    "items": [
+      {
+        "q": "Should Shopify or NetSuite be the source of truth for orders?",
+        "a": "Shopify owns what the customer bought and paid, including the tax and discounts charged at checkout. NetSuite owns fulfillment, inventory and the financial records. The order import should carry Shopify's numbers into NetSuite faithfully."
+      },
+      {
+        "q": "Why do Shopify orders create duplicate customers in NetSuite?",
+        "a": "Usually there's no stable key. If the flow matches on name or email instead of the Shopify customer ID, repeat buyers and guest checkouts end up as new records. Pick one key, usually the Shopify customer ID stored as the NetSuite external ID, and use it everywhere."
+      },
+      {
+        "q": "Can Shopify order edits sync to NetSuite?",
+        "a": "Yes, if the update flow finds the existing NetSuite sales order by external ID and applies the change before the order is released to the warehouse. Shopify only allows edits to unfulfilled line items. After release, it belongs in a warehouse change request; after fulfillment, in a return or refund."
+      },
+      {
+        "q": "Why doesn't the NetSuite order total match Shopify?",
+        "a": "Common causes are NetSuite recalculating tax instead of using Shopify's amount, discounts posted at a different level than Shopify applied them, shipping posted to the shipping field instead of a line finance expects, gift card redemptions, or a currency mismatch on international orders."
+      },
+      {
+        "q": "Do we need to replace our Celigo integration to fix Shopify order sync?",
+        "a": "Usually not. Most of these issues are trigger, key, mapping and exception-handling problems. They can be fixed on the Celigo flows you already run."
+      }
+    ]
+  },
+  "related": [
+    {
+      "href": "/order-to-cash",
+      "title": "NetSuite order exceptions",
+      "blurb": "Orders that will not match an item, a customer, or a 3PL status — fixed at the flow."
+    },
+    {
+      "href": "/celigo-audit",
+      "title": "Celigo audit",
+      "blurb": "You already bought Celigo. The flows are half-built."
+    }
+  ],
+  "cta": {
+    "heading": "Want us to trace one Shopify order with you?",
+    "body": "We specialize in Celigo and NetSuite integrations for ecommerce and order-to-cash. Bring one Shopify order that doesn't match in NetSuite and we'll walk it from Shopify to NetSuite and back.",
+    "button": "Book a 30-minute call",
+    "href": "/contact"
+  }
+}
