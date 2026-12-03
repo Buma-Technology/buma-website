@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>BuMa Technology Blog</title>
+    <link>https://bumatechnology.com/blog/</link>
+    <description>Broken-flow notes on ecommerce and order-to-cash integrations.</description>
+    <language>en-us</language>
+    <item>
+      <title>NetSuite Order-to-Cash Integration Issues: 7 Places Celigo Order Flows Break</title>
+      <link>https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points</link>
+      <guid>https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 -0500</pubDate>
+      <description>The order reached NetSuite, but order-to-cash still breaks. Seven places Celigo and NetSuite order flows fail after sync, how to diagnose them, and how to fix them.</description>
+    </item>
+  </channel>
+</rss>
