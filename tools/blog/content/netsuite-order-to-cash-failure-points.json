@@ -1,5 +1,5 @@
 {
-  "sample": true,
+  "sample": false,
   "slug": "netsuite-order-to-cash-failure-points",
   "canonical": "https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points",
   "kicker": "Order-to-cash teardown",
