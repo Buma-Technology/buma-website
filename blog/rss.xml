@@ -6,6 +6,13 @@
     <description>Broken-flow notes on ecommerce and order-to-cash integrations.</description>
     <language>en-us</language>
     <item>
+      <title>Shopify to NetSuite Order Sync: 7 Celigo Import Failures</title>
+      <link>https://bumatechnology.com/blog/celigo-shopify-order-import-failures/</link>
+      <guid>https://bumatechnology.com/blog/celigo-shopify-order-import-failures/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 -0500</pubDate>
+      <description>Shopify orders landing in NetSuite with wrong totals, missing lines or duplicate customers: seven places the Celigo import breaks, and the fix for each.</description>
+    </item>
+    <item>
       <title>NetSuite Order-to-Cash Integration Issues: 7 Places Celigo Order Flows Break</title>
       <link>https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points/</link>
       <guid>https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points/</guid>
