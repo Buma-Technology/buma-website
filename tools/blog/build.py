@@ -196,11 +196,27 @@ def load_posts() -> list[dict]:
 
 
 def canonical_url(post: dict) -> str:
-    return post.get("canonical") or f"{SITE}/blog/{post['slug']}"
+    """Page URL GitHub Pages actually serves.
+
+    A slashless directory URL 301s to the trailing-slash form. Canonical,
+    Open Graph, JSON-LD, RSS, and the sitemap must use that form.
+    """
+    url = (post.get("canonical") or f"{SITE}/blog/{post['slug']}").strip()
+    if url.endswith("/"):
+        return url
+    return url + "/"
 
 
 def post_url(post: dict) -> str:
     return canonical_url(post)
+
+
+def post_href(post: dict) -> str:
+    """Root-relative card link, same path as the canonical URL."""
+    url = canonical_url(post)
+    if url.startswith(SITE):
+        return url[len(SITE) :]
+    return f"/blog/{post['slug']}/"
 
 
 def asset_url(post: dict, filename: str) -> str:
@@ -623,6 +639,7 @@ def article_schema(post: dict) -> dict:
             "image": [image],
             "datePublished": post.get("datePublished"),
             "dateModified": post.get("dateModified") or post.get("datePublished"),
+            "url": canonical,
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "author": {
                 "@type": "Organization",
@@ -748,7 +765,7 @@ def index_schema(posts: list[dict]) -> dict:
 def render_index(posts: list[dict]) -> str:
     cards = []
     for post in posts:
-        href = f"/blog/{post['slug']}/"
+        href = post_href(post)
         img = ""
         hero = post.get("hero") or {}
         if hero.get("file"):

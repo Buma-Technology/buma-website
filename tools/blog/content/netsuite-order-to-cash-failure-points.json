@@ -1,7 +1,7 @@
 {
   "sample": false,
   "slug": "netsuite-order-to-cash-failure-points",
-  "canonical": "https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points",
+  "canonical": "https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points/",
   "kicker": "Order-to-cash teardown",
   "title": "NetSuite Order-to-Cash Integration Issues: 7 Places Celigo Order Flows Break",
   "h1": "NetSuite order-to-cash integration issues: the order synced, so why is it still broken?",
