@@ -17,6 +17,12 @@
  * Accessible modal: overlay, ESC, click-out, focus trap, scroll lock, focus restore.
  * Attribution: landing URL, referrer, UTM and gclid are captured on first page view of the
  * session (sessionStorage) and sent as hidden fields + submission metadata.
+ *
+ * Client-side spam guards (bypassable — the Base44 function should enforce the same
+ * rules): a honeypot, a short minimum time on screen, a 24h email+message repeat
+ * block, and a conservative drop for messages with 3+ URLs or an agency-pitch phrase.
+ * There is no test or debug fill mode in this file. Guards run only after validation,
+ * and a normal completed form still posts to the same endpoint with the same fields.
  */
 (function () {
   "use strict";
@@ -33,6 +39,21 @@
   var FALLBACK_EMAIL = "support@bumatechnology.com";
   var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
   var ATTR_STORE = "buma_lf_attr";
+  // How long the form must have been rendered before a real submit. Faster than this
+  // is treated like a filled honeypot: no request, and the normal success state.
+  var MIN_SUBMIT_MS = 3000;
+  var REPEAT_MS = 24 * 60 * 60 * 1000;
+  var REPEAT_STORE = "buma_lf_seen";
+  // Agency-pitch phrases only. Case-insensitive substring of the project message.
+  // Do not add generic buyer words (integration, NetSuite, Celigo, Shopify, API, website).
+  var SPAM_PHRASES = [
+    "seo services",
+    "web design agency",
+    "guest post",
+    "we can rank your website",
+    "white label",
+    "boost your traffic"
+  ];
 
   var CTA_SELECTOR = [
     'a[href="/contact"]',
@@ -81,14 +102,15 @@
         field(p + "phone", "phone", "Phone Number", "tel", "tel", ' placeholder="(000) 000-0000"') +
         field(p + "company", "company", "Company Name", "text", "organization") +
         field(p + "details", "project_details", "Tell us about your project", "textarea", "off") +
-        // honeypot: hidden from people and assistive tech; bots that fill it are rejected server-side
-        '<div class="bf-hp-wrap" aria-hidden="true"><label>Website<input class="bf-hp" type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>' +
+        // honeypot: off-screen, not display:none. Hidden from assistive tech and the tab order.
+        '<div class="bf-hp-wrap" aria-hidden="true"><label>Website<input class="bf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></label></div>' +
         '<p class="bf-status" role="alert" aria-live="assertive" hidden></p>' +
         '<button type="submit" class="bf-submit">Submit</button>' +
       "</form>" +
       '<div class="bf-thanks" tabindex="-1" hidden><div class="bf-thanks-title">Thank you</div>' +
         '<p>Thanks — we received your project details. We respond within one business day.</p></div>';
     var form = el.querySelector("form");
+    form.setAttribute("data-rendered-at", String(Date.now()));
     form.addEventListener("submit", function (e) { e.preventDefault(); submit(form, el); });
     form.addEventListener("input", function (e) { if (e.target.classList.contains("bf-input")) setErr(e.target, ""); });
   }
@@ -125,9 +147,75 @@
     return "lf-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   }
 
+  function showThanks(form, root) {
+    form.hidden = true;
+    var t = root.querySelector(".bf-thanks");
+    t.hidden = false;
+    t.focus();
+  }
+
+  // Explicit URLs only. Bare domains (netsuite.com) are not counted.
+  function countUrls(text) {
+    var matches = String(text).match(/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi);
+    return matches ? matches.length : 0;
+  }
+
+  function hasSpamPhrase(text) {
+    var hay = String(text).toLowerCase();
+    for (var i = 0; i < SPAM_PHRASES.length; i++) {
+      if (hay.indexOf(SPAM_PHRASES[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function spamFingerprint(email, message) {
+    var raw = email.trim().toLowerCase() + "\n" + message.trim().replace(/\s+/g, " ").toLowerCase();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return h.toString(16);
+  }
+
+  function readSeen() {
+    var now = Date.now(), rows = [];
+    try { rows = JSON.parse(localStorage.getItem(REPEAT_STORE) || "[]"); } catch (e) { return []; }
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(function (row) {
+      return row && typeof row.h === "string" && typeof row.t === "number" && now - row.t < REPEAT_MS;
+    });
+  }
+
+  function isRepeat(email, message) {
+    var h = spamFingerprint(email, message);
+    return readSeen().some(function (row) { return row.h === h; });
+  }
+
+  function rememberSubmission(email, message) {
+    var rows = readSeen();
+    rows.push({ h: spamFingerprint(email, message), t: Date.now() });
+    try { localStorage.setItem(REPEAT_STORE, JSON.stringify(rows)); } catch (e) {}
+  }
+
+  // Quiet drops show the success state and do not call the CRM. They also do not
+  // fire the lead event, so a blocked submit is not counted as a conversion.
+  function quietDrop(form) {
+    var hp = form.elements.website ? String(form.elements.website.value || "").trim() : "";
+    if (hp) return true;
+    var rendered = Number(form.getAttribute("data-rendered-at"));
+    if (!rendered || Date.now() - rendered < MIN_SUBMIT_MS) return true;
+    var message = (form.elements.project_details.value || "").trim();
+    if (countUrls(message) >= 3) return true;
+    if (hasSpamPhrase(message)) return true;
+    if (isRepeat(form.elements.email.value || "", message)) return true;
+    return false;
+  }
+
   function submit(form, root) {
     status(form, "");
     if (!validate(form)) return;
+    if (quietDrop(form)) { showThanks(form, root); return; }
     var btn = form.querySelector(".bf-submit");
     var fail = 'Something went wrong sending your details. Please try again, or email <a href="mailto:' +
       FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + "</a>.";
@@ -153,6 +241,10 @@
     var key = form.getAttribute("data-key") || uuid(); // idempotency: same key on retry
     form.setAttribute("data-key", key);
     btn.disabled = true; btn.textContent = "Sending…";
+    // Payload shape matches the hosted form client: {token, submission_key, data, hp, metadata}.
+    // hp is the honeypot. Elapsed time is already recoverable from metadata.started_at and
+    // completed_at. Extra keys are not added: the Base44 function source is not in this repo,
+    // and the hosted client does not send them.
     fetch(CRM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-App-Id": CRM_APP_ID },
@@ -162,8 +254,8 @@
         if (!r.ok || !j.success) throw new Error(j.error || "submit failed");
       });
     }).then(function () {
-      form.hidden = true;
-      var t = root.querySelector(".bf-thanks"); t.hidden = false; t.focus();
+      rememberSubmission(data.email, data.project_details);
+      showThanks(form, root);
       if (window.dataLayer) window.dataLayer.push({ event: "generate_lead", form_provider: "buma_crm" });
     }).catch(function () {
       status(form, fail);
