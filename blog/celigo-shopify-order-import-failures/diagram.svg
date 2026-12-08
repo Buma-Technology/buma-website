@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="340" fill="#F4F4F2"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#21203F"/></marker></defs>
+  <text x="20" y="36" font-size="13" letter-spacing="2" fill="#666">ONE SHOPIFY ORDER, TWO VIEWS OF THE TRUTH</text>
+  <g font-size="15" fill="#21203F" text-anchor="middle">
+    <rect x="20" y="60" width="230" height="64" fill="#fff" stroke="#21203F" stroke-width="2"/>
+    <text x="135" y="88">Shopify order</text><text x="135" y="108" font-size="12" fill="#666">lines · tax · discounts · payments</text>
+    <rect x="385" y="60" width="230" height="64" fill="#fff" stroke="#21203F" stroke-width="2"/>
+    <text x="500" y="96">Celigo flow</text>
+    <rect x="750" y="60" width="230" height="64" fill="#21203F"/>
+    <text x="865" y="88" fill="#fff">NetSuite sales order</text><text x="865" y="108" fill="#fff" font-size="12">or cash sale</text>
+    <line x1="250" y1="92" x2="381" y2="92" stroke="#21203F" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="615" y1="92" x2="746" y2="92" stroke="#21203F" stroke-width="2" stroke-dasharray="4 4"/>
+    <g transform="translate(682,92)"><circle r="14" fill="#fff" stroke="#21203F" stroke-width="2"/><text y="6" font-size="18" font-weight="700">×</text></g>
+    <line x1="682" y1="106" x2="682" y2="170" stroke="#21203F" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <g font-size="13">
+      <rect x="60" y="170" width="170" height="52" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="145" y="192">Totals off</text><text x="145" y="210" fill="#444">tax, discounts, currency</text>
+      <rect x="250" y="170" width="170" height="52" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="335" y="192">Missing or extra lines</text><text x="335" y="210" fill="#444">SKU, bundles, edits</text>
+      <rect x="440" y="170" width="170" height="52" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="525" y="192">Wrong record</text><text x="525" y="210" fill="#444">customer, duplicate</text>
+      <rect x="630" y="170" width="170" height="52" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="715" y="192">Money unmatched</text><text x="715" y="210" fill="#444">deposits, gift cards</text>
+      <rect x="820" y="170" width="160" height="52" fill="#fff" stroke="#21203F" stroke-width="1.5" stroke-dasharray="6 5"/><text x="900" y="192">Stale status</text><text x="900" y="210" fill="#444">fulfillment, refund</text>
+    </g>
+    <rect x="20" y="262" width="960" height="48" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <text x="500" y="291">The order is in NetSuite. The question is whether it says what Shopify says.</text>
+  </g>
+</svg>
