@@ -1,0 +1,326 @@
+{
+  "sample": false,
+  "slug": "netsuite-edi-celigo-order-to-cash-breaks",
+  "canonical": "https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/",
+  "kicker": "NetSuite EDI teardown",
+  "title": "NetSuite EDI on Celigo: 8 Places Order-to-Cash Breaks",
+  "h1": "NetSuite EDI on Celigo: the 850 landed, so why did the retailer short-pay the invoice?",
+  "description": "Retailer EDI landing in NetSuite wrong: bad item codes, ship-to mismatches, late ASNs, short-paid invoices. Eight places the flow breaks and the fix for each.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingTime": "8 min read",
+  "audience": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams running retailer EDI on Celigo",
+  "source": "GTM final copy (blog post 3, 2026-12-09) from blog-post-3-edi/post.html. Draft, not published.",
+  "assetSource": "tools/blog/content/netsuite-edi-celigo-order-to-cash-breaks",
+  "author": {
+    "name": "Buma Technology",
+    "url": "https://bumatechnology.com/about",
+    "line": "By the Buma Technology integration team",
+    "role": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams running retailer EDI on Celigo",
+    "person": "",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "summary": {
+    "label": "The short answer",
+    "text": "With NetSuite EDI on Celigo, the purchase order usually arrives. The break is in the details around it: the retailer's item number doesn't match your SKU, the ship-to code doesn't map to a location, the ship notice describes the order instead of the carton, and the invoice doesn't match what shipped. You fix it by keeping partner cross-references as data in NetSuite, building the 856 and 810 from the item fulfillment and the 3PL's ship confirm, and making every rejection and missing acknowledgment alert a person."
+  },
+  "hero": {
+    "file": "header.png",
+    "webp": "header.webp",
+    "alt": "The 850 landed. So why did the retailer short-pay the 810?"
+  },
+  "ogImage": "header.png",
+  "diagrams": {
+    "flow": {
+      "file": "diagram.png",
+      "alt": "EDI documents flowing between a trading partner, Celigo flows, NetSuite and a 3PL warehouse, with eight numbered break points marked",
+      "caption": "The documents, and the eight places they break. The numbers match the sections below.",
+      "width": 2000,
+      "height": 960
+    },
+    "chain": {
+      "file": "diagram2.png",
+      "alt": "Comparison of what an EDI trading partner can check across the 850 purchase order, 856 ship notice and 810 invoice: PO number, item, quantity, price and ship-to",
+      "caption": "One order, three documents. Each has to agree with the others on the rows that apply.",
+      "width": 2000,
+      "height": 900
+    }
+  },
+  "about": [
+    "EDI",
+    "NetSuite",
+    "Celigo",
+    "Order-to-cash"
+  ],
+  "sections": [
+    {
+      "id": "what-edi-involves",
+      "heading": "What does EDI between a retailer and NetSuite actually involve?",
+      "type": "prose",
+      "paragraphs": [
+        "EDI is the structured document exchange a retailer, marketplace or distributor requires from its suppliers. The retailer's vendor guide says which documents to send, how fast and in what format. For a brand on NetSuite, the flow runs through Celigo: the partner's documents are parsed and mapped into NetSuite records, and NetSuite records are turned back into documents for the partner. Celigo has a B2B Manager for EDI with prebuilt trading partner connectors and NetSuite order-to-cash templates, which gives you a starting point. It doesn't know your item codes, your locations or your partner's rules.",
+        "The same orders often arrive from your ecommerce channels too. Our [Shopify order sync teardown](/blog/celigo-shopify-order-import-failures/) covers that side. This post covers the retailer side, and the [EDI trading partner onboarding](/edi-onboarding/) page covers how we run it."
+      ],
+      "diagram": "flow",
+      "headers": [
+        "Document",
+        "What it is",
+        "Direction for a supplier"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "850",
+            "Purchase order",
+            "Partner to you"
+          ]
+        },
+        {
+          "cells": [
+            "860",
+            "PO change request",
+            "Partner to you"
+          ]
+        },
+        {
+          "cells": [
+            "855",
+            "PO acknowledgment",
+            "You to partner"
+          ]
+        },
+        {
+          "cells": [
+            "856",
+            "Advance ship notice (ASN)",
+            "You to partner"
+          ]
+        },
+        {
+          "cells": [
+            "810",
+            "Invoice",
+            "You to partner"
+          ]
+        },
+        {
+          "cells": [
+            "846",
+            "Inventory advice",
+            "You to partner"
+          ]
+        },
+        {
+          "cells": [
+            "997",
+            "Functional acknowledgment",
+            "Both ways"
+          ]
+        },
+        {
+          "cells": [
+            "940 / 945",
+            "Warehouse shipping order / shipping advice",
+            "You to 3PL / 3PL to you"
+          ]
+        }
+      ],
+      "paragraphsAfter": [
+        "Which of these a partner requires, and in which version, varies. Some partners use a 999 instead of a 997, or don't use all of the above."
+      ]
+    },
+    {
+      "id": "eight-places",
+      "heading": "The eight places EDI breaks between a retailer, Celigo and NetSuite",
+      "type": "prose",
+      "subsections": [
+        {
+          "id": "item-sku",
+          "heading": "1. The 850 item doesn't match your SKU",
+          "paragraphs": [
+            "An 850 line can identify the item by the buyer's part number, a UPC or your vendor item number, and partners differ on which they send. NetSuite knows your SKU. If the flow looks up the wrong identifier, or the retailer re-numbers an item, the line fails to match, lands on a placeholder or stops the whole order."
+          ],
+          "fix": "Keep a cross-reference per partner as data in NetSuite: the partner's identifier, your item and the unit of measure. Decide which identifier each partner is keyed on, and route unknown items to an error queue that names the partner and PO. Don't keep the mapping in a spreadsheet or inside the flow."
+        },
+        {
+          "id": "ship-to",
+          "heading": "2. Ship-to and DC codes don't map to a location",
+          "paragraphs": [
+            "The 850 names the ship-to as a location code the retailer assigned, sometimes a GLN, and some orders add a store-level mark-for on top. If the flow maps to a free-text address, a new distribution center or store creates an order with no valid ship-to. The wrong DC then shows up on the ASN and the invoice too."
+          ],
+          "fix": "Store the retailer's location codes against ship-to addresses and any NetSuite fulfillment rules, and fail loudly on an unknown code instead of guessing. When the retailer adds a DC, it should be one new row, not a code change."
+        },
+        {
+          "id": "price",
+          "heading": "3. 850 price doesn't match the NetSuite price level",
+          "paragraphs": [
+            "The retailer's PO carries a price. NetSuite prices the sales order from its price level or customer pricing. When they differ, the flow either overwrites one with the other without anyone deciding, or the order saves at NetSuite's price and you invoice something the retailer didn't order. The 810 fight starts here."
+          ],
+          "fix": "Decide the rule per partner: PO price wins within a tolerance, or the order is held for review. Write the tolerance down. Hold anything outside it where a person sees it, before it ships."
+        },
+        {
+          "id": "duplicates-and-855",
+          "heading": "4. Duplicate POs, PO changes and the missing 855",
+          "paragraphs": [
+            "Retailers resend documents and send changes with an 860. If the flow only adds sales orders, a resend can create a duplicate, and a change gets applied nowhere or twice. Celigo's NetSuite order-to-cash EDI template looks for an existing order using the purchase order ID and trading partner before it adds one, which is the right pattern, but only if your build keeps those fields populated. And if the order is accepted or changed in NetSuite but no 855 goes back, the partner doesn't know."
+          ],
+          "fix": "Key every order on partner plus PO number, and make the flow find-or-create on that key. Treat an 860 as an update against the existing order, with a rule for what can change after release to the warehouse. Send the 855 from the NetSuite order state, not from a timer."
+        },
+        {
+          "id": "3pl-and-inventory",
+          "heading": "5. The 3PL hop and the inventory feed",
+          "paragraphs": [
+            "For 3PL-fulfilled brands, NetSuite sends a warehouse shipping order, usually a 940, and the 3PL returns a shipping advice, usually a 945. Some 3PLs use API or flat-file exchange instead of X12. Either way, the ship confirm is the source for everything that follows. If it's late, wrong or doesn't come back, NetSuite has nothing true to build the ASN and invoice from. The 846 has the same dependency. If the inventory feed is built from NetSuite on-hand and not from what the 3PL can actually ship, the retailer orders stock you don't have."
+          ],
+          "fix": "Treat the 3PL confirmation as the trigger for the item fulfillment, the ASN and the invoice. Alert on any released order with no confirmation inside the window. Build the 846 from the quantity you can promise, and agree with the 3PL on how often it's reconciled. See also our [3PL cutover](/3pl-cutover/) page.",
+          "diagram": "chain"
+        },
+        {
+          "id": "asn-carton",
+          "heading": "6. The 856 doesn't describe what's in the carton",
+          "paragraphs": [
+            "This is the break that usually surfaces as a chargeback. The retailer's guide sets when the ASN must be sent and how it's structured, often down to each carton, and requires an SSCC label barcode on the carton that matches the ASN. If the 856 is generated from the sales order and not from what was packed, a partial shipment, a split carton or a substituted item means the receiving scan doesn't match. If it's sent before the shipment is confirmed, it can also go out late or for cartons that never left."
+          ],
+          "fix": "Build the 856 from the item fulfillment and the carton data from the warehouse, and send it only after the shipment is confirmed, inside the partner's window. Generate the SSCC once, use the same value on the label and in the ASN, and don't reuse one."
+        },
+        {
+          "id": "invoice-810",
+          "heading": "7. The 810 doesn't match what shipped",
+          "paragraphs": [
+            "The invoice has to agree with the PO and with what was shipped. Backorders and partial shipments are where it slips: one PO ships in two parts and the flow sends one invoice for the full quantity, or two invoices that repeat a line. The partner short-pays, or deducts, and the cash application team spends days working out why. In Celigo's NetSuite EDI invoice flow, an invoice only goes out when it's flagged for EDI sync, so a missed flag means no 810 at all."
+          ],
+          "fix": "Invoice from the item fulfillment, per shipment, with the PO number and the partner's price carried through. Decide how each partner wants partials and backorders handled, and add a saved search for shipped orders with no 810 and invoices with no matching ASN."
+        },
+        {
+          "id": "acknowledgments",
+          "heading": "8. Missing 997s and flows nobody watches",
+          "paragraphs": [
+            "The 997 says a document arrived and passed basic syntax checks, or didn't. Partners expect one back for what they send, and send one for what you send. A rejected 997 on your 856 means the partner never got a usable ship notice. A missing 997 can mean the document never arrived. A flow can run for months without anyone checking, because the error queue lives in a tool nobody opens."
+          ],
+          "fix": "Send 997s automatically for inbound documents and track the ones you get back. Alert a named person, with the order in context, on any rejection, mapping failure or acknowledgment that hasn't arrived by the partner's deadline."
+        }
+      ]
+    },
+    {
+      "id": "who-owns",
+      "heading": "Who owns each EDI exception?",
+      "type": "failure-table",
+      "intro": "Write down who handles each exception before the first partner goes live:",
+      "headers": [
+        "Exception",
+        "Where it shows up",
+        "Safe to auto-retry?",
+        "Owner"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Unknown item on an 850",
+            "Celigo error queue",
+            "No, add the cross-reference first",
+            "Merchandising or ecommerce"
+          ]
+        },
+        {
+          "cells": [
+            "Unknown ship-to code",
+            "Celigo error queue",
+            "No",
+            "Customer service or ops"
+          ]
+        },
+        {
+          "cells": [
+            "Price outside tolerance",
+            "Held order",
+            "No",
+            "Sales ops or finance"
+          ]
+        },
+        {
+          "cells": [
+            "Duplicate PO",
+            "Order lookup on partner plus PO",
+            "Yes, as an update",
+            "Systems admin"
+          ]
+        },
+        {
+          "cells": [
+            "Ship confirm missing",
+            "Released orders with no confirmation",
+            "Yes, after checking with the 3PL",
+            "Warehouse or logistics"
+          ]
+        },
+        {
+          "cells": [
+            "997 rejected or missing",
+            "Acknowledgment tracking",
+            "Resend after fixing the cause",
+            "Systems admin"
+          ]
+        },
+        {
+          "cells": [
+            "Invoice doesn't match shipment",
+            "Saved search, partner deduction notice",
+            "No",
+            "Finance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "heading": "A 30-minute EDI self-check",
+      "type": "checklist",
+      "intro": "Pull one week of documents for one partner and compare:",
+      "items": [
+        "850s received vs NetSuite sales orders created, by PO number",
+        "Orders where the 850 price differs from the NetSuite price",
+        "Shipped orders with no 856, or an 856 sent after the partner's window",
+        "856 cartons and quantities vs the item fulfillment",
+        "810s that don't match the shipment, and shipments with no 810",
+        "Outbound documents with no 997, and any rejected 997s",
+        "Who saw the last failure, and how long it took"
+      ],
+      "closing": "If several of these have more than a handful of records, the flow is moving documents but the order-to-cash chain isn't holding."
+    }
+  ],
+  "faq": {
+    "id": "faq",
+    "heading": "FAQ",
+    "intro": "",
+    "closing": "Related: the [order-to-cash teardown](/blog/netsuite-order-to-cash-failure-points/), the [Shopify order import teardown](/blog/celigo-shopify-order-import-failures/) and our [EDI onboarding](/edi-onboarding/) approach.",
+    "items": [
+      {
+        "q": "Do we need a separate EDI provider or VAN if we have Celigo?",
+        "a": "It depends on the partner and how they connect. Some require a VAN or AS2, others use a portal or an EDI provider they manage. Confirm what each partner requires, and what you already have, before anything is bought."
+      },
+      {
+        "q": "Which EDI documents does an ecommerce or wholesale brand need first?",
+        "a": "Usually the 850 purchase order in, then the 855 acknowledgment, 856 ship notice and 810 invoice out, with the 997 acknowledgment in both directions. Add the 846 inventory feed if the partner requires it. Your partner's vendor guide is the final list."
+      },
+      {
+        "q": "What's the difference between an 856 and a 945?",
+        "a": "The 945 is the warehouse shipping advice. It comes from your 3PL and tells you what the warehouse shipped. The 856 is the ship notice you send the retailer. A good build creates the 856 from the confirmed shipment, not from the original order."
+      },
+      {
+        "q": "Why do retailers issue EDI chargebacks?",
+        "a": "Most chargebacks come from the retailer's compliance rules: a late or missing ship notice, an ASN that doesn't match the carton, a missing or wrong label, or an invoice that doesn't match the PO or shipment. The vendor guide lists which rules apply and what each one costs."
+      },
+      {
+        "q": "Can we copy one retailer's build for the next one?",
+        "a": "Copy the structure, not the mapping. Keep one flow pattern per document type and put the partner-specific rules (item identifier, location codes, label format, ASN timing) in configuration, so partner two is a setup task and not a new build."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Want us to trace one retailer order with you?",
+    "body": "We specialize in Celigo and NetSuite integrations for ecommerce and order-to-cash, and we look after these connections day to day for ecommerce and wholesale teams on NetSuite. Bring one PO that ended in a chargeback or a short-pay, and we'll walk it from the 850 to the 810.",
+    "button": "Book a 30-minute call",
+    "href": "/contact"
+  }
+}

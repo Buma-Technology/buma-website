@@ -6,6 +6,13 @@
     <description>Broken-flow notes on ecommerce and order-to-cash integrations.</description>
     <language>en-us</language>
     <item>
+      <title>NetSuite EDI on Celigo: 8 Places Order-to-Cash Breaks</title>
+      <link>https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/</link>
+      <guid>https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 -0500</pubDate>
+      <description>Retailer EDI landing in NetSuite wrong: bad item codes, ship-to mismatches, late ASNs, short-paid invoices. Eight places the flow breaks and the fix for each.</description>
+    </item>
+    <item>
       <title>Shopify to NetSuite Order Sync: 7 Celigo Import Failures</title>
       <link>https://bumatechnology.com/blog/celigo-shopify-order-import-failures/</link>
       <guid>https://bumatechnology.com/blog/celigo-shopify-order-import-failures/</guid>
