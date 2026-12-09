@@ -638,10 +638,56 @@
   background: #f4f4f2;
 }
 
+.blog-faq > p.blog-faq-closing {
+  margin: 1.4em 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.blog-faq > p.blog-faq-closing a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 /* Lander CSS hides body until JS adds .loaded. Blog pages must be visible without that animation. */
 body,
 body.loaded {
   opacity: 1;
+}
+
+/* Narrow phones (390px): no page-level horizontal scroll.
+   GTM's local preview overflowed here from nav padding and tables.
+   Desktop layout is unchanged — these rules only apply under 480px. */
+@media (max-width: 480px) {
+  nav.site-nav .container,
+  nav.site-nav .nav-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .blog-main,
+  .blog-wrap,
+  .blog-prose,
+  .blog-index .blog-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .blog-table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .blog-hero-img,
+  .blog-card-img,
+  .blog-figure img,
+  .blog-diagram,
+  .blog-wrap img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 </style>

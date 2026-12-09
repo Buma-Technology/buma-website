@@ -508,7 +508,7 @@ def render_table(section: dict) -> str:
     )
 
 
-def render_subsection(sub: dict) -> str:
+def render_subsection(sub: dict, post: dict | None = None) -> str:
     sid = escape(sub.get("id") or "", quote=True)
     heading = escape(sub.get("heading") or "")
     hid = f' id="{sid}"' if sid else ""
@@ -517,6 +517,8 @@ def render_subsection(sub: dict) -> str:
     if sub.get("fix"):
         parts.append(render_fix(sub["fix"]))
     parts.append(render_paragraphs(sub.get("paragraphsAfter")))
+    if post is not None and sub.get("diagram"):
+        parts.append(render_named_diagram(post, sub["diagram"]))
     return "\n".join(p for p in parts if p)
 
 
@@ -540,9 +542,15 @@ def render_sections(post: dict) -> str:
         else:
             out.append(render_paragraphs(section.get("paragraphs")))
             for sub in section.get("subsections") or []:
-                out.append(render_subsection(sub))
+                out.append(render_subsection(sub, post))
         if section.get("diagram") and placement != "after-heading":
             out.append(render_named_diagram(post, section["diagram"]))
+        # A prose section can carry a table after its body. Failure tables
+        # already rendered above, so this does not change posts that use type.
+        if typ not in ("failure-table", "checklist") and section.get("headers") and section.get("rows"):
+            out.append(render_table(section))
+        if section.get("paragraphsAfter"):
+            out.append(render_paragraphs(section["paragraphsAfter"]))
         if section.get("closing"):
             out.append(f'<div class="blog-callout"><p>{rich(section["closing"])}</p></div>')
     return "\n".join(p for p in out if p)
@@ -567,10 +575,13 @@ def render_faq(post: dict) -> str:
             f"  <p>{a}</p>\n"
             f"</details>"
         )
+    closing = ""
+    if faq.get("closing"):
+        closing = f'\n<p class="blog-faq-closing">{rich(faq["closing"])}</p>'
     return (
         f'<section class="blog-faq" id="{sid}" aria-labelledby="{sid}-h">\n'
         f'<h2 id="{sid}-h">{heading}</h2>\n'
-        f"{intro}\n" + "\n".join(parts) + "\n</section>"
+        f"{intro}\n" + "\n".join(parts) + closing + "\n</section>"
     )
 
 

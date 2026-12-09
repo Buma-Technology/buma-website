@@ -638,10 +638,56 @@
   background: #f4f4f2;
 }
 
+.blog-faq > p.blog-faq-closing {
+  margin: 1.4em 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.blog-faq > p.blog-faq-closing a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 /* Lander CSS hides body until JS adds .loaded. Blog pages must be visible without that animation. */
 body,
 body.loaded {
   opacity: 1;
+}
+
+/* Narrow phones (390px): no page-level horizontal scroll.
+   GTM's local preview overflowed here from nav padding and tables.
+   Desktop layout is unchanged — these rules only apply under 480px. */
+@media (max-width: 480px) {
+  nav.site-nav .container,
+  nav.site-nav .nav-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .blog-main,
+  .blog-wrap,
+  .blog-prose,
+  .blog-index .blog-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .blog-table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .blog-hero-img,
+  .blog-card-img,
+  .blog-figure img,
+  .blog-diagram,
+  .blog-wrap img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 </style>
@@ -658,6 +704,12 @@ body.loaded {
     "url": "https://bumatechnology.com"
   },
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "NetSuite EDI on Celigo: 8 Places Order-to-Cash Breaks",
+      "url": "https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/",
+      "datePublished": "2026-12-09"
+    },
     {
       "@type": "BlogPosting",
       "headline": "Shopify to NetSuite Order Sync: 7 Celigo Import Failures",
@@ -706,7 +758,19 @@ body.loaded {
       <h1 class="blog-title">Field notes on broken flows</h1>
       <p class="lede">Practical write-ups of the handoffs that stall ecommerce and order-to-cash — and how to fix them.</p>
     </header>
-    <a class="blog-card" href="/blog/celigo-shopify-order-import-failures/">
+    <a class="blog-card" href="/blog/netsuite-edi-celigo-order-to-cash-breaks/">
+  <picture>
+  <source type="image/webp" srcset="/blog/netsuite-edi-celigo-order-to-cash-breaks/header.webp">
+  <img class="blog-card-img" src="/blog/netsuite-edi-celigo-order-to-cash-breaks/header.png" alt="The 850 landed. So why did the retailer short-pay the 810?" width="1200" height="630" loading="lazy" decoding="async">
+</picture>
+  <div>
+    <div class="blog-card-kicker">NetSuite EDI teardown</div>
+    <h2>NetSuite EDI on Celigo: the 850 landed, so why did the retailer short-pay the invoice?</h2>
+    <p>Retailer EDI landing in NetSuite wrong: bad item codes, ship-to mismatches, late ASNs, short-paid invoices. Eight places the flow breaks and the fix for each.</p>
+    <div class="blog-card-meta">December 9, 2026 · 8 min read</div>
+  </div>
+</a>
+<a class="blog-card" href="/blog/celigo-shopify-order-import-failures/">
   <picture>
   <source type="image/webp" srcset="/blog/celigo-shopify-order-import-failures/header.webp">
   <img class="blog-card-img" src="/blog/celigo-shopify-order-import-failures/header.png" alt="Shopify to NetSuite order sync: the order landed, so why doesn&#x27;t it match Shopify?" width="1200" height="630" loading="lazy" decoding="async">
