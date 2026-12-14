@@ -1,0 +1,352 @@
+{
+  "sample": false,
+  "slug": "edi-chargebacks-sps-vs-celigo-b2b-manager",
+  "canonical": "https://bumatechnology.com/blog/edi-chargebacks-sps-vs-celigo-b2b-manager/",
+  "kicker": "EDI chargebacks teardown",
+  "title": "EDI Chargebacks on NetSuite: SPS vs Celigo B2B Manager",
+  "h1": "EDI chargebacks on NetSuite: where the money leaks, and how SPS and Celigo B2B Manager compare",
+  "description": "Where retailer EDI quietly costs NetSuite brands money: late ASNs, 810 mismatches, missing 855s, deductions nobody disputes. Then SPS vs Celigo B2B Manager.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "readingTime": "9 min read",
+  "audience": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams selling to retailers over EDI",
+  "source": "GTM final copy (blog post 4, 2026-12-14) from blog-post-4-edi-chargebacks/post.html. Draft, not published.",
+  "assetSource": "tools/blog/content/edi-chargebacks-sps-vs-celigo-b2b-manager",
+  "author": {
+    "name": "Buma Technology",
+    "url": "https://bumatechnology.com/about/",
+    "line": "By the Buma Technology integration team",
+    "role": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams selling to retailers over EDI",
+    "person": "",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "summary": {
+    "label": "The short answer",
+    "text": "Most EDI revenue loss isn't one big fine. It's a ship notice sent before the warehouse confirmed the shipment, an invoice that doesn't match what shipped, and small deductions that get written off instead of traced. On NetSuite, SPS Commerce and Celigo B2B Manager can both run retailer EDI. SPS is a full-service network that manages maps and partner requirements for you. Celigo B2B Manager puts EDI on the same platform as your other integrations, with you or a partner owning the mappings and monitoring. The right choice depends on who will own EDI exceptions, not on which tool has more features."
+  },
+  "hero": {
+    "file": "header.png",
+    "webp": "header.webp",
+    "alt": "The order shipped. Not all the money came back."
+  },
+  "ogImage": "header.png",
+  "diagrams": {
+    "flow": {
+      "file": "diagram.png",
+      "alt": "EDI order-to-cash chain from 850 purchase order to 855 acknowledgment, 3PL ship confirm, 856 ship notice, 810 invoice and remittance, with six numbered revenue leak points",
+      "caption": "One retailer order, six places it can cost you. The numbers match the sections below.",
+      "width": 2000,
+      "height": 1040
+    },
+    "compare": {
+      "file": "diagram2.png",
+      "alt": "Comparison of who owns each EDI task with SPS Commerce full-service EDI versus Celigo B2B Manager on NetSuite: partner specs and maps, connections, monitoring, NetSuite flow, partner communication and deductions",
+      "caption": "Who owns what. Based on each vendor's public pages and documentation, listed under Sources.",
+      "width": 2000,
+      "height": 1120
+    }
+  },
+  "about": [
+    "EDI",
+    "EDI chargebacks",
+    "NetSuite",
+    "Celigo B2B Manager",
+    "SPS Commerce"
+  ],
+  "citation": [
+    "https://www.supplychaindive.com/news/Walmart-supplier-fine-logistics-delivery-OTIF-risk/446948/",
+    "https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/",
+    "https://supplierwiki.supplypike.com/articles/walmart-otif-metrics",
+    "https://www.spscommerce.com/products/fulfillment/edi/",
+    "https://www.spscommerce.com/edi-guide/edi-solution/",
+    "https://www.spscommerce.com/integrated-fulfillment/system-integrations/netsuite/",
+    "https://www.spscommerce.com/eur/integrated-fulfillment/system-integrations/netsuite/",
+    "https://www.spscommerce.com/blog/edi-integration-built-for-netsuite-spsa/",
+    "https://www.spscommerce.com/products/revenue-recovery/",
+    "https://www.celigo.com/platform/b2b-manager/",
+    "https://www.celigo.com/solutions/netsuite-edi-integration/",
+    "https://docs.celigo.com/hc/en-us/articles/28037678084123-Getting-started-with-EDI-B2B-Manager",
+    "https://docs.celigo.com/hc/en-us/articles/55294499974939-EDI-connectors-for-B2B-Manager",
+    "https://docs.celigo.com/hc/en-us/articles/26149120219547-Monitor-EDI-X12-flows-and-documents",
+    "https://docs.celigo.com/hc/en-us/articles/28251891072411-Configure-and-run-the-flows-in-NetSuite-order-to-cash-EDI-for-B2B-Manager-X12-template"
+  ],
+  "sections": [
+    {
+      "id": "the-deduction-nobody-traced",
+      "heading": "The deduction nobody traced",
+      "type": "prose",
+      "paragraphs": [
+        "A retailer PO comes in as an 850 and becomes a NetSuite sales order. The 3PL ships it in two parts because one item is short. The ship notice is generated from the sales order as soon as the first part is released, so the 856 says the full quantity is on the truck. The retailer's receiving scan finds fewer cartons than the ASN listed. Weeks later, a deduction appears on the remittance with a reason code nobody in finance recognizes. It's small, so someone writes it off. The next PO does the same thing.",
+        "SPS Commerce describes this pattern on its own Fulfillment page: miss one retailer rule and a shipment can turn into a chargeback, \"sometimes discovered 60 days later with no clear paper trail\" [^4](https://www.spscommerce.com/products/fulfillment/edi/). Its Revenue Recovery page describes finance teams \"writing off smaller deductions that are deemed to be not worth the effort\" [^9](https://www.spscommerce.com/products/revenue-recovery/). That is the hidden part of the loss. The flow ran. The money didn't all come back."
+      ]
+    },
+    {
+      "id": "what-retailers-charge-for",
+      "heading": "What retailers actually charge for",
+      "type": "prose",
+      "list": true,
+      "items": [
+        "Walmart's on-time, in-full (OTIF) program was reported in 2017 to fine suppliers 3% of the value of late or incomplete shipments, and to charge for early deliveries too [^1](https://www.supplychaindive.com/news/Walmart-supplier-fine-logistics-delivery-OTIF-risk/446948/) [^2](https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/).",
+        "The same 2017 report, citing The Wall Street Journal, said Kroger charged suppliers $500 per day for deliveries past a two-day window [^2](https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/).",
+        "Walmart's OTIF targets for U.S. stores from February 2024 were reported as 90% of cases on time for prepaid freight, 98% ready on time for collect, and 95% in full [^3](https://supplierwiki.supplypike.com/articles/walmart-otif-metrics)."
+      ],
+      "paragraphs": [
+        "Every retailer's vendor guide is different, so treat the figures below as published examples, not your rates:"
+      ],
+      "paragraphsAfter": [
+        "OTIF is a delivery measure, but EDI sits underneath it. The 855 tells the retailer what to expect, the 856 tells their DC what's arriving, and the 810 tells their AP team what to pay. When those documents disagree with each other or with the cartons, the retailer's systems find it."
+      ]
+    },
+    {
+      "id": "six-leak-points",
+      "heading": "Six places EDI revenue leaks between the 850 and the remittance",
+      "type": "prose",
+      "subsections": [
+        {
+          "id": "ack-855",
+          "heading": "1. The 855 says yes to stock you can't ship",
+          "paragraphs": [
+            "The 855 acknowledgment confirms receipt and acceptance, rejection or changes to the PO [^11](https://www.celigo.com/solutions/netsuite-edi-integration/). If it's sent from a timer or accepts every line by default, the retailer plans around quantities you were never going to ship, and the short-ship shows up later as a fill-rate miss."
+          ],
+          "fix": "Send the 855 from the NetSuite order state after availability is checked, and acknowledge changes and backorders at line level where the partner allows it."
+        },
+        {
+          "id": "asn-before-confirm",
+          "heading": "2. The 856 goes out before the shipment is confirmed",
+          "paragraphs": [
+            "The retailer's guide sets when the ASN is due. Sent too early, it can describe cartons that never left. Sent late, it misses the window. For 3PL-fulfilled brands, the 945 warehouse shipping advice confirms what the 3PL actually shipped, with tracking and shipped quantities [^11](https://www.celigo.com/solutions/netsuite-edi-integration/). That's the document the ASN should wait for."
+          ],
+          "fix": "Trigger the 856 from the item fulfillment created by the 3PL's ship confirm, and alert on any released order with no confirmation inside the partner's window."
+        },
+        {
+          "id": "asn-cartons",
+          "heading": "3. The 856 doesn't match the cartons",
+          "paragraphs": [
+            "Many retailers want the ASN down to carton level, with a label on each carton that matches it. A split carton, a substitution or a partial pick means the receiving scan doesn't match the ASN, even when the ship notice was on time."
+          ],
+          "fix": "Build the ASN packaging from the warehouse's carton data, not from the order lines, and use the same carton ID on the label and in the 856."
+        },
+        {
+          "id": "invoice-810",
+          "heading": "4. The 810 doesn't match the PO or what shipped",
+          "paragraphs": [
+            "The invoice has to agree with the PO price and with the shipped quantity. One invoice for the full PO after a partial shipment, or a NetSuite price level that differs from the PO price, turns into a short-pay that someone in AR has to work out."
+          ],
+          "fix": "Invoice per shipment from the item fulfillment, carry the PO price through within a written tolerance, and run a saved search for invoices that don't match a shipment."
+        },
+        {
+          "id": "short-ships",
+          "heading": "5. Short-ships and backorders the retailer hears about last",
+          "paragraphs": [
+            "The short-ship itself is a warehouse problem. Not telling the retailer is an EDI problem. If the 855 and 856 don't reflect the backorder, the retailer finds out at receiving, which is the most expensive place to find out."
+          ],
+          "fix": "Decide per partner whether backorders are cancelled or shipped later, and make the 855, the 856 and the 810 all follow that rule."
+        },
+        {
+          "id": "deductions",
+          "heading": "6. Deductions nobody disputes",
+          "paragraphs": [
+            "The remittance arrives with deductions coded by the retailer, sometimes in a portal or a PDF instead of EDI. If AR applies the cash and writes off the difference, nobody connects the deduction to the 856 or 810 that caused it, and the same leak repeats."
+          ],
+          "fix": "Group deductions by reason code each month and trace the top ones back to a document. Most repeat deductions point to one mapping or timing rule.",
+          "paragraphsAfter": [
+            "Our [NetSuite EDI teardown](/blog/netsuite-edi-celigo-order-to-cash-breaks/) covers the eight places the flow itself breaks, from item cross-references to missing 997s."
+          ]
+        }
+      ],
+      "diagram": "flow",
+      "diagramPlacement": "after-heading"
+    },
+    {
+      "id": "sps-vs-celigo",
+      "heading": "SPS Commerce vs Celigo B2B Manager on NetSuite",
+      "type": "prose",
+      "headers": [
+        "",
+        "SPS Commerce Fulfillment",
+        "Celigo B2B Manager"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Model",
+            "Full-service EDI network [^5](https://www.spscommerce.com/edi-guide/edi-solution/)",
+            "EDI on the Celigo integration platform, in-house or with a partner [^10](https://www.celigo.com/platform/b2b-manager/)"
+          ]
+        },
+        {
+          "cells": [
+            "Partner setup and maps",
+            "SPS team handles maps and spec changes [^7](https://www.spscommerce.com/eur/integrated-fulfillment/system-integrations/netsuite/)",
+            "Prebuilt partner connectors, or profiles and mappings you define [^13](https://docs.celigo.com/hc/en-us/articles/55294499974939-EDI-connectors-for-B2B-Manager) [^10](https://www.celigo.com/platform/b2b-manager/)"
+          ]
+        },
+        {
+          "cells": [
+            "Monitoring and errors",
+            "SPS team, 24x7 support, MAX alerts [^5](https://www.spscommerce.com/edi-guide/edi-solution/) [^4](https://www.spscommerce.com/products/fulfillment/edi/)",
+            "EDI activity dashboard and alerts, watched by you or your partner [^14](https://docs.celigo.com/hc/en-us/articles/26149120219547-Monitor-EDI-X12-flows-and-documents) [^10](https://www.celigo.com/platform/b2b-manager/)"
+          ]
+        },
+        {
+          "cells": [
+            "NetSuite side",
+            "SuiteApp inside NetSuite [^8](https://www.spscommerce.com/blog/edi-integration-built-for-netsuite-spsa/)",
+            "NetSuite flows and templates on the same platform as your other integrations [^15](https://docs.celigo.com/hc/en-us/articles/28251891072411-Configure-and-run-the-flows-in-NetSuite-order-to-cash-EDI-for-B2B-Manager-X12-template)"
+          ]
+        },
+        {
+          "cells": [
+            "Deductions",
+            "Separate Revenue Recovery product [^9](https://www.spscommerce.com/products/revenue-recovery/)",
+            "Your AR process; trace with the lifecycle view [^14](https://docs.celigo.com/hc/en-us/articles/26149120219547-Monitor-EDI-X12-flows-and-documents)"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Both are established ways to run retailer EDI on NetSuite. They're built around different answers to one question: who owns EDI day to day?"
+      ],
+      "subsections": [
+        {
+          "id": "sps-network",
+          "heading": "SPS Commerce: a full-service network",
+          "paragraphs": [
+            "SPS describes Fulfillment as full-service EDI: a team that knows your trading partners' compliance requirements, handles EDI mapping updates for you, talks to the partner's EDI department about issues, and supports you 24x7 [^5](https://www.spscommerce.com/edi-guide/edi-solution/). Its Fulfillment page lists 300,000+ trading relationships and 46,000+ subscribing customers on the network [^4](https://www.spscommerce.com/products/fulfillment/edi/), and says its AI assistant, MAX, flags issues such as a missed ASN or a labeling error before they become deductions [^4](https://www.spscommerce.com/products/fulfillment/edi/).",
+            "On NetSuite, SPS offers a SuiteApp that works inside NetSuite and extends sales order, item fulfillment and inventory records for EDI [^8](https://www.spscommerce.com/blog/edi-integration-built-for-netsuite-spsa/). SPS manages EDI maps and spec changes, supports ASNs across fulfillment models with prebuilt integrations to shipping and WMS tools, and gives you visibility into order transaction status [^7](https://www.spscommerce.com/eur/integrated-fulfillment/system-integrations/netsuite/). SPS says 3,100+ NetSuite customers trust it [^6](https://www.spscommerce.com/integrated-fulfillment/system-integrations/netsuite/). Deduction recovery is a separate SPS product, Revenue Recovery [^9](https://www.spscommerce.com/products/revenue-recovery/)."
+          ]
+        },
+        {
+          "id": "celigo-b2b",
+          "heading": "Celigo B2B Manager: EDI on your integration platform",
+          "paragraphs": [
+            "Celigo positions B2B Manager as EDI you control: map, onboard, monitor and troubleshoot every document on the same platform as your integrations, run in-house or through a certified partner [^10](https://www.celigo.com/platform/b2b-manager/). You define mappings, business logic and validation rules [^10](https://www.celigo.com/platform/b2b-manager/), and EDI profiles hold each partner's validation rules in one place instead of spread across flows [^12](https://docs.celigo.com/hc/en-us/articles/28037678084123-Getting-started-with-EDI-B2B-Manager).",
+            "Connections run over AS2, FTP, SFTP or FTPS, or a VAN connector through ECGrid, and prebuilt trading partner connectors come premapped to that partner's documents [^13](https://docs.celigo.com/hc/en-us/articles/55294499974939-EDI-connectors-for-B2B-Manager). Celigo names Target, Walmart and Costco among them, and says it supports ASN packaging, PO changes and SDQ orders [^10](https://www.celigo.com/platform/b2b-manager/). On NetSuite, Celigo's order-to-cash X12 template turns 850s into sales orders, checking for an existing order by PO ID, trading partner and ISA ID first [^15](https://docs.celigo.com/hc/en-us/articles/28251891072411-Configure-and-run-the-flows-in-NetSuite-order-to-cash-EDI-for-B2B-Manager-X12-template). Monitoring is an EDI activity dashboard with acknowledgment tracking and a lifecycle view that groups an order's documents by PO number [^14](https://docs.celigo.com/hc/en-us/articles/26149120219547-Monitor-EDI-X12-flows-and-documents), plus exception alerts by Slack, Teams or email [^10](https://www.celigo.com/platform/b2b-manager/)."
+          ]
+        }
+      ],
+      "diagram": "compare",
+      "diagramPlacement": "after-paragraphs"
+    },
+    {
+      "id": "where-each-fits",
+      "heading": "Where each one fits",
+      "type": "prose",
+      "paragraphs": [
+        "**SPS still fits well** when you trade with a long list of retail partners, have no one in-house who owns integrations, and want a team that knows each retailer's rules and will call the partner when something breaks. It also fits if you want deduction recovery from the same vendor.",
+        "**Celigo B2B Manager fits well** when Celigo already runs your Shopify, 3PL or NetSuite flows, when EDI exceptions need NetSuite-side logic (pricing tolerances, backorder rules, 3PL ship confirms), and when you want EDI errors in the same place as every other integration error.",
+        "Neither tool fixes the six leaks on its own. An ASN that waits for the ship confirm, an invoice built per shipment and a monthly deduction review are design and ownership decisions. Make them first, then pick the tool that matches who will own them."
+      ]
+    },
+    {
+      "id": "five-questions",
+      "heading": "Five questions to answer before you choose",
+      "type": "prose",
+      "list": true,
+      "items": [
+        "How many retail partners do you trade with now, and how many in the next year?",
+        "Who on your team opens the EDI error queue today, and how fast?",
+        "Do your exceptions need NetSuite-side rules, or just correct documents?",
+        "Where does the 3PL ship confirm come in, and does the 856 wait for it?",
+        "Who traces deductions back to a document, and how often?"
+      ]
+    }
+  ],
+  "faq": {
+    "id": "faq",
+    "heading": "FAQ",
+    "intro": "",
+    "closing": "Related: the [NetSuite EDI teardown](/blog/netsuite-edi-celigo-order-to-cash-breaks/) and our [EDI trading partner onboarding](/edi-onboarding/) approach.",
+    "items": [
+      {
+        "q": "What is an EDI chargeback?",
+        "a": "A charge or deduction a retailer takes against a supplier for breaking its vendor compliance rules, such as a late or missing ship notice, an ASN that doesn't match the cartons, a labeling error, or a late or short delivery. Each retailer's vendor guide sets the rules and the amounts."
+      },
+      {
+        "q": "Is SPS Commerce or Celigo B2B Manager better for NetSuite?",
+        "a": "It depends on who will own EDI. SPS Commerce is a full-service network: its team manages maps, partner requirements and changes for you. Celigo B2B Manager runs EDI on the same integration platform as your other NetSuite flows, and you or a Celigo partner own the mappings, rules and monitoring."
+      },
+      {
+        "q": "Does Celigo B2B Manager connect to a VAN?",
+        "a": "Yes. Celigo's documentation lists AS2, FTP, SFTP and FTPS, plus a VAN connector through ECGrid, and prebuilt connectors for specific trading partners such as Target, Walmart and Costco."
+      },
+      {
+        "q": "Why do small EDI deductions add up?",
+        "a": "Because each one is easy to write off. A short-ship or ASN mismatch that repeats across POs shows up as many small deductions on remittances, and if nobody traces them back to the document that caused them, the same deduction comes back next month."
+      },
+      {
+        "q": "Where should we start if we're losing money to chargebacks?",
+        "a": "Pull one retailer's deductions for a quarter, group them by reason code, and trace the top few back to the 855, 856 or 810 that caused them. That tells you whether the fix is a mapping, a timing rule, a 3PL handoff or a process change."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Want us to trace one deduction with you?",
+    "body": "We specialize in Celigo and NetSuite integrations for ecommerce and order-to-cash, and we look after these connections day to day for ecommerce and wholesale teams on NetSuite. Bring one retailer deduction or short-pay, and we'll walk it back from the remittance to the document that caused it.",
+    "button": "Book a 30-minute call",
+    "href": "/celigo-audit/"
+  },
+  "sourcesNote": "Vendor pages and documentation were checked on Dec. 14, 2026. Retailer fines change; check your partner's current vendor guide.",
+  "sources": [
+    {
+      "title": "Supply Chain Dive, Walmart will fine suppliers for late, early deliveries (July 12, 2017)",
+      "url": "https://www.supplychaindive.com/news/Walmart-supplier-fine-logistics-delivery-OTIF-risk/446948/"
+    },
+    {
+      "title": "Grocery Dive, Walmart and Kroger fine suppliers for late or incomplete deliveries (Nov. 28, 2017)",
+      "url": "https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/"
+    },
+    {
+      "title": "SupplyPike, Walmart's OTIF Performance Metrics (updated Feb. 5, 2024)",
+      "url": "https://supplierwiki.supplypike.com/articles/walmart-otif-metrics"
+    },
+    {
+      "title": "SPS Commerce, Fulfillment product page",
+      "url": "https://www.spscommerce.com/products/fulfillment/edi/"
+    },
+    {
+      "title": "SPS Commerce, EDI solution page",
+      "url": "https://www.spscommerce.com/edi-guide/edi-solution/"
+    },
+    {
+      "title": "SPS Commerce, SPS Commerce for NetSuite",
+      "url": "https://www.spscommerce.com/integrated-fulfillment/system-integrations/netsuite/"
+    },
+    {
+      "title": "SPS Commerce, Fulfillment EDI for NetSuite",
+      "url": "https://www.spscommerce.com/eur/integrated-fulfillment/system-integrations/netsuite/"
+    },
+    {
+      "title": "SPS Commerce, Why EDI integration that's Built for Oracle NetSuite matters (March 9, 2020)",
+      "url": "https://www.spscommerce.com/blog/edi-integration-built-for-netsuite-spsa/"
+    },
+    {
+      "title": "SPS Commerce, Revenue Recovery product page",
+      "url": "https://www.spscommerce.com/products/revenue-recovery/"
+    },
+    {
+      "title": "Celigo, B2B Manager for EDI",
+      "url": "https://www.celigo.com/platform/b2b-manager/"
+    },
+    {
+      "title": "Celigo, NetSuite EDI integration",
+      "url": "https://www.celigo.com/solutions/netsuite-edi-integration/"
+    },
+    {
+      "title": "Celigo Help Center, Getting started with EDI-B2B Manager",
+      "url": "https://docs.celigo.com/hc/en-us/articles/28037678084123-Getting-started-with-EDI-B2B-Manager"
+    },
+    {
+      "title": "Celigo Help Center, EDI connectors for B2B Manager",
+      "url": "https://docs.celigo.com/hc/en-us/articles/55294499974939-EDI-connectors-for-B2B-Manager"
+    },
+    {
+      "title": "Celigo Help Center, Track an order's EDI documents with the dashboard's lifecycle view",
+      "url": "https://docs.celigo.com/hc/en-us/articles/26149120219547-Monitor-EDI-X12-flows-and-documents"
+    },
+    {
+      "title": "Celigo Help Center, NetSuite order to cash: EDI for B2B Manager (X12) template flows",
+      "url": "https://docs.celigo.com/hc/en-us/articles/28251891072411-Configure-and-run-the-flows-in-NetSuite-order-to-cash-EDI-for-B2B-Manager-X12-template"
+    }
+  ]
+}
