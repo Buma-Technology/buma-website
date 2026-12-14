@@ -243,7 +243,14 @@ def rich(text: str) -> str:
             out.append(f"<em>{escape(part[1:-1])}</em>")
         elif part.startswith("[") and "](" in part and part.endswith(")"):
             label, href = part[1:-1].split("](", 1)
-            out.append(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>')
+            # [^n](url) is a numbered citation. Plain [label](url) links are unchanged.
+            if re.fullmatch(r"\^\d+", label):
+                n = label[1:]
+                out.append(
+                    f'<a class="cite" href="{escape(href, quote=True)}" rel="noopener" target="_blank">[{escape(n)}]</a>'
+                )
+            else:
+                out.append(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>')
         else:
             out.append(escape(part))
     return "".join(out)
@@ -425,6 +432,8 @@ def toc_items(post: dict) -> list[tuple[str, str]]:
     faq = post.get("faq") or {}
     if faq.get("items"):
         items.append((faq.get("id") or "faq", faq.get("heading") or "FAQ"))
+    if post.get("sources"):
+        items.append(("sources", "Sources"))
     if post.get("related"):
         items.append(("related-reading", "Related reading"))
     return items
@@ -487,6 +496,14 @@ def render_paragraphs(items: list[str] | None) -> str:
     return "\n".join(f"<p>{rich(p)}</p>" for p in items or [])
 
 
+def cell_html(value: object) -> str:
+    text = str(value)
+    # Only citation markers produce markup. Other cells stay escaped.
+    if "[^" in text and "](" in text:
+        return rich(text)
+    return escape(text)
+
+
 def render_table(section: dict) -> str:
     headers = section.get("headers") or ["Failure mode", "What happens"]
     rows = section.get("rows") or []
@@ -497,7 +514,7 @@ def render_table(section: dict) -> str:
         cells = row.get("cells")
         if not cells:
             cells = [row.get("mode") or "", row.get("what") or ""]
-        body_rows.append("<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in cells) + "</tr>")
+        body_rows.append("<tr>" + "".join(f"<td>{cell_html(c)}</td>" for c in cells) + "</tr>")
     return (
         '<div class="blog-table-wrap">\n'
         f'<table class="blog-table{wide}">\n'
@@ -541,9 +558,14 @@ def render_sections(post: dict) -> str:
             out.append(f'<div class="blog-checklist">\n<ul>\n{items}\n</ul>\n</div>')
         else:
             out.append(render_paragraphs(section.get("paragraphs")))
+            if section.get("list"):
+                items = "\n".join(f"<li>{rich(item)}</li>" for item in section.get("items") or [])
+                out.append(f'<ul class="blog-list">\n{items}\n</ul>')
+            if section.get("diagram") and placement == "after-paragraphs":
+                out.append(render_named_diagram(post, section["diagram"]))
             for sub in section.get("subsections") or []:
                 out.append(render_subsection(sub, post))
-        if section.get("diagram") and placement != "after-heading":
+        if section.get("diagram") and placement not in ("after-heading", "after-paragraphs"):
             out.append(render_named_diagram(post, section["diagram"]))
         # A prose section can carry a table after its body. Failure tables
         # already rendered above, so this does not change posts that use type.
@@ -582,6 +604,26 @@ def render_faq(post: dict) -> str:
         f'<section class="blog-faq" id="{sid}" aria-labelledby="{sid}-h">\n'
         f'<h2 id="{sid}-h">{heading}</h2>\n'
         f"{intro}\n" + "\n".join(parts) + closing + "\n</section>"
+    )
+
+
+def render_sources(post: dict) -> str:
+    sources = post.get("sources") or []
+    if not sources:
+        return ""
+    note = post.get("sourcesNote") or ""
+    note_html = f'<p class="srcnote">{escape(note)}</p>\n' if note else ""
+    items = []
+    for item in sources:
+        title = escape(item.get("title") or "")
+        href = escape(item.get("url") or "", quote=True)
+        items.append(f'<li><a href="{href}" rel="noopener" target="_blank">{title}</a></li>')
+    return (
+        '<h2 id="sources">Sources</h2>\n'
+        f"{note_html}"
+        '<ol class="sources">\n'
+        + "\n".join(items)
+        + "\n</ol>"
     )
 
 
@@ -680,6 +722,8 @@ def article_schema(post: dict) -> dict:
     ]
     if post.get("about"):
         graph[0]["about"] = post["about"]
+    if post.get("citation"):
+        graph[0]["citation"] = post["citation"]
     if faq_entities:
         graph.append({"@type": "FAQPage", "mainEntity": faq_entities})
     return {"@context": "https://schema.org", "@graph": graph}
@@ -701,6 +745,12 @@ def render_post(post: dict) -> str:
             class_name="blog-hero-img",
         )
     intro = render_paragraphs(post.get("intro"))
+    sources_html = render_sources(post)
+    sources_after = (
+        f'\n    <div class="blog-prose blog-sources">\n      {sources_html}\n    </div>'
+        if sources_html
+        else ""
+    )
     canonical = canonical_url(post)
     og_file = post.get("ogImage") or hero_file or "header.png"
     og = f"{SITE}{asset_url(post, og_file)}"
@@ -741,7 +791,7 @@ def render_post(post: dict) -> str:
     </div>
     {render_faq(post)}
     {render_related(post)}
-    {render_cta(post)}
+    {render_cta(post)}{sources_after}
   </article>
 </main>
 {FOOTER}
