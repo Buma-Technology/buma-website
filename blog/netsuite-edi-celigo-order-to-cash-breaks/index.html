@@ -756,7 +756,7 @@ td a.cite {
         "https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/header.png"
       ],
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-15",
       "url": "https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -850,6 +850,38 @@ td a.cite {
             "@type": "Answer",
             "text": "Copy the structure, not the mapping. Keep one flow pattern per document type and put the partner-specific rules (item identifier, location codes, label format, ASN timing) in configuration, so partner two is a setup task and not a new build."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did the retailer short-pay the invoice after the 850 landed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the details around the purchase order: the price on the 850 does not match the NetSuite price level, an item number does not match your SKU, or the invoice was built from the order instead of the shipment. Build the 810 from the item fulfillment and the 3PL's ship confirm, and hold orders whose price falls outside tolerance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does NetSuite EDI on Celigo usually break?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eight places: the 850 item does not match your SKU, ship-to and DC codes do not map to a location, the 850 price does not match the NetSuite price level, duplicate POs and PO changes with a missing 855, the 3PL hop and inventory feed, an 856 that does not describe what is in the carton, an 810 that does not match what shipped, and missing 997s on flows nobody watches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should own each EDI exception?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write down an owner before the first partner goes live. In the post's table: merchandising or ecommerce for an unknown item on an 850, customer service or ops for an unknown ship-to code, sales ops or finance for a price outside tolerance, a systems admin for duplicate POs and rejected or missing 997s, warehouse or logistics for a missing ship confirm, and finance for an invoice that does not match the shipment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we check that EDI is holding for one partner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pull one week of documents for one partner and compare: 850s received against NetSuite sales orders by PO number, orders where the 850 price differs from NetSuite, shipped orders with no 856 or a late one, 856 cartons and quantities against the item fulfillment, 810s that do not match the shipment, and outbound documents with no 997. If several have more than a handful of records, the flow is moving documents but the order-to-cash chain is not holding."
+          }
         }
       ]
     }
@@ -907,7 +939,7 @@ td a.cite {
 
     <div class="blog-summary">
   <p class="blog-summary-label">The short answer</p>
-  <p>With NetSuite EDI on Celigo, the purchase order usually arrives. The break is in the details around it: the retailer&#x27;s item number doesn&#x27;t match your SKU, the ship-to code doesn&#x27;t map to a location, the ship notice describes the order instead of the carton, and the invoice doesn&#x27;t match what shipped. You fix it by keeping partner cross-references as data in NetSuite, building the 856 and 810 from the item fulfillment and the 3PL&#x27;s ship confirm, and making every rejection and missing acknowledgment alert a person.</p>
+  <p>With NetSuite EDI on Celigo, the retailer&#x27;s purchase order usually arrives. The break is in the details around it: item numbers that do not match your SKU, ship-to codes that do not map to a location, ship notices that describe the order instead of the carton, and invoices that do not match what shipped. You fix it by keeping partner cross-references as data in NetSuite, building the 856 and 810 from the item fulfillment and the 3PL&#x27;s ship confirm, and making every rejection and missing acknowledgment alert a person.</p>
 </div>
 
     <nav class="blog-toc" aria-label="Table of contents">
@@ -1064,6 +1096,22 @@ td a.cite {
 <details class="blog-faq-item">
   <summary>Can we copy one retailer&#x27;s build for the next one?</summary>
   <p>Copy the structure, not the mapping. Keep one flow pattern per document type and put the partner-specific rules (item identifier, location codes, label format, ASN timing) in configuration, so partner two is a setup task and not a new build.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>Why did the retailer short-pay the invoice after the 850 landed?</summary>
+  <p>Usually the details around the purchase order: the price on the 850 does not match the NetSuite price level, an item number does not match your SKU, or the invoice was built from the order instead of the shipment. Build the 810 from the item fulfillment and the 3PL&#x27;s ship confirm, and hold orders whose price falls outside tolerance.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>Where does NetSuite EDI on Celigo usually break?</summary>
+  <p>Eight places: the 850 item does not match your SKU, ship-to and DC codes do not map to a location, the 850 price does not match the NetSuite price level, duplicate POs and PO changes with a missing 855, the 3PL hop and inventory feed, an 856 that does not describe what is in the carton, an 810 that does not match what shipped, and missing 997s on flows nobody watches.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>Who should own each EDI exception?</summary>
+  <p>Write down an owner before the first partner goes live. In the post&#x27;s table: merchandising or ecommerce for an unknown item on an 850, customer service or ops for an unknown ship-to code, sales ops or finance for a price outside tolerance, a systems admin for duplicate POs and rejected or missing 997s, warehouse or logistics for a missing ship confirm, and finance for an invoice that does not match the shipment.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>How do we check that EDI is holding for one partner?</summary>
+  <p>Pull one week of documents for one partner and compare: 850s received against NetSuite sales orders by PO number, orders where the 850 price differs from NetSuite, shipped orders with no 856 or a late one, 856 cartons and quantities against the item fulfillment, 810s that do not match the shipment, and outbound documents with no 997. If several have more than a handful of records, the flow is moving documents but the order-to-cash chain is not holding.</p>
 </details>
 <p class="blog-faq-closing">Related: the <a href="/blog/netsuite-order-to-cash-failure-points/">order-to-cash teardown</a>, the <a href="/blog/celigo-shopify-order-import-failures/">Shopify order import teardown</a> and our <a href="/edi-onboarding/">EDI onboarding</a> approach.</p>
 </section>

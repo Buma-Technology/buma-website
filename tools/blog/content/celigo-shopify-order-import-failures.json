@@ -7,7 +7,7 @@
   "h1": "Shopify to NetSuite order sync: the order landed, so why doesn't it match Shopify?",
   "description": "Shopify orders landing in NetSuite with wrong totals, missing lines or duplicate customers: seven places the Celigo import breaks, and the fix for each.",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-15",
   "readingTime": "8 min read",
   "audience": "For ecommerce ops leads, NetSuite admins and finance teams running Shopify on Celigo",
   "source": "GTM final copy (blog post 2, v2, 2026-12-03) from blog-post-2/post.html. Draft, not published.",
@@ -23,7 +23,7 @@
   },
   "summary": {
     "label": "The short answer",
-    "text": "With Shopify to NetSuite order sync, the order usually arrives. The problem is in the details: the customer, lines, discounts, tax, shipping or payments don't match what Shopify shows. You fix it by setting one external ID for every Shopify order, deciding which system owns each field, carrying Shopify's tax and discount amounts instead of letting NetSuite recalculate them, and syncing edits, fulfillments and refunds back through the same keys."
+    "text": "In Shopify to NetSuite order sync, the order usually arrives. What breaks is the detail: the customer, lines, discounts, tax, shipping or payments land differently from what Shopify shows. You fix it with one external ID for every Shopify order, a decision on which system owns each field, Shopify's tax and discount amounts carried over instead of recalculated, and edits, fulfillments and refunds synced back through the same keys."
   },
   "hero": {
     "file": "header.png",
@@ -297,6 +297,18 @@
       {
         "q": "Do we need to replace our Celigo integration to fix Shopify order sync?",
         "a": "Usually not. Most of these issues are trigger, key, mapping and exception-handling problems. They can be fixed on the Celigo flows you already run."
+      },
+      {
+        "q": "Why are Shopify orders missing from NetSuite?",
+        "a": "Some orders never arrive because the import trigger excludes their financial status, or because the flow errored. B2B and cash-on-delivery orders sitting in pending payment are a common case. Add a saved search of Shopify orders that should be in NetSuite and are not, and check the Celigo error queue."
+      },
+      {
+        "q": "What do common Shopify to NetSuite order sync errors mean?",
+        "a": "\"This record already exists\" means a create was attempted with an external ID already in use, so the flow should update. \"A customer record with this ID already exists\" usually means customer auto-numbering is off and the customer ID comes from the name. Order lines on a placeholder item mean the default item caught an unmatched or missing SKU. A fulfillment NetSuite shows as shipped but Shopify shows as unfulfilled points to the fulfillment export saved search or a Picked versus Shipped status."
+      },
+      {
+        "q": "How can we check that Shopify and NetSuite orders match?",
+        "a": "Compare one week in both systems: the count of Shopify orders against NetSuite sales orders and cash sales with a Shopify external ID, orders whose NetSuite total differs, orders with lines on a placeholder item, duplicate customers for the same buyer, orders edited after import, shipped fulfillments Shopify still shows as unfulfilled, and Shopify refunds with no matching cash refund or credit memo. If more than a handful come back, the sync is delivering orders but not matching them."
       }
     ]
   },

@@ -7,7 +7,7 @@
   "h1": "EDI chargebacks on NetSuite: where the money leaks, and how SPS and Celigo B2B Manager compare",
   "description": "Where retailer EDI quietly costs NetSuite brands money: late ASNs, 810 mismatches, missing 855s, deductions nobody disputes. Then SPS vs Celigo B2B Manager.",
   "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "readingTime": "9 min read",
   "audience": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams selling to retailers over EDI",
   "source": "GTM final copy (blog post 4, 2026-12-14) from blog-post-4-edi-chargebacks/post.html. Draft, not published.",
@@ -23,7 +23,7 @@
   },
   "summary": {
     "label": "The short answer",
-    "text": "Most EDI revenue loss isn't one big fine. It's a ship notice sent before the warehouse confirmed the shipment, an invoice that doesn't match what shipped, and small deductions that get written off instead of traced. On NetSuite, SPS Commerce and Celigo B2B Manager can both run retailer EDI. SPS is a full-service network that manages maps and partner requirements for you. Celigo B2B Manager puts EDI on the same platform as your other integrations, with you or a partner owning the mappings and monitoring. The right choice depends on who will own EDI exceptions, not on which tool has more features."
+    "text": "Most EDI revenue loss is not one big fine. It is a ship notice sent before the warehouse confirmed the shipment, an invoice that does not match what shipped, and small deductions written off instead of traced. On NetSuite, SPS Commerce and Celigo B2B Manager can both run retailer EDI: SPS is a full-service network that manages maps and partner requirements for you, and Celigo B2B Manager puts EDI on the same platform as your other integrations, with you or a partner owning the mappings and monitoring. The right choice depends on who will own EDI exceptions."
   },
   "hero": {
     "file": "header.png",
@@ -277,6 +277,22 @@
       {
         "q": "Where should we start if we're losing money to chargebacks?",
         "a": "Pull one retailer's deductions for a quarter, group them by reason code, and trace the top few back to the 855, 856 or 810 that caused them. That tells you whether the fix is a mapping, a timing rule, a 3PL handoff or a process change."
+      },
+      {
+        "q": "Where does EDI revenue leak between the 850 and the remittance?",
+        "a": "Six places: the 855 says yes to stock you cannot ship, the 856 goes out before the shipment is confirmed, the 856 does not match the cartons, the 810 does not match the PO or what shipped, short-ships and backorders reach the retailer last, and deductions go undisputed."
+      },
+      {
+        "q": "What should we answer before choosing SPS Commerce or Celigo B2B Manager?",
+        "a": "Five questions: how many retail partners you trade with now and in the next year, who on your team opens the EDI error queue and how fast, whether your exceptions need NetSuite-side rules or just correct documents, where the 3PL ship confirm comes in and whether the 856 waits for it, and who traces deductions back to a document and how often."
+      },
+      {
+        "q": "When does SPS Commerce fit, and when does Celigo B2B Manager?",
+        "a": "SPS fits when you trade with a long list of retail partners, have no one in-house who owns integrations, and want a team that knows each retailer's rules. Celigo B2B Manager fits when Celigo already runs your Shopify, 3PL or NetSuite flows, when EDI exceptions need NetSuite-side logic, and when you want EDI errors in the same place as every other integration error."
+      },
+      {
+        "q": "What do retailers charge for EDI and delivery failures?",
+        "a": "Each retailer's vendor guide sets its own rules and amounts. The post cites published examples, not current rates. A 2017 report said Walmart's on-time, in-full program fined suppliers 3% of the value of late or incomplete shipments, and that Kroger charged $500 per day for deliveries past a two-day window. Walmart's OTIF targets from February 2024 were reported as 90% of cases on time for prepaid freight, 98% ready on time for collect, and 95% in full. Check your partner's current vendor guide."
       }
     ]
   },

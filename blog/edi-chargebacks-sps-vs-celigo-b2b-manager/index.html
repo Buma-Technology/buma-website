@@ -756,7 +756,7 @@ td a.cite {
         "https://bumatechnology.com/blog/edi-chargebacks-sps-vs-celigo-b2b-manager/header.png"
       ],
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-15",
       "url": "https://bumatechnology.com/blog/edi-chargebacks-sps-vs-celigo-b2b-manager/",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -868,6 +868,38 @@ td a.cite {
             "@type": "Answer",
             "text": "Pull one retailer's deductions for a quarter, group them by reason code, and trace the top few back to the 855, 856 or 810 that caused them. That tells you whether the fix is a mapping, a timing rule, a 3PL handoff or a process change."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does EDI revenue leak between the 850 and the remittance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six places: the 855 says yes to stock you cannot ship, the 856 goes out before the shipment is confirmed, the 856 does not match the cartons, the 810 does not match the PO or what shipped, short-ships and backorders reach the retailer last, and deductions go undisputed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should we answer before choosing SPS Commerce or Celigo B2B Manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Five questions: how many retail partners you trade with now and in the next year, who on your team opens the EDI error queue and how fast, whether your exceptions need NetSuite-side rules or just correct documents, where the 3PL ship confirm comes in and whether the 856 waits for it, and who traces deductions back to a document and how often."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does SPS Commerce fit, and when does Celigo B2B Manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SPS fits when you trade with a long list of retail partners, have no one in-house who owns integrations, and want a team that knows each retailer's rules. Celigo B2B Manager fits when Celigo already runs your Shopify, 3PL or NetSuite flows, when EDI exceptions need NetSuite-side logic, and when you want EDI errors in the same place as every other integration error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do retailers charge for EDI and delivery failures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each retailer's vendor guide sets its own rules and amounts. The post cites published examples, not current rates. A 2017 report said Walmart's on-time, in-full program fined suppliers 3% of the value of late or incomplete shipments, and that Kroger charged $500 per day for deliveries past a two-day window. Walmart's OTIF targets from February 2024 were reported as 90% of cases on time for prepaid freight, 98% ready on time for collect, and 95% in full. Check your partner's current vendor guide."
+          }
         }
       ]
     }
@@ -925,7 +957,7 @@ td a.cite {
 
     <div class="blog-summary">
   <p class="blog-summary-label">The short answer</p>
-  <p>Most EDI revenue loss isn&#x27;t one big fine. It&#x27;s a ship notice sent before the warehouse confirmed the shipment, an invoice that doesn&#x27;t match what shipped, and small deductions that get written off instead of traced. On NetSuite, SPS Commerce and Celigo B2B Manager can both run retailer EDI. SPS is a full-service network that manages maps and partner requirements for you. Celigo B2B Manager puts EDI on the same platform as your other integrations, with you or a partner owning the mappings and monitoring. The right choice depends on who will own EDI exceptions, not on which tool has more features.</p>
+  <p>Most EDI revenue loss is not one big fine. It is a ship notice sent before the warehouse confirmed the shipment, an invoice that does not match what shipped, and small deductions written off instead of traced. On NetSuite, SPS Commerce and Celigo B2B Manager can both run retailer EDI: SPS is a full-service network that manages maps and partner requirements for you, and Celigo B2B Manager puts EDI on the same platform as your other integrations, with you or a partner owning the mappings and monitoring. The right choice depends on who will own EDI exceptions.</p>
 </div>
 
     <nav class="blog-toc" aria-label="Table of contents">
@@ -1065,6 +1097,22 @@ td a.cite {
 <details class="blog-faq-item">
   <summary>Where should we start if we&#x27;re losing money to chargebacks?</summary>
   <p>Pull one retailer&#x27;s deductions for a quarter, group them by reason code, and trace the top few back to the 855, 856 or 810 that caused them. That tells you whether the fix is a mapping, a timing rule, a 3PL handoff or a process change.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>Where does EDI revenue leak between the 850 and the remittance?</summary>
+  <p>Six places: the 855 says yes to stock you cannot ship, the 856 goes out before the shipment is confirmed, the 856 does not match the cartons, the 810 does not match the PO or what shipped, short-ships and backorders reach the retailer last, and deductions go undisputed.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>What should we answer before choosing SPS Commerce or Celigo B2B Manager?</summary>
+  <p>Five questions: how many retail partners you trade with now and in the next year, who on your team opens the EDI error queue and how fast, whether your exceptions need NetSuite-side rules or just correct documents, where the 3PL ship confirm comes in and whether the 856 waits for it, and who traces deductions back to a document and how often.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>When does SPS Commerce fit, and when does Celigo B2B Manager?</summary>
+  <p>SPS fits when you trade with a long list of retail partners, have no one in-house who owns integrations, and want a team that knows each retailer&#x27;s rules. Celigo B2B Manager fits when Celigo already runs your Shopify, 3PL or NetSuite flows, when EDI exceptions need NetSuite-side logic, and when you want EDI errors in the same place as every other integration error.</p>
+</details>
+<details class="blog-faq-item">
+  <summary>What do retailers charge for EDI and delivery failures?</summary>
+  <p>Each retailer&#x27;s vendor guide sets its own rules and amounts. The post cites published examples, not current rates. A 2017 report said Walmart&#x27;s on-time, in-full program fined suppliers 3% of the value of late or incomplete shipments, and that Kroger charged $500 per day for deliveries past a two-day window. Walmart&#x27;s OTIF targets from February 2024 were reported as 90% of cases on time for prepaid freight, 98% ready on time for collect, and 95% in full. Check your partner&#x27;s current vendor guide.</p>
 </details>
 <p class="blog-faq-closing">Related: the <a href="/blog/netsuite-edi-celigo-order-to-cash-breaks/">NetSuite EDI teardown</a> and our <a href="/edi-onboarding/">EDI trading partner onboarding</a> approach.</p>
 </section>
