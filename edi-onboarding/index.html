@@ -82,6 +82,38 @@
         "@type": "Answer",
         "text": "Fixed fee, scoped after discovery. Optional managed services after go-live."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What breaks first when a retailer requires EDI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually the translation and the ship notice. Purchase order item numbers, ship-to codes and pack terms do not match NetSuite, so someone translates by hand. ASNs get built from the order instead of what was packed, and partial shipments, split cartons and late transmission show up as chargebacks weeks later. Rejected 997s and failed mappings then queue in a dashboard nobody opens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do we need to bring to discovery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The partner's vendor guide, your current VAN or EDI setup, your Celigo instance, your NetSuite item and customer setup, and the 3PL path. It also helps to bring the partner's test calendar. A structured proposal comes before any work starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does an EDI onboarding engagement run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four steps. Discovery covers the vendor guides, current setup and 3PL path. Architecture and build covers the document flows, partner mapping, cross-references, error queues and sandbox testing with real documents. Partner testing and go-live runs on the trading partner's calendar, with production monitoring. Then the next partner is configuration on a runbook and pattern, not a project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do late or mismatched ASNs turn into chargebacks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ASN built from the order, not from what was packed, does not match the carton the retailer scans. Partial shipments, split cartons and late transmission then show up as chargebacks weeks later. Buma builds the 856 from the 3PL's ship confirm, so it describes what left the dock."
+      }
     }
   ]
 }
@@ -145,6 +177,7 @@
   <div class="container">
     <div class="page-hero-inner">
       <h1 class="display">The retailer said yes. <span class="dim">Now they want EDI by the first PO.</span></h1>
+      <p class="lede">Buma onboards retail EDI trading partners on Celigo and NetSuite. The 850 becomes a NetSuite sales order, the 856 is built from what the warehouse actually shipped, and the 810 and 997 follow. Each document type is one Celigo flow pattern with partner-specific mapping kept as configuration, so partner two and three are setup, not new builds. Scope is a fixed fee after discovery, with optional managed services afterward.</p>
       <p class="lede">Winning the account is the easy part. The vendor guide arrives with a test window, a compliance calendar, and a chargeback schedule. Until the 850 lands in NetSuite as a real sales order and the 856 leaves with the carton, someone in ops is reading PDFs and keying orders.</p>
       <div class="page-hero-ctas">
         <a href="/contact" class="btn btn-primary btn-big" data-leadform>Book a 30-minute call <span class="arrow">→</span></a>
@@ -242,6 +275,10 @@
         <div class="faq-item"><button class="faq-q" type="button">How do you handle ASNs when a 3PL ships the order?<span class="faq-toggle">+</span></button><div class="faq-a">The 3PL's ship-confirm (cartons, tracking, quantities) comes back through Celigo into NetSuite first. The 856 is built from that fulfillment, so it matches what left the dock.</div></div>
         <div class="faq-item"><button class="faq-q" type="button">Which documents do you typically cover?<span class="faq-toggle">+</span></button><div class="faq-a">Commonly 850, 855, 856, 810, and 846, plus 997 acknowledgments. Scope follows each partner's vendor guide.</div></div>
         <div class="faq-item"><button class="faq-q" type="button">How is it priced?<span class="faq-toggle">+</span></button><div class="faq-a">Fixed fee, scoped after discovery. Optional managed services after go-live.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button">What breaks first when a retailer requires EDI?<span class="faq-toggle">+</span></button><div class="faq-a">Usually the translation and the ship notice. Purchase order item numbers, ship-to codes and pack terms do not match NetSuite, so someone translates by hand. ASNs get built from the order instead of what was packed, and partial shipments, split cartons and late transmission show up as chargebacks weeks later. Rejected 997s and failed mappings then queue in a dashboard nobody opens.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button">What do we need to bring to discovery?<span class="faq-toggle">+</span></button><div class="faq-a">The partner's vendor guide, your current VAN or EDI setup, your Celigo instance, your NetSuite item and customer setup, and the 3PL path. It also helps to bring the partner's test calendar. A structured proposal comes before any work starts.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button">How does an EDI onboarding engagement run?<span class="faq-toggle">+</span></button><div class="faq-a">Four steps. Discovery covers the vendor guides, current setup and 3PL path. Architecture and build covers the document flows, partner mapping, cross-references, error queues and sandbox testing with real documents. Partner testing and go-live runs on the trading partner's calendar, with production monitoring. Then the next partner is configuration on a runbook and pattern, not a project.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button">Why do late or mismatched ASNs turn into chargebacks?<span class="faq-toggle">+</span></button><div class="faq-a">An ASN built from the order, not from what was packed, does not match the carton the retailer scans. Partial shipments, split cartons and late transmission then show up as chargebacks weeks later. Buma builds the 856 from the 3PL's ship confirm, so it describes what left the dock.</div></div>
       </div>
     </div>
   </div>

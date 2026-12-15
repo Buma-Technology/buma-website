@@ -7,7 +7,7 @@
   "h1": "NetSuite EDI on Celigo: the 850 landed, so why did the retailer short-pay the invoice?",
   "description": "Retailer EDI landing in NetSuite wrong: bad item codes, ship-to mismatches, late ASNs, short-paid invoices. Eight places the flow breaks and the fix for each.",
   "datePublished": "2026-12-09",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-15",
   "readingTime": "8 min read",
   "audience": "For ecommerce and wholesale ops leads, NetSuite admins and finance teams running retailer EDI on Celigo",
   "source": "GTM final copy (blog post 3, 2026-12-09) from blog-post-3-edi/post.html. Draft, not published.",
@@ -23,7 +23,7 @@
   },
   "summary": {
     "label": "The short answer",
-    "text": "With NetSuite EDI on Celigo, the purchase order usually arrives. The break is in the details around it: the retailer's item number doesn't match your SKU, the ship-to code doesn't map to a location, the ship notice describes the order instead of the carton, and the invoice doesn't match what shipped. You fix it by keeping partner cross-references as data in NetSuite, building the 856 and 810 from the item fulfillment and the 3PL's ship confirm, and making every rejection and missing acknowledgment alert a person."
+    "text": "With NetSuite EDI on Celigo, the retailer's purchase order usually arrives. The break is in the details around it: item numbers that do not match your SKU, ship-to codes that do not map to a location, ship notices that describe the order instead of the carton, and invoices that do not match what shipped. You fix it by keeping partner cross-references as data in NetSuite, building the 856 and 810 from the item fulfillment and the 3PL's ship confirm, and making every rejection and missing acknowledgment alert a person."
   },
   "hero": {
     "file": "header.png",
@@ -314,6 +314,22 @@
       {
         "q": "Can we copy one retailer's build for the next one?",
         "a": "Copy the structure, not the mapping. Keep one flow pattern per document type and put the partner-specific rules (item identifier, location codes, label format, ASN timing) in configuration, so partner two is a setup task and not a new build."
+      },
+      {
+        "q": "Why did the retailer short-pay the invoice after the 850 landed?",
+        "a": "Usually the details around the purchase order: the price on the 850 does not match the NetSuite price level, an item number does not match your SKU, or the invoice was built from the order instead of the shipment. Build the 810 from the item fulfillment and the 3PL's ship confirm, and hold orders whose price falls outside tolerance."
+      },
+      {
+        "q": "Where does NetSuite EDI on Celigo usually break?",
+        "a": "Eight places: the 850 item does not match your SKU, ship-to and DC codes do not map to a location, the 850 price does not match the NetSuite price level, duplicate POs and PO changes with a missing 855, the 3PL hop and inventory feed, an 856 that does not describe what is in the carton, an 810 that does not match what shipped, and missing 997s on flows nobody watches."
+      },
+      {
+        "q": "Who should own each EDI exception?",
+        "a": "Write down an owner before the first partner goes live. In the post's table: merchandising or ecommerce for an unknown item on an 850, customer service or ops for an unknown ship-to code, sales ops or finance for a price outside tolerance, a systems admin for duplicate POs and rejected or missing 997s, warehouse or logistics for a missing ship confirm, and finance for an invoice that does not match the shipment."
+      },
+      {
+        "q": "How do we check that EDI is holding for one partner?",
+        "a": "Pull one week of documents for one partner and compare: 850s received against NetSuite sales orders by PO number, orders where the 850 price differs from NetSuite, shipped orders with no 856 or a late one, 856 cartons and quantities against the item fulfillment, 810s that do not match the shipment, and outbound documents with no 997. If several have more than a handful of records, the flow is moving documents but the order-to-cash chain is not holding."
       }
     ]
   },

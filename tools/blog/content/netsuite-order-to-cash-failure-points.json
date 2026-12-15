@@ -7,7 +7,7 @@
   "h1": "NetSuite order-to-cash integration issues: the order synced, so why is it still broken?",
   "description": "The order reached NetSuite, but order-to-cash still breaks. Seven places Celigo and NetSuite order flows fail after sync, how to diagnose them, and how to fix them.",
   "datePublished": "2026-11-25",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-15",
   "readingTime": "8 min read",
   "audience": "For COOs, IT leads and NetSuite admins running Celigo",
   "source": "GTM final sample (CNT-101) from /workspace/buma-gtm/content/blog-sample/post.html. Layout review only.",
@@ -23,7 +23,7 @@
   },
   "summary": {
     "label": "The short answer",
-    "text": "Most NetSuite order-to-cash integration issues don't happen when the order syncs. They happen in the handoffs after it: release to the 3PL, item fulfillment and tracking, inventory, payment and deposit application, refunds, and the month-end reconciliation. You fix them by giving every record in that chain a defined NetSuite transaction, a defined failure behavior and a named owner, then monitoring exceptions instead of successes."
+    "text": "Most NetSuite order-to-cash integration issues do not happen when the order syncs. They happen in the handoffs after it: release to the 3PL, item fulfillment and tracking, inventory, payments and the invoice, refunds, and month-end. You fix them by giving every record in that chain a defined NetSuite transaction, a defined failure behavior and a named owner, then monitoring exceptions instead of successes."
   },
   "hero": {
     "file": "header.png",
@@ -241,6 +241,22 @@
       {
         "q": "How long does a trace take?",
         "a": "One working session for a single channel. The point is to find where records stall, not to fix everything on day one."
+      },
+      {
+        "q": "Why is a NetSuite order still broken after it synced?",
+        "a": "Because the sync only proves the order was imported. Order-to-cash is a chain of records: sales order, item fulfillment, invoice or cash sale, payment or deposit application, and sometimes a return authorization, item receipt and credit memo or cash refund. The failures happen in the handoffs between them."
+      },
+      {
+        "q": "What should we check first in NetSuite?",
+        "a": "Pull five things: sales orders older than 48 hours with no item fulfillment and no hold reason, item fulfillments with no invoice or cash sale, customer deposits unapplied for more than 7 days, storefront refunds in the last 30 days with no matching credit memo or cash refund, and orders with the same external order ID appearing more than once. More than a handful in any of them means an order-to-cash problem the \"orders synced\" number will not show."
+      },
+      {
+        "q": "Who should own each order-to-cash failure?",
+        "a": "Write down an owner for each failure type. In the post's table: a systems admin for order import timeouts, ecommerce or merchandising for unknown SKUs, operations for 3PL rejections and for orders with no fulfillment after the SLA, operations and finance for inventory variances, and finance for refunds with no credit memo. If a failure type has no owner, the flow is live but nobody owns it."
+      },
+      {
+        "q": "Which order-to-cash failures are safe to retry automatically?",
+        "a": "An order import timeout is safe to retry if the import is keyed on an external ID, so the retry updates the order instead of creating a second one. An unknown SKU is not, because the item must exist first. A 3PL rejection is not, because the data needs fixing."
       }
     ]
   },
