@@ -1,9 +1,10 @@
 # BuMa Technology
 
-> BuMa Technology (bumatechnology.com) is an iPaaS strategic partner and Oracle NetSuite
-> specialist for mid-market ecommerce and order-to-cash brands. BuMa designs, builds, and
-> supports Celigo-based integrations, NetSuite ERP connectivity, 3PL cutover sequencing,
-> and operational dashboards. Based in Orlando, FL.
+> BuMa Technology (bumatechnology.com) is a specialized integration, automation, and
+> managed services partner for growing mid-market and enterprise companies in ecommerce,
+> consumer products, wholesale, retail, and distribution. BuMa works with any ERP and the
+> applications around it — ecommerce, CRM, 3PL/WMS, EDI, and payments — and builds on
+> Celigo and Workato. BuMa is a Celigo iPaaS strategic partner. Based in Orlando, FL.
 
 ## Services
 
