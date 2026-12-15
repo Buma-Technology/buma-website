@@ -13,6 +13,9 @@
 - [Celigo Audit](https://bumatechnology.com/celigo-audit): Fixed-fee audit of an existing
   Celigo instance, then a rebuild SOW — error handling, documentation, and a number before
   any contract is signed.
+- [Managed Services](https://bumatechnology.com/managed-services/): Optional managed
+  integration support for your ERP and the systems around it, on Celigo or Workato:
+  monitoring, error queue, change requests and upgrades, after a fixed-fee build.
 - [3PL Cutover](https://bumatechnology.com/3pl-cutover): Dual-path Celigo and NetSuite
   sequencing so orders keep shipping while you switch 3PLs.
 - [NetSuite ERP](https://bumatechnology.com/netsuite-integration): NetSuite as the system of
@@ -21,6 +24,15 @@
   cash application, email classification, and order-exception resolution.
 - [Operational Dashboards](https://bumatechnology.com/dashboards): Real-time, action-oriented
   operational views for ops and finance teams.
+
+## Guides
+
+- [Choosing a Celigo Partner](https://bumatechnology.com/choosing-a-celigo-partner/): A buyer's
+  checklist for choosing a Celigo partner for NetSuite: stack fit, who builds, error
+  handling, scope, references and who owns it after go-live.
+- [Shopify to NetSuite Sync Errors](https://bumatechnology.com/shopify-netsuite-sync-errors/):
+  Shopify orders missing, duplicated or failing in NetSuite with Celigo. Common error
+  messages, the likely cause and the fix, sourced to Celigo Help Center.
 
 ## Work
 
