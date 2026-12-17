@@ -316,6 +316,7 @@ def head(
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="google-site-verification" content="wBQ6mK4m2lVRWd260HqyhWk76VbdFT-d5YHsJIsLhas" />
 {PF_HEAD_SCRIPT}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
