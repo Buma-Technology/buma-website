@@ -766,12 +766,12 @@ td a.cite {
       "author": {
         "@type": "Organization",
         "name": "Buma Technology",
-        "url": "https://bumatechnology.com/about"
+        "url": "https://bumatechnology.com/about/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "BuMa Technology",
-        "url": "https://bumatechnology.com",
+        "url": "https://bumatechnology.com/",
         "logo": {
           "@type": "ImageObject",
           "url": "https://bumatechnology.com/logo-indigo.png"
@@ -894,13 +894,13 @@ td a.cite {
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="/celigo-ipaas">iPaaS</a>
-      <a href="/netsuite-integration">ERP</a>
-      <a href="/ai-automation">AI Automation</a>
-      <a href="/dashboards">Dashboards</a>
-      <a href="/work">Work</a>
-      <a href="/about">About</a>
-      <a href="/blog" class="active" aria-current="page">Blog</a>
+      <a href="/celigo-ipaas/">iPaaS</a>
+      <a href="/netsuite-integration/">ERP</a>
+      <a href="/ai-automation/">AI Automation</a>
+      <a href="/dashboards/">Dashboards</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/blog/" class="active" aria-current="page">Blog</a>
       <a href="/contact" class="btn btn-primary">Book a 30-minute call <span class="arrow">→</span></a>
     </div>
   </div>
@@ -924,7 +924,7 @@ td a.cite {
     <div class="blog-byline">
   <div class="blog-byline-mark" aria-hidden="true">B</div>
   <div class="blog-byline-text">
-    <div class="blog-byline-name"><a href="https://bumatechnology.com/about">By the Buma Technology integration team</a></div>
+    <div class="blog-byline-name"><a href="https://bumatechnology.com/about/">By the Buma Technology integration team</a></div>
     <div class="blog-byline-role">For COOs, IT leads and NetSuite admins running Celigo</div>
     <div class="blog-byline-meta">November 25, 2026 · 8 min read</div>
   </div>
@@ -1008,7 +1008,7 @@ td a.cite {
 </div>
 
 <h3 id="month-end">7. Month-end: where the spreadsheet lives</h3>
-<p>For the bigger picture, see <a href="/order-to-cash">how we approach order-to-cash</a>. If the six steps above leak, finance finds out at close. Unapplied deposits, fulfillments without invoices, refunds with no credit memo, payout totals from the payment processor that don&#x27;t tie to NetSuite. Each one is small. Together they&#x27;re why close takes days longer than it should, and why nobody fully trusts the dashboard.</p>
+<p>For the bigger picture, see <a href="/order-to-cash/">how we approach order-to-cash</a>. If the six steps above leak, finance finds out at close. Unapplied deposits, fulfillments without invoices, refunds with no credit memo, payout totals from the payment processor that don&#x27;t tie to NetSuite. Each one is small. Together they&#x27;re why close takes days longer than it should, and why nobody fully trusts the dashboard.</p>
 <div class="blog-fix">
   <span class="blog-fix-label">How we fix it</span>
   <p>We build the reconciliation into the flows: processor payouts land as deposits with fees split out, and a short set of saved searches (orders without fulfillments, fulfillments without billing, deposits unapplied after N days) becomes the close checklist.</p>
@@ -1032,12 +1032,12 @@ td a.cite {
 
 <div class="blog-callout"><p>If a row in that table has no owner, the flow is live but nobody owns it.</p></div>
 <h2 id="optimize-rebuild-or-switch">Optimize, rebuild, or switch?</h2>
-<p>When order-to-cash is this noisy, the instinct is to replace the integration platform. Usually that&#x27;s the wrong first move. If the failures are mapping and exception handling, a new platform moves the same problems somewhere more expensive. A <a href="/celigo-audit">Celigo audit</a> is usually the right first step. Our order of operations:</p>
+<p>When order-to-cash is this noisy, the instinct is to replace the integration platform. Usually that&#x27;s the wrong first move. If the failures are mapping and exception handling, a new platform moves the same problems somewhere more expensive. A <a href="/celigo-audit/">Celigo audit</a> is usually the right first step. Our order of operations:</p>
 <div class="blog-checklist">
 <ul>
 <li><strong>Trace it.</strong> Follow ten real orders, including two refunds and one partial shipment, through every record. Write down where each one stalled.</li>
 <li><strong>Fix ownership and visibility first.</strong> Status write-backs, exception searches and an owner table. This alone usually removes most of the noise.</li>
-<li><strong>Fix the flows that leak money.</strong> Usually the 3PL handoff (see our <a href="/3pl-cutover">3PL cutover guide</a>), the reverse paths, and payments.</li>
+<li><strong>Fix the flows that leak money.</strong> Usually the 3PL handoff (see our <a href="/3pl-cutover/">3PL cutover guide</a>), the reverse paths, and payments.</li>
 <li><strong>Only then decide on platform.</strong> If the business is adding channels, 3PLs or entities faster than the current setup can handle, a rebuild is the right call, and you&#x27;ll be making it with real data.</li>
 </ul>
 </div>
@@ -1092,15 +1092,15 @@ td a.cite {
     <section class="blog-related" id="related-reading" aria-labelledby="related-reading-h">
 <h2 id="related-reading-h">Related reading</h2>
 <div class="blog-related-grid">
-<a class="blog-related-card" href="/order-to-cash">
+<a class="blog-related-card" href="/order-to-cash/">
   <h3>NetSuite order exceptions</h3>
   <p>Orders that will not match an item, a customer, or a 3PL status — fixed at the flow.</p>
 </a>
-<a class="blog-related-card" href="/celigo-audit">
+<a class="blog-related-card" href="/celigo-audit/">
   <h3>Celigo audit</h3>
   <p>You already bought Celigo. The flows are half-built.</p>
 </a>
-<a class="blog-related-card" href="/3pl-cutover">
+<a class="blog-related-card" href="/3pl-cutover/">
   <h3>3PL cutover integration</h3>
   <p>The 3PL go-live is not the timeline. The integration is.</p>
 </a>
@@ -1128,30 +1128,30 @@ td a.cite {
       <div class="foot-col">
         <h4>Capabilities</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS</a></li>
-          <li><a href="/celigo-audit">Celigo Audit</a></li>
-          <li><a href="/3pl-cutover">3PL Cutover</a></li>
-          <li><a href="/netsuite-integration">NetSuite ERP</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
-          <li><a href="/dashboards">Operational Dashboards</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS</a></li>
+          <li><a href="/celigo-audit/">Celigo Audit</a></li>
+          <li><a href="/3pl-cutover/">3PL Cutover</a></li>
+          <li><a href="/netsuite-integration/">NetSuite ERP</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
+          <li><a href="/dashboards/">Operational Dashboards</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Partners</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS Integration</a></li>
-          <li><a href="/netsuite-integration">NetSuite Platform Specialist</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS Integration</a></li>
+          <li><a href="/netsuite-integration/">NetSuite Platform Specialist</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
         </ul>
       </div>
     </div>

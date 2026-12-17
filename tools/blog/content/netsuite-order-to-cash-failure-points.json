@@ -14,7 +14,7 @@
   "assetSource": "tools/blog/content/netsuite-order-to-cash-failure-points",
   "author": {
     "name": "Buma Technology",
-    "url": "https://bumatechnology.com/about",
+    "url": "https://bumatechnology.com/about/",
     "line": "By the Buma Technology integration team",
     "role": "For COOs, IT leads and NetSuite admins running Celigo",
     "person": "",
@@ -126,7 +126,7 @@
           "id": "month-end",
           "heading": "7. Month-end: where the spreadsheet lives",
           "paragraphs": [
-            "For the bigger picture, see [how we approach order-to-cash](/order-to-cash). If the six steps above leak, finance finds out at close. Unapplied deposits, fulfillments without invoices, refunds with no credit memo, payout totals from the payment processor that don't tie to NetSuite. Each one is small. Together they're why close takes days longer than it should, and why nobody fully trusts the dashboard."
+            "For the bigger picture, see [how we approach order-to-cash](/order-to-cash/). If the six steps above leak, finance finds out at close. Unapplied deposits, fulfillments without invoices, refunds with no credit memo, payout totals from the payment processor that don't tie to NetSuite. Each one is small. Together they're why close takes days longer than it should, and why nobody fully trusts the dashboard."
           ],
           "fix": "We build the reconciliation into the flows: processor payouts land as deposits with fees split out, and a short set of saved searches (orders without fulfillments, fulfillments without billing, deposits unapplied after N days) becomes the close checklist."
         }
@@ -199,11 +199,11 @@
       "id": "optimize-rebuild-or-switch",
       "heading": "Optimize, rebuild, or switch?",
       "type": "checklist",
-      "intro": "When order-to-cash is this noisy, the instinct is to replace the integration platform. Usually that's the wrong first move. If the failures are mapping and exception handling, a new platform moves the same problems somewhere more expensive. A [Celigo audit](/celigo-audit) is usually the right first step. Our order of operations:",
+      "intro": "When order-to-cash is this noisy, the instinct is to replace the integration platform. Usually that's the wrong first move. If the failures are mapping and exception handling, a new platform moves the same problems somewhere more expensive. A [Celigo audit](/celigo-audit/) is usually the right first step. Our order of operations:",
       "items": [
         "**Trace it.** Follow ten real orders, including two refunds and one partial shipment, through every record. Write down where each one stalled.",
         "**Fix ownership and visibility first.** Status write-backs, exception searches and an owner table. This alone usually removes most of the noise.",
-        "**Fix the flows that leak money.** Usually the 3PL handoff (see our [3PL cutover guide](/3pl-cutover)), the reverse paths, and payments.",
+        "**Fix the flows that leak money.** Usually the 3PL handoff (see our [3PL cutover guide](/3pl-cutover/)), the reverse paths, and payments.",
         "**Only then decide on platform.** If the business is adding channels, 3PLs or entities faster than the current setup can handle, a rebuild is the right call, and you'll be making it with real data."
       ]
     },
@@ -262,17 +262,17 @@
   },
   "related": [
     {
-      "href": "/order-to-cash",
+      "href": "/order-to-cash/",
       "title": "NetSuite order exceptions",
       "blurb": "Orders that will not match an item, a customer, or a 3PL status \u2014 fixed at the flow."
     },
     {
-      "href": "/celigo-audit",
+      "href": "/celigo-audit/",
       "title": "Celigo audit",
       "blurb": "You already bought Celigo. The flows are half-built."
     },
     {
-      "href": "/3pl-cutover",
+      "href": "/3pl-cutover/",
       "title": "3PL cutover integration",
       "blurb": "The 3PL go-live is not the timeline. The integration is."
     }

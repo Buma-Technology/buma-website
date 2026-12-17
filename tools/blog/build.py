@@ -39,13 +39,13 @@ NAV_TEMPLATE = """\
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="/celigo-ipaas">iPaaS</a>
-      <a href="/netsuite-integration">ERP</a>
-      <a href="/ai-automation">AI Automation</a>
-      <a href="/dashboards">Dashboards</a>
-      <a href="/work">Work</a>
-      <a href="/about">About</a>
-      <a href="/blog"{blog_attr}>Blog</a>
+      <a href="/celigo-ipaas/">iPaaS</a>
+      <a href="/netsuite-integration/">ERP</a>
+      <a href="/ai-automation/">AI Automation</a>
+      <a href="/dashboards/">Dashboards</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/blog/"{blog_attr}>Blog</a>
       <a href="/contact" class="btn btn-primary">Book a 30-minute call <span class="arrow">→</span></a>
     </div>
   </div>
@@ -67,30 +67,30 @@ FOOTER = """\
       <div class="foot-col">
         <h4>Capabilities</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS</a></li>
-          <li><a href="/celigo-audit">Celigo Audit</a></li>
-          <li><a href="/3pl-cutover">3PL Cutover</a></li>
-          <li><a href="/netsuite-integration">NetSuite ERP</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
-          <li><a href="/dashboards">Operational Dashboards</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS</a></li>
+          <li><a href="/celigo-audit/">Celigo Audit</a></li>
+          <li><a href="/3pl-cutover/">3PL Cutover</a></li>
+          <li><a href="/netsuite-integration/">NetSuite ERP</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
+          <li><a href="/dashboards/">Operational Dashboards</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Partners</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS Integration</a></li>
-          <li><a href="/netsuite-integration">NetSuite Platform Specialist</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS Integration</a></li>
+          <li><a href="/netsuite-integration/">NetSuite Platform Specialist</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
         </ul>
       </div>
     </div>
@@ -369,7 +369,7 @@ def byline(post: dict) -> str:
     name = escape(author.get("name") or "BuMa Technology")
     role = escape(author.get("role") or author.get("audience") or "")
     line = author.get("line") or ""
-    url = author.get("url") or "/about"
+    url = author.get("url") or "/about/"
     person = (author.get("person") or "").strip()
     photo = (author.get("photo") or "").strip()
     if person:
@@ -698,12 +698,12 @@ def article_schema(post: dict) -> dict:
             "author": {
                 "@type": "Organization",
                 "name": author_name,
-                "url": author.get("url") or f"{SITE}/about",
+                "url": author.get("url") or f"{SITE}/about/",
             },
             "publisher": {
                 "@type": "Organization",
                 "name": "BuMa Technology",
-                "url": SITE,
+                "url": f"{SITE}/",
                 "logo": {
                     "@type": "ImageObject",
                     "url": f"{SITE}/logo-indigo.png",
@@ -811,7 +811,7 @@ def index_schema(posts: list[dict]) -> dict:
         "name": "BuMa Technology Blog",
         "url": f"{SITE}/blog/",
         "description": "Broken-flow notes on ecommerce and order-to-cash integrations for NetSuite and Celigo.",
-        "publisher": {"@type": "Organization", "name": "BuMa Technology", "url": SITE},
+        "publisher": {"@type": "Organization", "name": "BuMa Technology", "url": f"{SITE}/"},
         "blogPost": [
             {
                 "@type": "BlogPosting",
