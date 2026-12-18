@@ -83,6 +83,14 @@ a{color:inherit}
 .hero p.lede{font-size:clamp(16px,1.6vw,19px);color:var(--ink2);max-width:58ch}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .hero .row small{font:400 12px var(--mono);color:var(--mute)}
+.custom{display:grid;gap:4px;max-width:70ch;padding:14px 16px;border:1px solid rgba(127,141,255,.38);border-left:3px solid var(--acc);border-radius:var(--r);background:var(--acc-bg)}
+.custom b{font-size:15.5px}.custom span{color:var(--ink2);font-size:14.5px}
+.start{display:grid;gap:10px;max-width:640px;margin-top:8px}
+.start label{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.start div{display:flex;gap:10px;flex-wrap:wrap}
+.start .inp{flex:1 1 260px;height:56px;font-size:18px;padding:0 16px;border-color:#444b5c;background:var(--panel)}
+.start .btn{height:56px;font-size:16px;padding:0 22px}
+.start small{font:400 12px var(--mono);color:var(--mute)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:26px}
 .three div{background:var(--panel);padding:18px 20px}
 .three b{display:block;font-size:14.5px;margin:8px 0 4px}
@@ -93,8 +101,13 @@ a{color:inherit}
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Buma AI Layer</div>
   <h1>One AI layer over the systems you <em>already run</em>.</h1>
-  <p class="lede">Your ERP, storefront, warehouse and CRM each hold part of the answer. We build and host one app on top of them, so your team can see everything, ask anything and approve work without logging into five tools.</p>
-  <div class="row"><a class="btn pri" href="#configure">Build my preview <span aria-hidden="true">→</span></a><small>3 steps · under 2 minutes · no login</small></div>
+  <p class="lede">Your ERP, storefront, warehouse and CRM each hold part of the answer. We build and host one AI app on top of them, so your team can see everything, ask anything and approve work without logging into five tools.</p>
+  <div class="custom"><b>Every AI layer is custom-built.</b><span>We design yours around your systems, your team and how you work. What you build below is only an example with sample data, to give you ideas. It is not a fixed product or a menu.</span></div>
+  <form class="start" id="start">
+    <label for="co">Start here. What is your company called?</label>
+    <div><input class="inp" id="co" autocomplete="organization" placeholder="Type your company name" maxlength="60"><button class="btn pri" type="submit">Build my example <span aria-hidden="true">→</span></button></div>
+    <small>3 quick steps · under 2 minutes · no login</small>
+  </form>
   <div class="three">
     <div><i>01 VISIBILITY</i><b>Every system in one view</b><span>Dashboards that combine data across your tools.</span></div>
     <div><i>02 ACTIONS</i><b>Approve and act in one click</b><span>Approve a PO, create an order, update a record.</span></div>
@@ -112,6 +125,10 @@ a{color:inherit}
 textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 .inp::placeholder{color:#59606e}
 .inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.corow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--raise)}
+.corow label{font-weight:650;font-size:15px}
+.corow .inp{flex:0 1 340px;height:46px;font-size:16px;border-color:#444b5c;background:var(--bg)}
+.corow span{color:var(--mute);font-size:13px}
 .cfg-box{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .tabs button{display:flex;align-items:center;gap:12px;padding:16px 20px;background:none;border:0;border-right:1px solid var(--line);text-align:left;color:var(--mute);position:relative;transition:color .2s,background .2s}
@@ -145,10 +162,10 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 </style>
 <section class="cfg" id="configure"><div class="wrap">
   <div class="cfg-head">
-    <div><div class="eyebrow">Configure</div><h2>Tell us how you run. Watch your app take shape.</h2></div>
-    <div class="field" style="width:min(300px,100%)"><label for="co">Company name</label><input class="inp" id="co" autocomplete="organization" placeholder="Acme Supply Co." maxlength="60"></div>
+    <div><div class="eyebrow">Build your example</div><h2>Tell us how you run. Watch an example take shape.</h2></div>
   </div>
   <div class="cfg-box">
+    <div class="corow"><label for="co2">Your company name</label><input class="inp" id="co2" autocomplete="organization" placeholder="Type your company name" maxlength="60"><span>It goes on your example app below.</span></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="pane">
       <h3 id="paneQ"></h3><p class="hint" id="paneHint"></p>
@@ -163,6 +180,7 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 .res{padding:24px 0 72px}
 .res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .res-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-top:10px}
+.resnote{color:var(--ink2);max-width:70ch;margin-top:10px;font-size:15px}
 .sample{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(240,179,74,.35);background:rgba(240,179,74,.08);padding:5px 9px;border-radius:4px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -187,13 +205,14 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 .side .org{display:flex;align-items:center;gap:9px;padding:4px 8px 14px;font-weight:650;font-size:13.5px}
 .side .org b{width:24px;height:24px;border-radius:5px;background:var(--acc);color:#0a0b10;display:grid;place-items:center;font-size:12px;flex:none}
 .side .org span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.side a{display:flex;justify-content:space-between;padding:7px 8px;border-radius:5px;font-size:13px;color:var(--ink2);text-decoration:none}
-.side a.on{background:var(--raise);color:var(--ink)}
-.side a small{font:400 10.5px var(--mono);color:var(--mute)}
+.side .nv{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:7px 8px;border:0;background:none;border-radius:5px;font-size:13px;color:var(--ink2);text-align:left;transition:background .18s,color .18s}
+.side .nv:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.side .nv.on{background:var(--raise);color:var(--ink)}
+.side .nv small{font:400 10.5px var(--mono);color:var(--mute)}
 .side h4{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5b6270;margin:14px 8px 6px}
 .side .conn{display:flex;align-items:center;gap:8px;padding:4px 8px;font-size:12.5px;color:var(--ink2)}
 .side .conn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(62,207,142,.14);flex:none}
-@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side .org,.side h4,#conns{display:none}.side .nv{width:auto;white-space:nowrap}}
 .main{padding:18px;display:grid;gap:16px}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .mhead h3{font-size:17px;font-weight:650;letter-spacing:-.015em}
@@ -255,6 +274,21 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 .al.bad i{background:var(--bad)}.al.info i{background:var(--acc)}
 .al small{display:block;font:400 11px var(--mono);color:var(--mute);margin-top:2px}
 [hidden]{display:none!important}
+.more{border:0;background:none;font:400 11px var(--mono);color:var(--acc2);padding:4px 0}
+.more:hover{color:var(--ink)}
+.bars{padding:16px 14px 6px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.bar s{display:block;height:10px;border-radius:2px;background:var(--acc);text-decoration:none;transform-origin:left;animation:grow .6s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+@media(max-width:520px){.bar{grid-template-columns:92px minmax(0,1fr) 54px}}
+.repai{margin:6px 14px 14px;padding:8px 10px;border-radius:5px;background:var(--acc-bg);font-size:12.5px;color:var(--ink2)}
+.repai b{color:var(--acc2)}
+.rp{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;transition:background .18s}
+.rp:last-child{border-bottom:0}.rp:hover{background:rgba(255,255,255,.03)}
+.rp.on{background:var(--acc-bg)}
+.rp b{display:block;font-size:13.5px;font-weight:600}.rp small{color:var(--mute);font-size:12.5px}
+.rp span{font:400 11px var(--mono);color:var(--mute);white-space:nowrap}
 .brief{border:1px solid rgba(127,141,255,.38);border-radius:8px;background:linear-gradient(180deg,rgba(127,141,255,.10),rgba(127,141,255,0) 70%),var(--bg);box-shadow:0 0 40px -18px rgba(127,141,255,.6);overflow:hidden}
 .brief>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 0;flex-wrap:wrap}
 .aib{display:inline-flex;align-items:center;gap:7px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
@@ -291,8 +325,8 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
 </style>
 <section class="res" id="preview"><div class="wrap">
   <div class="res-head">
-    <div><div class="eyebrow">Live preview</div><h2 id="resTitle">Your AI layer</h2></div>
-    <span class="sample">Sample data · for illustration</span>
+    <div><div class="eyebrow">An example, to give you ideas</div><h2 id="resTitle">Your AI layer</h2><p class="resnote">This is one example of what we could build, using made-up data. Your real app is designed with you, around your systems and how your team works. Click around: everything here works.</p></div>
+    <span class="sample">Example only · sample data</span>
   </div>
   <div class="grid">
     <aside class="graph">
@@ -310,10 +344,10 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
         <div class="shell">
           <div class="side">
             <div class="org"><b id="orgI">Y</b><span id="orgN">Your company</span></div>
-            <a class="on" href="#preview">Home</a>
-            <a href="#preview">Approvals <small id="sideAp">3</small></a>
-            <a href="#preview">Alerts <small id="sideAl">3</small></a>
-            <a href="#preview">Reports</a>
+            <button type="button" class="nv" data-view="home">Home</button>
+            <button type="button" class="nv" data-view="approvals">Approvals <small id="sideAp">3</small></button>
+            <button type="button" class="nv" data-view="alerts">Alerts <small id="sideAl">3</small></button>
+            <button type="button" class="nv" data-view="reports">Reports</button>
             <h4>Connected</h4>
             <div id="conns"></div>
           </div>
@@ -323,6 +357,7 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
               <div class="seg" id="roles" role="group" aria-label="Team view"></div>
             </div>
             <div id="appBody" style="display:grid;gap:16px">
+            <div id="vHome" style="display:grid;gap:16px">
             <div class="brief" id="brief">
               <header><span class="aib"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI briefing</span><small id="briefMeta"></small></header>
               <h4 id="briefHead" aria-live="polite"></h4>
@@ -337,12 +372,19 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
                 <div class="ans" id="ans" hidden aria-live="polite"></div>
               </div>
               <div style="display:grid;gap:16px" id="sideCol">
-                <div class="card" id="apCard"><header><h4>Waiting on you</h4><span id="apSrc"></span></header><div id="aps"></div></div>
-                <div class="card" id="alCard"><header><h4>Alerts</h4><span>also sent to email or Slack</span></header><div id="als"></div></div>
+                <div class="card" id="apCard"><header><h4>Waiting on you</h4><button type="button" class="more" data-view="approvals">View all</button></header><div id="aps"></div></div>
+                <div class="card" id="alCard"><header><h4>Alerts</h4><button type="button" class="more" data-view="alerts">View all</button></header><div id="als"></div></div>
               </div>
             </div>
             <div class="card" id="agCard"><header><h4>AI agents at work</h4><span>last 24 hours</span></header><div id="ags"></div></div>
             <div class="card" id="cuCard" hidden><header><h4>Your custom modules</h4><span>we scope these with you</span></header><div id="cus"></div></div>
+            </div>
+            <div class="card" id="vAp" hidden><header><h4>All approvals</h4><span id="apSrc"></span></header><div id="apsAll"></div></div>
+            <div class="card" id="vAl" hidden><header><h4>All alerts</h4><span>also sent to email or Slack</span></header><div id="alsAll"></div></div>
+            <div id="vRep" hidden style="display:grid;gap:16px">
+              <div class="card"><header><h4 id="repT"></h4><span id="repS"></span></header><div class="bars" id="repB"></div><p class="repai" id="repAI"></p></div>
+              <div class="card"><header><h4>Reports</h4><span>built for you, sent on a schedule</span></header><div id="reps"></div></div>
+            </div>
             </div>
             <div class="empty" id="emptyApp" hidden>Pick at least one system in step 1 to see your app.</div>
           </div>
@@ -434,7 +476,7 @@ var STEPS=[{k:"sys",t:"Your systems",q:"Which systems does your business run on?
  {k:"want",t:"What you want",q:"What should your app do?",h:"The preview below changes as you pick.",ph:"Add something else you want it to do",list:WANT}];
 var ROLES=["Finance","Operations","Sales"];
 
-var S={step:0,sys:["netsuite","shopify","3pl"],pain:[],want:["see","ask","approve","alert","team"],co:"",role:"Operations",ap:{},act:{},coTouched:false};
+var S={step:0,sys:["netsuite","shopify","3pl"],pain:[],want:["see","ask","approve","alert","team"],co:"",role:"Operations",ap:{},act:{},view:"home",rep:null,coTouched:false};
 
 /* ---------- helpers ---------- */
 function $(i){return document.getElementById(i)}
@@ -553,7 +595,7 @@ var APS=[
  {r:SL,any:["crm","shopify","netsuite"],id:"SO-88213",who:"Harbor Goods",what:"12% discount on order",amt:"$48,300",rec:"ok",why:"top account, margin stays above floor at 31%",c:94},
  {r:SL,any:["crm"],id:"QT-3317",who:"Ridgeline Outfitters",what:"Quote over limit",amt:"$22,900",rec:"hold",why:"customer has $31,650 overdue",c:90},
  {r:SL,any:["shopify","amazon","netsuite"],id:"RMA-0931",who:"Bluewater Supply",what:"Return authorization",amt:"$3,400",rec:"ok",why:"inside the return window, first return this year",c:97}];
-function aps(r){return pick(APS,r,3,[
+function aps(r,n){return pick(APS,r,n||6,[
  {id:"CHG-0118",who:"Requested by Operations",what:"Record change in "+sys0(),amt:"4 fields",rec:"ok",why:"values match the source document",c:96},
  {id:"ACC-0042",who:"J. Alvarez",what:"New user access",amt:"Viewer",rec:"ok",why:"same role as the rest of the team",c:99},
  {id:"CHG-0121",who:"Requested by Finance",what:"Bulk update in "+sys0(),amt:"212 records",rec:"hold",why:"larger than any update in the last 90 days",c:87}])}
@@ -571,10 +613,22 @@ var ALS=[
  {r:SL,any:["crm"],s:"warn",t:"Ridgeline Outfitters has not reordered in 45 days",m:"Accounts"},
  {r:SL,any:["crm"],s:"bad",t:"2 quotes expire tomorrow ($31,400)",m:"Pipeline"},
  {r:SL,any:["shopify","amazon"],s:"info",t:"Returns on SKU LM-104 doubled this week",m:"Returns"}];
-function alerts(r){var f=[{s:"info",t:sys0()+" sync finished with 2 warnings",m:"Sync"}];
+function alerts(r,n){var f=[{s:"info",t:sys0()+" sync finished with 2 warnings",m:"Sync"}];
   if(S.sys.length>1)f.push({s:"warn",t:"14 records differ between "+label("sys",S.sys[0])+" and "+label("sys",S.sys[1]),m:"Data check"});
-  f.push({s:"info",t:"Your weekly summary is ready to review",m:"Summary"});return pick(ALS,r,3,f)}
+  f.push({s:"info",t:"Your weekly summary is ready to review",m:"Summary"});return pick(ALS,r,n||3,f)}
 
+var REPS=[
+ {any:["netsuite","crm"],id:"r1",n:"Receivables aging",b:[["Current","55","$642K"],["1 to 30 days","24","$281K"],["31 to 60 days","13","$152K"],["Over 60 days","8","$94K"]],ai:"Over-60 balances grew 11% this month. Two customers account for most of it."},
+ {any:["shopify","amazon","edi"],id:"r2",n:"Sales by channel",b:[["Online store","58","$239K"],["Marketplaces","27","$111K"],["Wholesale","15","$62K"]],ai:"Marketplace share is up 2 points while its return rate doubled."},
+ {any:["3pl","netsuite"],id:"r3",n:"Inventory health",b:[["Healthy","71","1,812 SKUs"],["Low stock","9","23 SKUs"],["Overstock","14","358 SKUs"],["No movement","6","153 SKUs"]],ai:"358 overstocked SKUs tie up about $410K. 40 of them could cover low-stock substitutes."},
+ {any:["3pl"],id:"r4",n:"Fulfillment speed",b:[["Same day","62","62%"],["Next day","27","27%"],["2 days or more","11","11%"]],ai:"Orders placed after 2 PM are 4 times more likely to ship late."},
+ {any:["ap","netsuite"],id:"r5",n:"Vendor spend",b:[["Coastal Packaging","38","$148K"],["Northline Freight","31","$121K"],["Summit Labels","17","$66K"],["All others","14","$55K"]],ai:"Freight cost per order rose 9% in 60 days on the same lanes."},
+ {any:["crm"],id:"r6",n:"Pipeline by stage",b:[["Qualified","42","$1.01M"],["Proposal","33","$790K"],["Negotiation","25","$600K"]],ai:"Deals over $50K stall in Proposal for 19 days on average."},
+ {any:["hr"],id:"r7",n:"Payroll vs budget",b:[["Production","46","$98K"],["Sales","28","$59K"],["Admin","26","$55K"]],ai:"One team drives the full 6% overage, all of it overtime."},
+ {any:["edi"],id:"r8",n:"EDI compliance",b:[["On time, no errors","93","93%"],["Late ship notice","5","5%"],["Price or quantity error","2","2%"]],ai:"Every late ship notice this month came from weekend orders."},
+ {id:"r9",n:"Data quality across systems",b:[["Records in agreement","97","12,466"],["Formatting differences","2","12"],["Real conflicts","1","2"]],ai:"The 2 real conflicts are both customer addresses changed in one system only."},
+ {id:"r10",n:"What your AI did this week",b:[["Questions answered","63","148"],["Actions taken","100","236"],["Sent to a human","8","19"]],ai:"19 items were sent to a person because confidence was under 90%."}];
+function reports(){return REPS.filter(ok).slice(0,6)}
 /* AI briefing: findings across systems, each with an action the AI can take */
 function insights(r){
   var e=erp(),P=[
@@ -656,16 +710,25 @@ var toastT;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600)}
 var SPARK='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
 function renderAps(){
-  var r=role(),e=esc(erp());
-  $("apSrc").textContent="updates "+erp();
-  $("aps").innerHTML=aps(r).map(function(a){var s=S.ap[a.id],right;
-    if(s==="wait")right='<span class="stat wait">Updating '+e+'</span>';
-    else if(s==="ok")right='<span class="stat ok">✓ Approved · updated in '+e+'</span>';
-    else if(s==="no")right='<span class="stat no">Rejected · requester notified</span>';
+  var r=role(),e=esc(erp()),all=aps(r);
+  $("apSrc").textContent="approving updates "+erp();
+  var row=function(a){var st=S.ap[a.id],right;
+    if(st==="wait")right='<span class="stat wait">Updating '+e+'</span>';
+    else if(st==="ok")right='<span class="stat ok">✓ Approved · updated in '+e+'</span>';
+    else if(st==="no")right='<span class="stat no">Rejected · requester notified</span>';
     else right='<div class="acts"><button type="button" class="ok" data-ap="'+a.id+'">Approve</button><button type="button" data-rj="'+a.id+'">Reject</button></div>';
     return '<div class="rowi"><div><b>'+a.id+' · '+a.amt+'</b><small>'+esc(a.what)+' · '+esc(a.who)+'</small></div>'+right+
-      '<div class="rec '+a.rec+'">'+SPARK+'<span><b>AI: '+(a.rec==="ok"?"approve":"review first")+'</b> · '+esc(a.why)+' · '+a.c+'% confident</span></div></div>'}).join("");
+      '<div class="rec '+a.rec+'">'+SPARK+'<span><b>AI: '+(a.rec==="ok"?"approve":"review first")+'</b> · '+esc(a.why)+' · '+a.c+'% confident</span></div></div>'};
+  $("aps").innerHTML=all.slice(0,3).map(row).join("");
+  $("apsAll").innerHTML=all.map(row).join("");
   $("sideAp").textContent=openAp(r);
+}
+function renderReports(){
+  var L=reports(),cur=L.filter(function(x){return x.id===S.rep})[0]||L[0];
+  $("repT").textContent=cur.n;$("repS").textContent="from "+(cur.any?srcs(cur.any).join(" + "):(S.sys.length>1?S.sys.length+" systems":sys0()));
+  $("repB").innerHTML=cur.b.map(function(x,i){return'<div class="bar"><span>'+x[0]+'</span><s style="width:'+x[1]+'%;animation-delay:'+(i*70)+'ms"></s><b>'+x[2]+'</b></div>'}).join("");
+  $("repAI").innerHTML="<b>AI note:</b> "+esc(cur.ai);
+  $("reps").innerHTML=L.map(function(x){return'<button type="button" class="rp'+(x===cur?" on":"")+'" data-rep="'+x.id+'"><div><b>'+x.n+'</b><small>'+(x.any?"From "+esc(srcs(x.any).join(" + ")):"From all connected systems")+'</small></div><span>Mondays 7 AM</span></button>'}).join("");
 }
 function renderKpis(){
   var all=S.sys.length>1?S.sys.length+" systems":sys0();
@@ -697,7 +760,10 @@ function renderApp(){
   $("resTitle").textContent=(S.co.trim()?S.co.trim()+"'s":"Your")+" AI layer";
   $("url").textContent=slug+".bumatechnology.app/"+r.toLowerCase();
   $("orgN").textContent=co;$("orgI").textContent=co.charAt(0).toUpperCase();
-  $("mTitle").textContent=r;$("mSub").textContent="Synced 2 min ago · "+S.sys.length+" source"+(S.sys.length===1?"":"s");
+  var v=S.view,VN={home:"",approvals:" · Approvals",alerts:" · Alerts",reports:" · Reports"};
+  Array.prototype.forEach.call(document.querySelectorAll(".side .nv"),function(n){n.classList.toggle("on",n.dataset.view===v)});
+  $("vHome").hidden=v!=="home";$("vAp").hidden=v!=="approvals";$("vAl").hidden=v!=="alerts";$("vRep").hidden=v!=="reports";
+  $("mTitle").textContent=r+VN[v];$("mSub").textContent="Synced 2 min ago · "+S.sys.length+" source"+(S.sys.length===1?"":"s");
   $("conns").innerHTML=sysNames().map(function(n){return'<div class="conn">'+esc(n)+'</div>'}).join("")||'<div class="conn" style="color:var(--mute)">None yet</div>';
   var none=!S.sys.length;
   $("emptyApp").hidden=!none;$("appBody").hidden=none;
@@ -711,8 +777,9 @@ function renderApp(){
   $("sugg").innerHTML=sugg(r).map(function(q){return'<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("");
   $("apCard").hidden=!wants("approve");renderAps();
   $("alCard").hidden=!wants("alert");$("sideCol").hidden=!wants("approve")&&!wants("alert");
-  var al=alerts(r);$("sideAl").textContent=al.length;
-  $("als").innerHTML=al.map(function(a){return'<div class="al '+a.s+'"><i></i><div>'+esc(a.t)+'<small>'+a.m+'</small></div></div>'}).join("");
+  var al=alerts(r,6),arow=function(a){return'<div class="al '+a.s+'"><i></i><div>'+esc(a.t)+'<small>'+a.m+'</small></div></div>'};$("sideAl").textContent=al.length;
+  $("als").innerHTML=al.slice(0,3).map(arow).join("");$("alsAll").innerHTML=al.map(arow).join("");
+  renderReports();
   $("ags").innerHTML=agents().map(function(a){return'<div class="ag"><i></i><div><b>'+a.n+'</b><small>'+esc(a.t)+'</small></div><span>running</span></div>'}).join("");
   var cu=S.want.filter(isC);$("cuCard").hidden=!cu.length;
   $("cus").innerHTML=cu.map(function(v){return'<div class="al info"><i></i><div>'+esc(v.slice(2))+'<small>Requested by you</small></div></div>'}).join("");
@@ -776,6 +843,8 @@ document.addEventListener("click",function(e){
   if(t.id==="addBtn"){addOwn();return}
   if(t.id==="back"){S.step=Math.max(0,S.step-1);renderTabs();renderPane();return}
   if(t.id==="next"){if(S.step<2){S.step++;renderTabs();renderPane()}else $("preview").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  if(d.view){S.view=d.view;renderApp();return}
+  if(d.rep){S.rep=d.rep;renderReports();return}
   if(d.role){S.role=d.role;clearAns();renderApp();return}
   if(d.q){ask(d.q);return}
   if(t.id==="askBtn"){ask($("askInp").value);return}
@@ -785,7 +854,9 @@ document.addEventListener("click",function(e){
 });
 $("askInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(e.target.value)}});
 $("addInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addOwn()}});
-$("co").addEventListener("input",function(e){S.co=e.target.value;renderHub();renderApp();renderSum()});
+function coIn(e){S.co=e.target.value;var o=e.target.id==="co"?$("co2"):$("co");o.value=S.co;renderHub();renderApp();renderSum()}
+$("co").addEventListener("input",coIn);$("co2").addEventListener("input",coIn);
+$("start").addEventListener("submit",function(e){e.preventDefault();$("configure").scrollIntoView({behavior:reduce?"auto":"smooth"})});
 $("lf-company").addEventListener("input",function(){S.coTouched=true});
 $("lead").addEventListener("focusin",function(){if(!startedAt)startedAt=new Date().toISOString()});
 $("lead").addEventListener("input",function(e){if(e.target.classList.contains("inp")&&e.target.parentNode.querySelector(".err"))setErr(e.target,"")});
