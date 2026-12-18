@@ -77,41 +77,59 @@ a{color:inherit}
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px,
   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 100%;
   opacity:.55;mask-image:linear-gradient(#000,transparent 92%);-webkit-mask-image:linear-gradient(#000,transparent 92%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;gap:22px;max-width:1240px}
-.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;max-width:15ch}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+.htext{display:grid;gap:20px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800}
 .hero h1 em{font-style:normal;color:var(--acc2)}
-.hero p.lede{font-size:clamp(16px,1.6vw,19px);color:var(--ink2);max-width:58ch}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.hero p.lede{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink2);max-width:54ch}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .hero .row small{font:400 12px var(--mono);color:var(--mute)}
-.custom{display:grid;gap:4px;max-width:70ch;padding:14px 16px;border:1px solid rgba(127,141,255,.38);border-left:3px solid var(--acc);border-radius:var(--r);background:var(--acc-bg)}
-.custom b{font-size:15.5px}.custom span{color:var(--ink2);font-size:14.5px}
-.start{display:grid;gap:10px;max-width:640px;margin-top:8px}
-.start label{font-size:17px;font-weight:650;letter-spacing:-.01em}
-.start div{display:flex;gap:10px;flex-wrap:wrap}
-.start .inp{flex:1 1 260px;height:56px;font-size:18px;padding:0 16px;border-color:#444b5c;background:var(--panel)}
-.start .btn{height:56px;font-size:16px;padding:0 22px}
-.start small{font:400 12px var(--mono);color:var(--mute)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:26px}
-.three div{background:var(--panel);padding:18px 20px}
-.three b{display:block;font-size:14.5px;margin:8px 0 4px}
-.three span{color:var(--mute);font-size:13.5px}
-.three i{font:500 11px var(--mono);color:var(--acc2);font-style:normal;letter-spacing:.1em}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.btn.big{height:52px;font-size:16px;padding:0 24px}
+.custom{display:grid;gap:4px;max-width:60ch;padding:13px 16px;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:var(--r);background:rgba(13,15,20,.8)}
+.custom b{font-size:15px}.custom span{color:var(--ink2);font-size:14px}
+.stack{display:grid}
+.lay{border:1px solid var(--line2);border-radius:10px;background:rgba(13,15,20,.92);padding:16px}
+.lay h3{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uses div{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px 12px}
+.uses b{display:block;font-size:15px}.uses span{color:var(--mute);font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+@media(max-width:480px){.uses{grid-template-columns:minmax(0,1fr)}}
+.pipe{display:flex;justify-content:space-around;height:34px;padding:0 18%}
+.pipe i{width:1px;background:linear-gradient(var(--acc),var(--acc)) 0 0/1px 10px repeat-y,var(--line2);background:repeating-linear-gradient(to bottom,var(--acc) 0 6px,transparent 6px 14px);animation:drip 1s linear infinite}
+@keyframes drip{to{background-position:0 14px}}
+.lay.core{display:flex;gap:14px;align-items:center;border-color:var(--acc);background:linear-gradient(180deg,rgba(127,141,255,.2),rgba(127,141,255,.06)),var(--panel);box-shadow:0 0 60px -16px rgba(127,141,255,.7);padding:20px}
+.lay.core svg{flex:none;color:var(--acc2);width:26px;height:26px}
+.lay.core b{display:block;font-size:20px;letter-spacing:-.02em}.lay.core span{color:var(--ink2);font-size:14px}
+.grp+.grp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.grp strong{font-size:14px;font-weight:600}
+.grp p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grp p span{font:400 11.5px var(--mono);color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:4px 8px;background:var(--bg)}
 </style>
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Buma AI Layer</div>
-  <h1>One AI layer over the systems you <em>already run</em>.</h1>
-  <p class="lede">Your ERP, storefront, warehouse and CRM each hold part of the answer. We build and host one AI app on top of them, so your team can see everything, ask anything and approve work without logging into five tools.</p>
-  <div class="custom"><b>Every AI layer is custom-built.</b><span>We design yours around your systems, your team and how you work. What you build below is only an example with sample data, to give you ideas. It is not a fixed product or a menu.</span></div>
-  <form class="start" id="start">
-    <label for="co">Start here. What is your company called?</label>
-    <div><input class="inp" id="co" autocomplete="organization" placeholder="Type your company name" maxlength="60"><button class="btn pri" type="submit">Build my example <span aria-hidden="true">→</span></button></div>
-    <small>3 quick steps · under 2 minutes · no login</small>
-  </form>
-  <div class="three">
-    <div><i>01 VISIBILITY</i><b>Every system in one view</b><span>Dashboards that combine data across your tools.</span></div>
-    <div><i>02 ACTIONS</i><b>Approve and act in one click</b><span>Approve a PO, create an order, update a record.</span></div>
-    <div><i>03 YOUR APP</i><b>A portal with your name on it</b><span>Views for Finance, Operations and Sales.</span></div>
+  <div class="htext">
+    <div class="eyebrow">Buma AI Layer · custom-built for your company</div>
+    <h1>Your own AI tool, built on top of the systems you <em>already run</em>.</h1>
+    <p class="lede">We build it custom for you. It connects to your enterprise apps, or any company process you want to automate, and gives your team one place to see everything, ask questions and get work done.</p>
+    <div class="row"><a class="btn pri big" href="#configure">Build my example <span aria-hidden="true">→</span></a><small>3 quick steps · under 2 minutes · no login</small></div>
+    <div class="custom"><b>Every AI layer is custom-built.</b><span>What you build below is only an example with sample data, to give you ideas. It is not a fixed product or a menu.</span></div>
+  </div>
+  <div class="stack" role="img" aria-label="Your team uses a custom AI layer that sits on top of your enterprise apps and any process you want to automate">
+    <div class="lay">
+      <h3>Your team uses it</h3>
+      <div class="uses"><div><b>See</b><span>Everything in one place</span></div><div><b>Ask</b><span>Questions in plain English</span></div><div><b>Act</b><span>Approve and update in one click</span></div></div>
+    </div>
+    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="lay core">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+      <div><b>Your custom AI layer</b><span>Designed around your company. Built and hosted by BuMa.</span></div>
+    </div>
+    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="lay">
+      <h3>It sits on top of</h3>
+      <div class="grp"><strong>Your enterprise apps</strong><p><span>NetSuite</span><span>Shopify</span><span>3PL / WMS</span><span>Salesforce</span><span>EDI</span><span>Payroll</span><span>and more</span></p></div>
+      <div class="grp"><strong>Any process you want to automate</strong><p><span>Approvals by email</span><span>Month-end close</span><span>Spreadsheet reports</span><span>Order follow-up</span></p></div>
+    </div>
   </div>
 </div></section>
 
@@ -165,7 +183,7 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
     <div><div class="eyebrow">Build your example</div><h2>Tell us how you run. Watch an example take shape.</h2></div>
   </div>
   <div class="cfg-box">
-    <div class="corow"><label for="co2">Your company name</label><input class="inp" id="co2" autocomplete="organization" placeholder="Type your company name" maxlength="60"><span>It goes on your example app below.</span></div>
+    <div class="corow"><label for="co2">Start here: your company name</label><input class="inp" id="co2" autocomplete="organization" placeholder="Type your company name" maxlength="60"><span>It goes on your example app below.</span></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="pane">
       <h3 id="paneQ"></h3><p class="hint" id="paneHint"></p>
@@ -854,9 +872,7 @@ document.addEventListener("click",function(e){
 });
 $("askInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(e.target.value)}});
 $("addInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addOwn()}});
-function coIn(e){S.co=e.target.value;var o=e.target.id==="co"?$("co2"):$("co");o.value=S.co;renderHub();renderApp();renderSum()}
-$("co").addEventListener("input",coIn);$("co2").addEventListener("input",coIn);
-$("start").addEventListener("submit",function(e){e.preventDefault();$("configure").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+$("co2").addEventListener("input",function(e){S.co=e.target.value;renderHub();renderApp();renderSum()});
 $("lf-company").addEventListener("input",function(){S.coTouched=true});
 $("lead").addEventListener("focusin",function(){if(!startedAt)startedAt=new Date().toISOString()});
 $("lead").addEventListener("input",function(e){if(e.target.classList.contains("inp")&&e.target.parentNode.querySelector(".err"))setErr(e.target,"")});
