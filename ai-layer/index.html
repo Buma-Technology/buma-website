@@ -494,7 +494,7 @@ var STEPS=[{k:"sys",t:"Your systems",q:"Which systems does your business run on?
  {k:"want",t:"What you want",q:"What should your app do?",h:"The preview below changes as you pick.",ph:"Add something else you want it to do",list:WANT}];
 var ROLES=["Finance","Operations","Sales"];
 
-var S={step:0,sys:["netsuite","shopify","3pl"],pain:[],want:["see","ask","approve","alert","team"],co:"",role:"Operations",ap:{},act:{},view:"home",rep:null,coTouched:false};
+var S={step:0,sys:["netsuite","shopify","3pl"],pain:[],want:["see","ask","approve","alert","team"],co:"",role:"Operations",ap:{},act:{},view:"home",rep:null,asked:[],coTouched:false};
 
 /* ---------- helpers ---------- */
 function $(i){return document.getElementById(i)}
@@ -807,6 +807,7 @@ function renderApp(){
 function list(k){return S[k].map(function(v){return label(k,v)})}
 function renderSum(){
   var rows=[["Company",S.co.trim()||"Not given yet"],["Systems",list("sys").join(", ")||"None picked"],["Headaches",list("pain").join("; ")||"None picked"],["Wants",list("want").join("; ")||"None picked"]];
+  if(S.asked.length)rows.push(["You asked",S.asked.join("; ")]);
   $("sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
   if(!S.coTouched)$("lf-company").value=S.co.trim();
 }
@@ -814,7 +815,7 @@ function details(){
   var n=$("lf-note").value.trim();
   return "BUMA AI LAYER PREVIEW (bumatechnology.com/ai-layer)\n\nSystems: "+(list("sys").join(", ")||"none picked")+
    "\n\nHeadaches:\n"+(list("pain").map(function(x){return"- "+x}).join("\n")||"- none picked")+
-   "\n\nWants:\n"+(list("want").map(function(x){return"- "+x}).join("\n")||"- none picked")+(n?"\n\nNotes from the visitor:\n"+n:"");
+   "\n\nWants:\n"+(list("want").map(function(x){return"- "+x}).join("\n")||"- none picked")+(S.asked.length?"\n\nQuestions they typed into the example app:\n"+S.asked.map(function(x){return"- "+x}).join("\n"):"")+(n?"\n\nNotes from the visitor:\n"+n:"");
 }
 function setErr(inp,msg){var e=inp.parentNode.querySelector(".err");e.textContent=msg;e.hidden=!msg;if(msg)inp.setAttribute("aria-invalid","true");else inp.removeAttribute("aria-invalid")}
 function validate(){
@@ -835,13 +836,15 @@ function submitLead(e){
   if(!validate())return;
   var hp=$("lf-website").value||"";
   if(hp.trim()||Date.now()-LOADED_AT<MIN_SUBMIT_MS){thanks();return} // quiet drop, same rule as /leadform.js
-  var q=new URLSearchParams(location.search),data={
+  var q=new URLSearchParams(location.search),at={};
+  try{at=JSON.parse(sessionStorage.getItem("buma_lf_attr")||"null")||{}}catch(x){}
+  var data={
     first_name:$("lf-first").value.trim(),last_name:$("lf-last").value.trim(),email:$("lf-email").value.trim(),
     phone:$("lf-phone").value.trim(),company:$("lf-company").value.trim(),project_details:details(),
-    source:"website",form_provider:"buma_crm",landing_url:location.href.split("#")[0].slice(0,500),
-    referrer:(document.referrer||"").slice(0,500),page:"/ai-layer"};
-  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(k){data[k]=(q.get(k)||"").slice(0,200)});
-  var meta={started_at:startedAt||new Date().toISOString(),completed_at:new Date().toISOString(),user_agent:navigator.userAgent,referrer:data.referrer,page_url:data.landing_url};
+    source:"website",form_provider:"buma_crm",landing_url:at.landing_url||location.href.split("#")[0].slice(0,500),
+    referrer:at.referrer||(document.referrer||"").slice(0,500),page:"/ai-layer"};
+  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(k){data[k]=(q.get(k)||at[k]||"").slice(0,200)});
+  var meta={started_at:startedAt||new Date().toISOString(),completed_at:new Date().toISOString(),user_agent:navigator.userAgent,referrer:data.referrer,page_url:location.href.split("#")[0]};
   leadKey=leadKey||uuid();
   btn.disabled=true;btn.textContent="Sending…";
   fetch(CRM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","X-App-Id":CRM_APP_ID},
@@ -865,12 +868,13 @@ document.addEventListener("click",function(e){
   if(d.rep){S.rep=d.rep;renderReports();return}
   if(d.role){S.role=d.role;clearAns();renderApp();return}
   if(d.q){ask(d.q);return}
-  if(t.id==="askBtn"){ask($("askInp").value);return}
+  if(t.id==="askBtn"){typed($("askInp").value);return}
   if(d.act){var ai=d.act;S.act[ai]="wait";drawBrief();setTimeout(function(){S.act[ai]="ok";drawBrief();var x=insights(role()).filter(function(z){return z.id===ai})[0];if(x)toast(x.d+".")},reduce?0:950);return}
   if(d.ap){var id=d.ap;S.ap[id]="wait";renderAps();setTimeout(function(){S.ap[id]="ok";renderAps();if(wants("see"))renderKpis();toast(id+" approved. "+erp()+" updated.")},reduce?0:850);return}
   if(d.rj){S.ap[d.rj]="no";renderAps();if(wants("see"))renderKpis();toast(d.rj+" rejected. Requester notified.");return}
 });
-$("askInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(e.target.value)}});
+function typed(q){q=String(q||"").trim().slice(0,160);if(q&&S.asked.indexOf(q)<0&&S.asked.length<8){S.asked.push(q);renderSum()}ask(q)}
+$("askInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();typed(e.target.value)}});
 $("addInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addOwn()}});
 $("co2").addEventListener("input",function(e){S.co=e.target.value;renderHub();renderApp();renderSum()});
 $("lf-company").addEventListener("input",function(){S.coTouched=true});
