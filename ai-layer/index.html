@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buma AI Layer | See your app | BuMa Technology</title>
+<meta name="description" content="Pick the systems you run, what slows you down and what you want. See a working preview of the AI layer BuMa would build on top of them.">
+<!-- Unlisted: shared by direct link only. Remove this tag and add the URL to sitemap.xml to launch publicly. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://bumatechnology.com/ai-layer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuMa Technology">
+<meta property="og:title" content="Buma AI Layer: see your app">
+<meta property="og:description" content="One AI layer over the systems you already run. Build a working preview in under two minutes.">
+<meta property="og:image" content="https://bumatechnology.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="/consent.js"></script>
+<style>
+/* Layout idea: dark control-room page. Configure on top, then a two-column result:
+   system graph on the left feeding a product-grade app window on the right. */
+:root{
+  color-scheme:dark;
+  --bg:#07080b;--panel:#0d0f14;--raise:#13161d;--raise2:#191d26;
+  --line:#1e222b;--line2:#2b303c;
+  --ink:#eef0f4;--ink2:#b4bac6;--mute:#7b8392;
+  --acc:#7f8dff;--acc2:#a5afff;--acc-bg:rgba(127,141,255,.12);
+  --good:#3ecf8e;--warn:#f0b34a;--bad:#f2646a;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:6px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line2);background:var(--raise);font-weight:600;font-size:14px;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--raise2);border-color:#3a4050}
+.btn.pri{background:var(--ink);color:#0a0b10;border-color:var(--ink)}
+.btn.pri:hover{background:#fff;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:progress}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:50;background:rgba(7,8,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:30px;width:auto;display:block}
+.brand span{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-left:14px;border-left:1px solid var(--line2)}
+.top nav{display:flex;align-items:center;gap:20px}
+.top nav a.lnk{font-size:13.5px;color:var(--ink2);text-decoration:none}
+.top nav a.lnk:hover{color:var(--ink)}
+@media(max-width:640px){.top nav a.lnk{display:none}.brand span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo-white.png" alt="BuMa Technology" width="82" height="30"><span>AI Layer</span></a>
+  <nav><a class="lnk" href="/ai-automation">AI Automation</a><a class="lnk" href="/work">Work</a><a class="btn" href="#send">Talk to BuMa</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:72px 0 56px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 320px at 78% 0%,rgba(127,141,255,.16),transparent 70%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 100%;
+  opacity:.55;mask-image:linear-gradient(#000,transparent 92%);-webkit-mask-image:linear-gradient(#000,transparent 92%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:22px;max-width:1240px}
+.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lede{font-size:clamp(16px,1.6vw,19px);color:var(--ink2);max-width:58ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.hero .row small{font:400 12px var(--mono);color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:26px}
+.three div{background:var(--panel);padding:18px 20px}
+.three b{display:block;font-size:14.5px;margin:8px 0 4px}
+.three span{color:var(--mute);font-size:13.5px}
+.three i{font:500 11px var(--mono);color:var(--acc2);font-style:normal;letter-spacing:.1em}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Buma AI Layer</div>
+  <h1>One AI layer over the systems you <em>already run</em>.</h1>
+  <p class="lede">Your ERP, storefront, warehouse and CRM each hold part of the answer. We build and host one app on top of them, so your team can see everything, ask anything and approve work without logging into five tools.</p>
+  <div class="row"><a class="btn pri" href="#configure">Build my preview <span aria-hidden="true">→</span></a><small>3 steps · under 2 minutes · no login</small></div>
+  <div class="three">
+    <div><i>01 VISIBILITY</i><b>Every system in one view</b><span>Dashboards that combine data across your tools.</span></div>
+    <div><i>02 ACTIONS</i><b>Approve and act in one click</b><span>Approve a PO, create an order, update a record.</span></div>
+    <div><i>03 YOUR APP</i><b>A portal with your name on it</b><span>Views for Finance, Operations and Sales.</span></div>
+  </div>
+</div></section>
+
+<style>
+.cfg{padding:56px 0 40px}
+.cfg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.cfg-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-top:10px}
+.field{display:grid;gap:6px}
+.field label{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.inp{height:42px;padding:0 12px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);font-size:14.5px;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
+.inp::placeholder{color:#59606e}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.cfg-box{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{display:flex;align-items:center;gap:12px;padding:16px 20px;background:none;border:0;border-right:1px solid var(--line);text-align:left;color:var(--mute);position:relative;transition:color .2s,background .2s}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{color:var(--ink2);background:rgba(255,255,255,.015)}
+.tabs button b{font:500 11px var(--mono);width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;flex:none}
+.tabs button span{font-weight:600;font-size:14px}
+.tabs button small{display:block;font:400 11.5px var(--mono);color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--raise)}
+.tabs button[aria-selected=true] b{background:var(--acc);border-color:var(--acc);color:#0a0b10}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc)}
+@media(max-width:700px){.tabs button{padding:12px;gap:8px}.tabs button small{display:none}.tabs button span{font-size:12.5px}}
+.pane{padding:26px 24px 22px}
+.pane h3{font-size:19px;font-weight:650;letter-spacing:-.015em}
+.pane p.hint{color:var(--mute);font-size:13.5px;margin:4px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;min-height:46px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-align:left;font-size:14px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.opt:hover{border-color:var(--line2);background:#0a0c10}
+.opt .box{flex:none;width:16px;height:16px;margin-top:2px;border:1px solid #3b4252;border-radius:3px;display:grid;place-items:center;transition:background .18s,border-color .18s}
+.opt .box svg{opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s var(--ease)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc-bg)}
+.opt[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.opt[aria-pressed=true] .box svg{opacity:1;transform:none}
+.opt strong{display:block;font-weight:600}
+.opt em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:2px}
+.opt .tag{margin-left:auto;font:400 10px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.addrow{display:flex;gap:8px;margin-top:12px;max-width:560px}
+.cfg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.cfg-foot .count{font:400 12px var(--mono);color:var(--mute)}
+.cfg-foot div{display:flex;gap:8px}
+</style>
+<section class="cfg" id="configure"><div class="wrap">
+  <div class="cfg-head">
+    <div><div class="eyebrow">Configure</div><h2>Tell us how you run. Watch your app take shape.</h2></div>
+    <div class="field" style="width:min(300px,100%)"><label for="co">Company name</label><input class="inp" id="co" autocomplete="organization" placeholder="Acme Supply Co." maxlength="60"></div>
+  </div>
+  <div class="cfg-box">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pane">
+      <h3 id="paneQ"></h3><p class="hint" id="paneHint"></p>
+      <div class="opts" id="opts"></div>
+      <div class="addrow"><input class="inp" id="addInp" maxlength="90" aria-label="Add your own"><button class="btn" id="addBtn" type="button">Add</button></div>
+    </div>
+    <div class="cfg-foot"><span class="count" id="count"></span><div><button class="btn" id="back" type="button">Back</button><button class="btn pri" id="next" type="button">Continue</button></div></div>
+  </div>
+</div></section>
+
+<style>
+.res{padding:24px 0 72px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.res-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-top:10px}
+.sample{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(240,179,74,.35);background:rgba(240,179,74,.08);padding:5px 9px;border-radius:4px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.graph{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px;position:sticky;top:78px}
+@media(max-width:980px){.graph{position:static}}
+.graph h3{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+#hub{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+#hub text{font-family:var(--mono);font-size:10.5px;fill:var(--ink2)}
+#hub .wire{fill:none;stroke:var(--line2);stroke-width:1}
+#hub .pulse{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:10 150;animation:flow 2.6s linear infinite}
+@keyframes flow{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+.graph p{color:var(--mute);font-size:13px;margin-top:12px}
+.graph ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--ink2)}
+.graph li{display:flex;gap:9px}.graph li::before{content:"";width:5px;height:5px;margin-top:8px;background:var(--acc);flex:none}
+
+.app{border:1px solid var(--line2);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset}
+.chrome{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#2a2f3a}
+.chrome .url{flex:1;text-align:center;font:400 11.5px var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shell{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:16px 10px;display:grid;gap:2px;align-content:start;background:#0a0c10}
+.side .org{display:flex;align-items:center;gap:9px;padding:4px 8px 14px;font-weight:650;font-size:13.5px}
+.side .org b{width:24px;height:24px;border-radius:5px;background:var(--acc);color:#0a0b10;display:grid;place-items:center;font-size:12px;flex:none}
+.side .org span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side a{display:flex;justify-content:space-between;padding:7px 8px;border-radius:5px;font-size:13px;color:var(--ink2);text-decoration:none}
+.side a.on{background:var(--raise);color:var(--ink)}
+.side a small{font:400 10.5px var(--mono);color:var(--mute)}
+.side h4{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5b6270;margin:14px 8px 6px}
+.side .conn{display:flex;align-items:center;gap:8px;padding:4px 8px;font-size:12.5px;color:var(--ink2)}
+.side .conn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(62,207,142,.14);flex:none}
+@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.main{padding:18px;display:grid;gap:16px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mhead h3{font-size:17px;font-weight:650;letter-spacing:-.015em}
+.mhead small{display:block;font:400 11.5px var(--mono);color:var(--mute);margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.seg button{height:32px;padding:0 13px;background:none;border:0;border-right:1px solid var(--line2);font-size:13px;font-weight:500;color:var(--mute);transition:background .18s,color .18s}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--raise2);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--panel);padding:14px;display:grid;gap:6px;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kpi small{font-size:12px;color:var(--mute)}
+.kpi b{font-size:24px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .d{font:500 11px var(--mono)}
+.kpi .d.good{color:var(--good)}.kpi .d.warn{color:var(--warn)}.kpi .d.bad{color:var(--bad)}
+.kpi svg{width:100%;height:28px;display:block}
+.kpi .src{font:400 10px var(--mono);color:#5b6270;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.card>header h4{margin:0;font-size:13px;font-weight:600;white-space:nowrap}
+.card>header span{font:400 11px var(--mono);color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.askin{display:flex;gap:8px;padding:12px 14px}
+.askin .inp{background:var(--panel)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.sugg button{height:28px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:none;font-size:12.5px;color:var(--ink2);transition:border-color .18s,color .18s}
+.sugg button:hover{border-color:var(--acc);color:var(--ink)}
+.ans{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.ans[hidden]{display:none}
+.ans .q{font-weight:600;font-size:13.5px}
+.ans .st{font:400 11.5px var(--mono);color:var(--acc2)}
+.ans .t{font-size:14px;color:var(--ink2);min-height:1.5em}
+.ans .t::after{content:"";display:inline-block;width:6px;height:14px;background:var(--acc);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+.ans.done .t::after{display:none}
+@keyframes blink{50%{opacity:0}}
+.ans table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ans th{text-align:left;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+.ans td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.ans .srcs{font:400 11px var(--mono);color:var(--mute)}
+.rowi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rowi:last-child{border-bottom:0}
+.rowi b{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.rowi small{display:block;color:var(--mute);font-size:12.5px}
+.acts{display:flex;gap:6px}
+.acts button{height:30px;padding:0 12px;border-radius:5px;font-size:12.5px;font-weight:600;border:1px solid var(--line2);background:var(--raise);transition:background .18s,border-color .18s}
+.acts button:hover{background:var(--raise2)}
+.acts .ok{background:var(--ink);color:#0a0b10;border-color:var(--ink)}
+.acts .ok:hover{background:#fff}
+.stat{font:500 11.5px var(--mono);display:inline-flex;align-items:center;gap:7px}
+.stat.ok{color:var(--good)}.stat.no{color:var(--mute)}.stat.wait{color:var(--acc2)}
+.stat.wait::before{content:"";width:10px;height:10px;border:1.5px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.al{display:flex;gap:11px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.al:last-child{border-bottom:0}
+.al i{flex:none;width:3px;border-radius:2px;background:var(--warn)}
+.al.bad i{background:var(--bad)}.al.info i{background:var(--acc)}
+.al small{display:block;font:400 11px var(--mono);color:var(--mute);margin-top:2px}
+.empty{padding:36px 18px;text-align:center;color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:12.5px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--raise2);border:1px solid var(--line2);border-left:3px solid var(--good);padding:11px 16px;border-radius:var(--r);font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);z-index:80;max-width:calc(100vw - 32px);box-shadow:0 16px 40px -12px #000}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="res" id="preview"><div class="wrap">
+  <div class="res-head">
+    <div><div class="eyebrow">Live preview</div><h2 id="resTitle">Your AI layer</h2></div>
+    <span class="sample">Sample data · for illustration</span>
+  </div>
+  <div class="grid">
+    <aside class="graph">
+      <h3>Connected systems</h3>
+      <svg id="hub" role="img" aria-label="Your systems connected into one AI layer"></svg>
+      <p id="hubCap"></p>
+      <ul>
+        <li>Runs on integrations we already built for you (Celigo or Workato), new ones, or a standalone app.</li>
+        <li>We host it, support it and keep adding to it.</li>
+      </ul>
+    </aside>
+    <div>
+      <div class="app" id="app">
+        <div class="chrome"><i></i><i></i><i></i><span class="url" id="url">app.bumatechnology.com</span></div>
+        <div class="shell">
+          <div class="side">
+            <div class="org"><b id="orgI">Y</b><span id="orgN">Your company</span></div>
+            <a class="on" href="#preview">Home</a>
+            <a href="#preview">Approvals <small id="sideAp">3</small></a>
+            <a href="#preview">Alerts <small id="sideAl">3</small></a>
+            <a href="#preview">Reports</a>
+            <h4>Connected</h4>
+            <div id="conns"></div>
+          </div>
+          <div class="main">
+            <div class="mhead">
+              <div><h3 id="mTitle">Operations</h3><small id="mSub">Synced 2 min ago</small></div>
+              <div class="seg" id="roles" role="group" aria-label="Team view"></div>
+            </div>
+            <div class="kpis" id="kpis"></div>
+            <div class="two">
+              <div class="card" id="askCard">
+                <header><h4>Ask anything</h4><span id="askSrc">across your systems</span></header>
+                <div class="askin"><input class="inp" id="askInp" maxlength="160" placeholder="Type a question and press Enter" aria-label="Ask a question about your business" autocomplete="off"><button class="btn pri" id="askBtn" type="button" style="height:42px">Ask</button></div>
+                <div class="sugg" id="sugg"></div>
+                <div class="ans" id="ans" hidden aria-live="polite"></div>
+              </div>
+              <div style="display:grid;gap:16px">
+                <div class="card" id="apCard"><header><h4>Waiting on you</h4><span id="apSrc"></span></header><div id="aps"></div></div>
+                <div class="card" id="alCard"><header><h4>Alerts</h4><span>also sent to email or Slack</span></header><div id="als"></div></div>
+              </div>
+            </div>
+            <div class="card" id="cuCard" hidden><header><h4>Your custom modules</h4><span>we scope these with you</span></header><div id="cus"></div></div>
+            <div class="empty" id="emptyApp" hidden>Pick at least one thing you want in step 3 to see your app.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Every number, name and order in this preview is made-up sample data. Your real app runs on your live systems.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.send{border-top:1px solid var(--line);background:var(--panel);padding:64px 0}
+.send .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.send .wrap{grid-template-columns:minmax(0,1fr)}}
+.send h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin:10px 0 12px}
+.send p.lede{color:var(--ink2);max-width:46ch}
+.sum{margin-top:22px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sum div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.sum div:last-child{border-bottom:0}
+.sum dt{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.sum dd{margin:0;color:var(--ink2)}
+form.lead{display:grid;gap:14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);padding:22px}
+.lead .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.lead .r2{grid-template-columns:minmax(0,1fr)}}
+.lead .err{color:var(--bad);font-size:12.5px}
+.lead .inp[aria-invalid=true]{border-color:var(--bad)}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lead .msg{font-size:13.5px;color:var(--bad)}
+.thanks{border:1px solid rgba(62,207,142,.35);background:rgba(62,207,142,.07);border-radius:10px;padding:28px}
+.thanks h3{font-size:20px;margin-bottom:6px}
+.thanks p{color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink2);text-decoration:none}
+</style>
+<section class="send" id="send"><div class="wrap">
+  <div>
+    <div class="eyebrow">Next step</div>
+    <h2>Send this to BuMa. We'll scope the real one.</h2>
+    <p class="lede">We'll review your picks and come back within one business day with what your app would look like on your live data and what it takes to build it.</p>
+    <dl class="sum" id="sum"></dl>
+  </div>
+  <div>
+    <form class="lead" id="lead" novalidate>
+      <div class="r2">
+        <div class="field"><label for="lf-first">First name</label><input class="inp" id="lf-first" autocomplete="given-name" required><span class="err" hidden></span></div>
+        <div class="field"><label for="lf-last">Last name</label><input class="inp" id="lf-last" autocomplete="family-name" required><span class="err" hidden></span></div>
+      </div>
+      <div class="r2">
+        <div class="field"><label for="lf-email">Work email</label><input class="inp" id="lf-email" type="email" autocomplete="email" required><span class="err" hidden></span></div>
+        <div class="field"><label for="lf-phone">Phone</label><input class="inp" id="lf-phone" type="tel" autocomplete="tel" required><span class="err" hidden></span></div>
+      </div>
+      <div class="field"><label for="lf-company">Company</label><input class="inp" id="lf-company" autocomplete="organization" required><span class="err" hidden></span></div>
+      <div class="field"><label for="lf-note">Anything else we should know? (optional)</label><textarea class="inp" id="lf-note" rows="3" maxlength="1500"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" id="lf-website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="msg" id="leadMsg" role="alert" hidden></p>
+      <button class="btn pri" id="leadBtn" type="submit" style="justify-self:start">Send my picks to BuMa</button>
+    </form>
+    <div class="thanks" id="thanks" tabindex="-1" hidden><h3>Sent. Thank you.</h3><p>BuMa has your picks. We respond within one business day.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>BuMa Technology · Orlando, Florida · NetSuite, Celigo and Workato integration specialists</span><span><a href="/privacy-policy">Privacy</a> · <a href="/">bumatechnology.com</a></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- lead destination: same Buma CRM form as /leadform.js ("Website Lead Intake") ---------- */
+var CRM_APP_ID="6a5165a4bad7da9aadf2b7ca";
+var CRM_FORM_TOKEN="e09438d26217456aa4bddafe813628584cb3314edde4";
+var CRM_ENDPOINT="https://vbuma2-0.base44.app/api/functions/submitPublicCRMForm";
+var FALLBACK_EMAIL="support@bumatechnology.com";
+var LOADED_AT=Date.now(),MIN_SUBMIT_MS=3000;
+
+/* ---------- options ---------- */
+var SYS=[{id:"netsuite",n:"NetSuite",t:"ERP"},{id:"shopify",n:"Shopify",t:"Storefront"},{id:"3pl",n:"3PL / WMS",t:"Warehouse"},
+ {id:"crm",n:"Salesforce / HubSpot",t:"CRM"},{id:"edi",n:"EDI trading partners",t:"EDI"},{id:"ap",n:"Bill.com / AP tool",t:"Payables"},
+ {id:"amazon",n:"Amazon / marketplaces",t:"Channel"},{id:"hr",n:"HR / payroll",t:"People"},{id:"sheets",n:"Spreadsheets",t:"Manual"}];
+var PAIN=[{id:"p1",n:"I log into 3+ systems to answer one question"},{id:"p2",n:"Approvals happen over email or Slack"},
+ {id:"p3",n:"Orders get stuck and we find out late"},{id:"p4",n:"Nobody trusts the numbers"},
+ {id:"p5",n:"Month-end close takes too long"},{id:"p6",n:"My team waits on IT or consultants for reports"}];
+var WANT=[{id:"see",n:"Dashboards in one place",d:"Live numbers across every system"},
+ {id:"ask",n:"Ask questions in plain English",d:"Type a question, get an answer"},
+ {id:"approve",n:"One-click approvals",d:"POs, bills and credits without logging in"},
+ {id:"alert",n:"Proactive alerts",d:"Know before it becomes a problem"},
+ {id:"team",n:"A view for each team",d:"Finance, Operations and Sales"}];
+var STEPS=[{k:"sys",t:"Your systems",q:"Which systems does your business run on?",h:"Pick the ones that matter. We don't need all of them.",ph:"Add another system, e.g. Dayforce, QuickBooks, Jira",list:SYS},
+ {k:"pain",t:"Your headaches",q:"What slows your team down today?",h:"Pick every one that sounds familiar.",ph:"Add your own headache",list:PAIN},
+ {k:"want",t:"What you want",q:"What should your app do?",h:"The preview below changes as you pick.",ph:"Add something else you want it to do",list:WANT}];
+var ROLES=["Finance","Operations","Sales"];
+
+var S={step:0,sys:["netsuite","shopify","3pl"],pain:[],want:["see","ask","approve","alert","team"],co:"",role:"Operations",ap:{},coTouched:false};
+
+/* ---------- helpers ---------- */
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function isC(v){return String(v).indexOf("c:")===0}
+function label(k,v){if(isC(v))return v.slice(2);var l=STEPS.filter(function(s){return s.k===k})[0].list;for(var i=0;i<l.length;i++)if(l[i].id===v)return l[i].n;return v}
+function has(id){return S.sys.indexOf(id)>=0}
+function nm(id){return has(id)?label("sys",id):null}
+function erp(){return nm("netsuite")||(S.sys.length?label("sys",S.sys[0]):"your ERP")}
+function sysNames(){return S.sys.map(function(v){return label("sys",v)})}
+function srcs(ids){var o=ids.filter(has).map(function(v){return label("sys",v)});if(!o.length&&S.sys.length)o=[label("sys",S.sys[0])];return o}
+function wants(id){return S.want.indexOf(id)>=0}
+function role(){return wants("team")?S.role:"Operations"}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var CHECK='<span class="box"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#0a0b10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5.5"/></svg></span>';
+
+/* ---------- configurator ---------- */
+function renderTabs(){
+  $("tabs").innerHTML=STEPS.map(function(s,i){var n=S[s.k].length;
+    return '<button type="button" role="tab" data-step="'+i+'" aria-selected="'+(S.step===i)+'"><b>0'+(i+1)+'</b><div><span>'+s.t+'</span><small>'+n+' selected</small></div></button>'}).join("");
+}
+function renderPane(){
+  var st=STEPS[S.step],k=st.k;
+  $("paneQ").textContent=st.q;$("paneHint").textContent=st.h;
+  var custom=S[k].filter(isC);
+  $("opts").innerHTML=st.list.map(function(o){
+    return '<button type="button" class="opt" data-k="'+k+'" data-v="'+o.id+'" aria-pressed="'+(S[k].indexOf(o.id)>=0)+'">'+CHECK+'<span><strong>'+esc(o.n)+'</strong>'+(o.d?'<em>'+esc(o.d)+'</em>':'')+'</span>'+(o.t?'<span class="tag">'+o.t+'</span>':'')+'</button>'
+  }).join("")+custom.map(function(v){
+    return '<button type="button" class="opt" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="true">'+CHECK+'<span><strong>'+esc(v.slice(2))+'</strong></span><span class="tag">Yours</span></button>'
+  }).join("");
+  $("addInp").placeholder=st.ph;$("addInp").setAttribute("aria-label",st.ph);
+  $("back").style.visibility=S.step?"visible":"hidden";
+  $("next").textContent=S.step<2?"Continue":"See my app";
+  $("count").textContent="Step "+(S.step+1)+" of 3 · "+S.sys.length+" systems · "+S.pain.length+" headaches · "+S.want.length+" wants";
+}
+function toggle(k,v){var a=S[k],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);renderAll()}
+function addOwn(){var inp=$("addInp"),v=inp.value.trim();if(!v)return inp.focus();var k=STEPS[S.step].k,id="c:"+v;
+  if(S[k].indexOf(id)<0)S[k].push(id);inp.value="";renderAll();inp.focus()}
+
+/* ---------- system graph ---------- */
+function renderHub(){
+  var L=sysNames(),n=Math.max(L.length,1),rowH=38,H=Math.max(n*rowH+20,170),cy=H/2,W=360,hx=236,hw=124,hh=96;
+  var svg=$("hub"),o="";
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  L.forEach(function(name,i){
+    var y=n===1?cy:10+rowH/2+i*((H-20-rowH)/(n-1)),ty=cy+(y-cy)*0.22;
+    var d="M132 "+y+" C190 "+y+" 178 "+ty+" "+hx+" "+ty;
+    var short=name.length>19?name.slice(0,18)+"…":name;
+    o+='<path class="wire" d="'+d+'"/><path class="pulse" d="'+d+'" style="animation-delay:-'+(i*0.47).toFixed(2)+'s"/>';
+    o+='<rect x="0.5" y="'+(y-13)+'" width="132" height="26" rx="4" fill="#0a0c10" stroke="#2b303c"/><circle cx="12" cy="'+y+'" r="2.5" fill="#3ecf8e"/><text x="22" y="'+(y+3.5)+'">'+esc(short)+'</text>';
+  });
+  if(!L.length)o+='<text x="0" y="'+(cy+4)+'">Pick a system in step 1</text>';
+  var co=S.co.trim()||"Your company";if(co.length>16)co=co.slice(0,15)+"…";
+  o+='<rect x="'+hx+'" y="'+(cy-hh/2)+'" width="'+hw+'" height="'+hh+'" rx="8" fill="#13161d" stroke="#7f8dff" stroke-width="1.2"/>';
+  o+='<text x="'+(hx+hw/2)+'" y="'+(cy-6)+'" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:650;fill:#eef0f4">'+esc(co)+'</text>';
+  o+='<text x="'+(hx+hw/2)+'" y="'+(cy+13)+'" text-anchor="middle" style="fill:#a5afff;letter-spacing:.14em;font-size:9.5px">AI LAYER</text>';
+  o+='<text x="'+(hx+hw/2)+'" y="'+(cy+30)+'" text-anchor="middle" style="fill:#7b8392;font-size:8.5px">hosted by BuMa</text>';
+  svg.innerHTML=o;
+  $("hubCap").textContent=L.length?L.length+" system"+(L.length>1?"s":"")+" feeding one app. One login instead of "+(L.length>1?L.length:"many")+".":"";
+}
+
+/* ---------- sample data for the app preview ---------- */
+function spark(a,tone){var mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),r=mx-mn||1,w=120,h=28;
+  var p=a.map(function(v,i){return (i*(w/(a.length-1))).toFixed(1)+","+(h-3-((v-mn)/r)*(h-8)).toFixed(1)});
+  var c=tone==="bad"?"#f2646a":tone==="warn"?"#f0b34a":"#7f8dff",last=p[p.length-1].split(",");
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,'+h+' '+p.join(" ")+' '+w+','+h+'" fill="'+c+'" opacity=".10"/><polyline points="'+p.join(" ")+'" fill="none" stroke="'+c+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="2" fill="'+c+'"/></svg>'}
+var AP={
+ Finance:[{id:"BILL-2291",who:"Coastal Packaging",what:"Vendor bill",amt:"$12,400"},{id:"BILL-2296",who:"Northline Freight",what:"Vendor bill",amt:"$9,850"},{id:"CM-0412",who:"Harbor Goods",what:"Credit memo",amt:"$1,150"}],
+ Operations:[{id:"PO-10482",who:"Coastal Packaging",what:"Purchase order",amt:"$12,400"},{id:"PO-10487",who:"Northline Freight",what:"Purchase order",amt:"$9,850"},{id:"PO-10491",who:"Summit Labels",what:"Purchase order",amt:"$5,650"}],
+ Sales:[{id:"SO-88213",who:"Harbor Goods",what:"12% discount on order",amt:"$48,300"},{id:"QT-3317",who:"Ridgeline Outfitters",what:"Quote over limit",amt:"$22,900"},{id:"RMA-0931",who:"Bluewater Supply",what:"Return authorization",amt:"$3,400"}]};
+function openAp(r){return AP[r].filter(function(a){return S.ap[a.id]!=="ok"&&S.ap[a.id]!=="no"}).length}
+function kpis(r){
+  if(r==="Finance")return[
+   {l:"Cash collected, 7 days",v:"$184,200",d:"+6.1% vs prior week",t:"good",s:[12,14,13,16,15,18,19],src:["netsuite","shopify"]},
+   {l:"Overdue receivables",v:"$214K",d:"37 invoices",t:"warn",s:[9,10,12,11,13,14,14],src:["netsuite","crm"]},
+   {l:"Waiting your approval",v:String(openAp(r)),d:"bills and credits",t:"good",s:[5,4,6,5,4,4,3],src:["ap","netsuite"]},
+   {l:"Days to close",v:"4",d:"was 9",t:"good",s:[9,9,8,7,6,5,4],src:["netsuite","sheets"]}];
+  if(r==="Sales")return[
+   {l:"Pipeline, this quarter",v:"$2.4M",d:"+11% vs last quarter",t:"good",s:[14,15,15,17,18,20,22],src:["crm"]},
+   {l:"Orders today",v:"312",d:"+4% vs avg",t:"good",s:[280,295,301,288,310,305,312],src:["shopify","amazon","netsuite"]},
+   {l:"Top account, month",v:"$186K",d:"Harbor Goods",t:"good",s:[120,131,140,150,162,171,186],src:["netsuite","crm"]},
+   {l:"Reorders due",v:"41",d:"8 overdue",t:"warn",s:[30,33,31,36,38,40,41],src:["crm","netsuite"]}];
+  return[
+   {l:"Open orders",v:"1,246",d:"+3% vs last week",t:"good",s:[1180,1202,1190,1221,1235,1240,1246],src:["shopify","amazon","netsuite"]},
+   {l:"Stuck at warehouse",v:"18",d:"11 over 48 hours",t:"bad",s:[6,7,9,8,12,15,18],src:["3pl","netsuite"]},
+   {l:"Low-stock SKUs",v:"23",d:"5 run out this week",t:"warn",s:[14,15,17,18,20,22,23],src:["netsuite","3pl"]},
+   {l:"On-time shipping",v:"96.9%",d:"-0.8 pts",t:"warn",s:[98.1,98,97.9,97.6,97.4,97.1,96.9],src:["3pl","edi"]}];
+}
+function alerts(r){
+  var wh=nm("3pl")||"the warehouse";
+  if(r==="Finance")return[{s:"bad",t:"Invoice INV-7731 to Harbor Goods is 52 days overdue ($48,300)",m:"Receivables"},{s:"warn",t:"3 vendor bills due Friday total $27,900",m:"Payables"},{s:"info",t:"Bank deposit of $18,220 has no matching invoice",m:"Cash"}];
+  if(r==="Sales")return[{s:"warn",t:"Ridgeline Outfitters has not reordered in 45 days",m:"Accounts"},{s:"info",t:"Harbor Goods order SO-88213 needs a discount approval",m:"Orders"},{s:"bad",t:"2 quotes expire tomorrow ($31,400)",m:"Pipeline"}];
+  return[{s:"bad",t:"11 orders at "+wh+" have not shipped in 48 hours",m:"Fulfillment"},{s:"warn",t:"SKU BX-220 runs out in 5 days at the current pace",m:"Inventory"},{s:"info",t:has("edi")?"EDI order 88213 has a price mismatch":"6 orders shipped but are not marked fulfilled in "+erp(),m:has("edi")?"EDI":"Sync"}];
+}
+var SUGG={Finance:["Who owes us the most?","What needs my approval today?","How is cash this week?"],
+ Operations:["Which orders are stuck and why?","What is running low?","What needs my approval today?"],
+ Sales:["Who are our top customers?","How did we do last week?","Which customers are due to reorder?"]};
+var QA=[
+ {re:/stuck|late|delay|ship|fulfil|order|deliver|backorder/i,src:["3pl","netsuite","shopify"],f:function(){return{t:"18 orders are stuck. 11 shipped from "+(nm("3pl")||"the warehouse")+" but were never marked fulfilled in "+erp()+", and 7 are waiting on stock. The 11 can be fixed with one click.",h:["Order","Customer","Reason","Age"],r:[["SO-88190","Bluewater Supply","Shipped, not synced","52h"],["SO-88204","Harbor Goods","Waiting on BX-220","41h"],["SO-88213","Ridgeline Outfitters","Shipped, not synced","38h"]]}}},
+ {re:/owe|overdue|invoice|receivab|collect|\bar\b|past due/i,src:["netsuite","crm"],f:function(){return{t:"Harbor Goods owes the most: $48,300, 52 days overdue. The top three overdue accounts add up to $104,100, which is 49% of everything overdue.",h:["Customer","Overdue","Days"],r:[["Harbor Goods","$48,300","52"],["Ridgeline Outfitters","$31,650","38"],["Bluewater Supply","$24,150","33"]]}}},
+ {re:/approv|sign.?off|\bpo\b|purchase|bill/i,src:["netsuite","ap"],f:function(){var r=role(),n=openAp(r);return{t:n?n+" item"+(n>1?"s are":" is")+" waiting on you in the "+r+" view. Approve them in the list on the right and "+erp()+" is updated right away.":"Nothing is waiting on you. Everything in the "+r+" view has been handled.",h:["Item","Who","Amount"],r:AP[r].filter(function(a){return !S.ap[a.id]}).map(function(a){return[a.id,a.who,a.amt]})}}},
+ {re:/cash|bank|runway|payable|\bap\b|close|month.?end/i,src:["netsuite","ap","sheets"],f:function(){return{t:"Cash collected is $184,200 over the last 7 days, up 6.1%. You have $27,900 in vendor bills due Friday and $214K in overdue receivables. Close is on track for day 4."}}},
+ {re:/stock|inventor|sku|reorder point|running low|warehouse/i,src:["netsuite","3pl"],f:function(){return{t:"23 SKUs are below their reorder point. 5 of them run out this week at the current sales pace.",h:["SKU","On hand","Runs out"],r:[["BX-220","410","5 days"],["LM-104","188","6 days"],["TR-031","96","7 days"]]}}},
+ {re:/customer|account|top|best|reorder|churn/i,src:["netsuite","crm"],f:function(){return{t:"Harbor Goods is the top customer this month at $186K, up 14%. 41 customers are due to reorder, and 8 of them are already late.",h:["Customer","This month","Trend"],r:[["Harbor Goods","$186K","+14%"],["Ridgeline Outfitters","$121K","-6%"],["Bluewater Supply","$98K","+3%"]]}}},
+ {re:/week|month|quarter|revenue|sales|margin|how did|perform|pipeline|doing/i,src:["netsuite","shopify","crm"],f:function(){return{t:"Revenue last week was $412K, up 8%."+(has("shopify")?" Shopify drove 61% of it.":"")+" Gross margin held at 38%."+(has("crm")?" Pipeline for the quarter stands at $2.4M.":"")}}},
+ {re:/edi|chargeback|trading partner|walmart|target/i,src:["edi","netsuite"],f:function(){return{t:"3 EDI orders need attention: one price mismatch and two late ship notices. Chargeback exposure this month is $2,150."}}},
+ {re:/payroll|\bhr\b|headcount|overtime|labor|employee/i,src:["hr","netsuite"],f:function(){return{t:"Headcount is 86. Overtime is 140 hours this period, up 30% in the warehouse. Labor is 22% of sales."}}}];
+function answer(q){
+  for(var i=0;i<QA.length;i++)if(QA[i].re.test(q)){var a=QA[i].f();a.src=srcs(QA[i].src);return a}
+  return{t:"This preview only holds a small set of sample data, so it can't answer that one. In your real app, this question is answered from "+(sysNames().join(", ")||"your systems")+". Try asking about orders, cash, invoices, stock, customers or approvals.",src:[]};
+}
+
+/* ---------- ask box ---------- */
+var askTimer=null,askRun=0;
+function ask(q){
+  q=String(q||"").trim();if(!q){$("askInp").focus();return}
+  var run=++askRun,box=$("ans"),a=answer(q);clearInterval(askTimer);
+  box.hidden=false;box.className="ans";
+  box.innerHTML='<div class="q">'+esc(q)+'</div><div class="st">'+(a.src.length?"Querying "+esc(a.src.join(", "))+"…":"Checking sample data…")+'</div><div class="t"></div>';
+  $("askInp").value="";
+  var finish=function(){
+    if(run!==askRun)return;
+    var h="";
+    if(a.h&&a.r&&a.r.length)h+='<div style="overflow-x:auto"><table><thead><tr>'+a.h.map(function(x){return"<th>"+x+"</th>"}).join("")+'</tr></thead><tbody>'+a.r.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>';
+    if(a.src.length)h+='<div class="srcs">Sources: '+esc(a.src.join(" · "))+' · sample data</div>';
+    box.querySelector(".st").remove();box.insertAdjacentHTML("beforeend",h);box.classList.add("done");
+  };
+  var t=box.querySelector(".t");
+  if(reduce){t.textContent=a.t;finish();return}
+  setTimeout(function(){
+    if(run!==askRun)return;var i=0;
+    askTimer=setInterval(function(){i+=3;t.textContent=a.t.slice(0,i);if(i>=a.t.length){clearInterval(askTimer);finish()}},14);
+  },520);
+}
+
+/* ---------- app preview ---------- */
+var toastT;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600)}
+function renderAps(){
+  var r=role();
+  $("apSrc").textContent="updates "+erp();
+  $("aps").innerHTML=AP[r].map(function(a){var s=S.ap[a.id],right;
+    if(s==="wait")right='<span class="stat wait">Updating '+esc(erp())+'</span>';
+    else if(s==="ok")right='<span class="stat ok">✓ Approved · updated in '+esc(erp())+'</span>';
+    else if(s==="no")right='<span class="stat no">Rejected · requester notified</span>';
+    else right='<div class="acts"><button type="button" class="ok" data-ap="'+a.id+'">Approve</button><button type="button" data-rj="'+a.id+'">Reject</button></div>';
+    return '<div class="rowi"><div><b>'+a.id+' · '+a.amt+'</b><small>'+a.what+' · '+a.who+'</small></div>'+right+'</div>'}).join("");
+  $("sideAp").textContent=openAp(r);
+}
+function renderKpis(){
+  $("kpis").innerHTML=kpis(role()).map(function(k,i){
+    return '<div class="kpi" style="animation-delay:'+(i*50)+'ms"><small>'+k.l+'</small><b>'+k.v+'</b><span class="d '+k.t+'">'+k.d+'</span>'+spark(k.s,k.t)+'<span class="src">'+esc(srcs(k.src).join(" + "))+'</span></div>'}).join("");
+}
+function renderApp(){
+  var co=S.co.trim()||"Your company",r=role(),slug=(S.co.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"yourcompany").slice(0,24);
+  $("resTitle").textContent=(S.co.trim()?S.co.trim()+"'s":"Your")+" AI layer";
+  $("url").textContent=slug+".bumatechnology.app/"+r.toLowerCase();
+  $("orgN").textContent=co;$("orgI").textContent=co.charAt(0).toUpperCase();
+  $("mTitle").textContent=r;$("mSub").textContent="Synced 2 min ago · "+(S.sys.length||0)+" source"+(S.sys.length===1?"":"s");
+  $("conns").innerHTML=sysNames().map(function(n){return'<div class="conn">'+esc(n)+'</div>'}).join("")||'<div class="conn" style="color:var(--mute)">None yet</div>';
+  var seg=$("roles");seg.hidden=!wants("team");
+  seg.innerHTML=ROLES.map(function(x){return'<button type="button" data-role="'+x+'" aria-pressed="'+(r===x)+'">'+x+'</button>'}).join("");
+  $("kpis").hidden=!wants("see");if(wants("see"))renderKpis();
+  $("askCard").hidden=!wants("ask");
+  $("askSrc").textContent="across "+(S.sys.length>1?S.sys.length+" systems":"your systems");
+  $("sugg").innerHTML=SUGG[r].map(function(q){return'<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("");
+  $("apCard").hidden=!wants("approve");renderAps();
+  $("alCard").hidden=!wants("alert");
+  var al=alerts(r);$("sideAl").textContent=al.length;
+  $("als").innerHTML=al.map(function(a){return'<div class="al '+a.s+'"><i></i><div>'+esc(a.t)+'<small>'+a.m+'</small></div></div>'}).join("");
+  var cu=S.want.filter(isC);$("cuCard").hidden=!cu.length;
+  $("cus").innerHTML=cu.map(function(v){return'<div class="al info"><i></i><div>'+esc(v.slice(2))+'<small>Requested by you</small></div></div>'}).join("");
+  $("emptyApp").hidden=S.want.length>0;
+}
+
+/* ---------- summary + lead ---------- */
+function list(k){return S[k].map(function(v){return label(k,v)})}
+function renderSum(){
+  var rows=[["Company",S.co.trim()||"Not given yet"],["Systems",list("sys").join(", ")||"None picked"],["Headaches",list("pain").join("; ")||"None picked"],["Wants",list("want").join("; ")||"None picked"]];
+  $("sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
+  if(!S.coTouched)$("lf-company").value=S.co.trim();
+}
+function details(){
+  var n=$("lf-note").value.trim();
+  return "BUMA AI LAYER PREVIEW (bumatechnology.com/ai-layer)\n\nSystems: "+(list("sys").join(", ")||"none picked")+
+   "\n\nHeadaches:\n"+(list("pain").map(function(x){return"- "+x}).join("\n")||"- none picked")+
+   "\n\nWants:\n"+(list("want").map(function(x){return"- "+x}).join("\n")||"- none picked")+(n?"\n\nNotes from the visitor:\n"+n:"");
+}
+function setErr(inp,msg){var e=inp.parentNode.querySelector(".err");e.textContent=msg;e.hidden=!msg;if(msg)inp.setAttribute("aria-invalid","true");else inp.removeAttribute("aria-invalid")}
+function validate(){
+  var first=null;["lf-first","lf-last","lf-email","lf-phone","lf-company"].forEach(function(id){
+    var i=$(id),v=i.value.trim(),m="";
+    if(!v)m="This field is required.";
+    else if(i.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))m="Enter a valid email address.";
+    else if(i.type==="tel"&&v.replace(/\D/g,"").length<7)m="Enter a valid phone number.";
+    setErr(i,m);if(m&&!first)first=i});
+  if(first)first.focus();return !first;
+}
+function uuid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():"al-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
+var leadKey=null,startedAt=null;
+function thanks(){$("lead").hidden=true;var t=$("thanks");t.hidden=false;t.focus()}
+function submitLead(e){
+  e.preventDefault();
+  var msg=$("leadMsg"),btn=$("leadBtn");msg.hidden=true;
+  if(!validate())return;
+  var hp=$("lf-website").value||"";
+  if(hp.trim()||Date.now()-LOADED_AT<MIN_SUBMIT_MS){thanks();return} // quiet drop, same rule as /leadform.js
+  var q=new URLSearchParams(location.search),data={
+    first_name:$("lf-first").value.trim(),last_name:$("lf-last").value.trim(),email:$("lf-email").value.trim(),
+    phone:$("lf-phone").value.trim(),company:$("lf-company").value.trim(),project_details:details(),
+    source:"website",form_provider:"buma_crm",landing_url:location.href.split("#")[0].slice(0,500),
+    referrer:(document.referrer||"").slice(0,500),page:"/ai-layer"};
+  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(k){data[k]=(q.get(k)||"").slice(0,200)});
+  var meta={started_at:startedAt||new Date().toISOString(),completed_at:new Date().toISOString(),user_agent:navigator.userAgent,referrer:data.referrer,page_url:data.landing_url};
+  leadKey=leadKey||uuid();
+  btn.disabled=true;btn.textContent="Sending…";
+  fetch(CRM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","X-App-Id":CRM_APP_ID},
+    body:JSON.stringify({token:CRM_FORM_TOKEN,submission_key:leadKey,data:data,hp:hp,metadata:meta})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.success)throw new Error(j.error||"submit failed")})})
+  .then(function(){thanks();if(window.dataLayer)window.dataLayer.push({event:"generate_lead",form_provider:"buma_crm",lead_source:"ai_layer"})})
+  .catch(function(){msg.innerHTML='We could not send your picks. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'">'+FALLBACK_EMAIL+'</a>.';msg.hidden=false})
+  .then(function(){btn.disabled=false;btn.textContent="Send my picks to BuMa"});
+}
+
+/* ---------- wiring ---------- */
+function renderAll(){renderTabs();renderPane();renderHub();renderApp();renderSum()}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+  if(d.step!==undefined){S.step=+d.step;renderTabs();renderPane();return}
+  if(d.k){toggle(d.k,d.v);return}
+  if(t.id==="addBtn"){addOwn();return}
+  if(t.id==="back"){S.step=Math.max(0,S.step-1);renderTabs();renderPane();return}
+  if(t.id==="next"){if(S.step<2){S.step++;renderTabs();renderPane()}else $("preview").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+  if(d.role){S.role=d.role;renderApp();return}
+  if(d.q){ask(d.q);return}
+  if(t.id==="askBtn"){ask($("askInp").value);return}
+  if(d.ap){var id=d.ap;S.ap[id]="wait";renderAps();setTimeout(function(){S.ap[id]="ok";renderAps();if(wants("see"))renderKpis();toast(id+" approved. "+erp()+" updated.")},reduce?0:850);return}
+  if(d.rj){S.ap[d.rj]="no";renderAps();if(wants("see"))renderKpis();toast(d.rj+" rejected. Requester notified.");return}
+});
+$("askInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(e.target.value)}});
+$("addInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addOwn()}});
+$("co").addEventListener("input",function(e){S.co=e.target.value;renderHub();renderApp();renderSum()});
+$("lf-company").addEventListener("input",function(){S.coTouched=true});
+$("lead").addEventListener("focusin",function(){if(!startedAt)startedAt=new Date().toISOString()});
+$("lead").addEventListener("input",function(e){if(e.target.classList.contains("inp")&&e.target.parentNode.querySelector(".err"))setErr(e.target,"")});
+$("lead").addEventListener("submit",submitLead);
+renderAll();
+})();
+</script>
+</body>
+</html>
