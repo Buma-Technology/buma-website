@@ -92,6 +92,14 @@
         "@type": "Answer",
         "text": "Usually not. Most of these errors come from import triggers, keys, mappings and exception handling, and they can be fixed on the Celigo flows you already run."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 30-minute integration review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 30-minute integration review of the Shopify, Celigo and NetSuite path you already run. You leave with a written diagnosis and a ranked list of what to fix. No commitment."
+      }
     }
   ]
 }
@@ -123,6 +131,14 @@ h3.faq-q-static{font-family:'Inter',sans-serif;font-weight:600;font-size:17px;le
 .faq-item .faq-a p{margin:0;font-size:15px;color:var(--ink-3);line-height:1.65;max-width:70ch}
 .page-hero h1.display,.final-cta h2.display{line-height:1.08;overflow-wrap:break-word}
 .page-hero-inner,.final-cta-content,.prose,.faq-grid{max-width:100%}
+.pattern-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+.pattern-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-card)}
+.pattern-card h3{font-family:'Inter',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.025em;line-height:1.25;margin:0 0 16px;color:var(--ink)}
+.pattern-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.pattern-row:first-of-type{border-top:1px solid var(--line)}
+.pattern-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.pattern-row p{margin:0;color:var(--ink-3);font-size:15px;line-height:1.6;max-width:70ch}
+@media (max-width:640px){.pattern-row{grid-template-columns:1fr;gap:6px}}
 @media (max-width:720px){
   .page-hero h1.display{font-size:clamp(32px,8.2vw,44px)}
   .final-cta h2.display{font-size:clamp(30px,8vw,44px)}
@@ -164,7 +180,44 @@ h3.faq-q-static{font-family:'Inter',sans-serif;font-weight:600;font-size:17px;le
 </nav>
 
 
-<section id="main" class="page-hero"><div class="container"><div class="page-hero-inner"><h1 class="display">Shopify to NetSuite sync errors in Celigo: what they mean and how to fix them</h1><p class="lede"><strong>Direct answer.</strong> Shopify orders go missing in NetSuite when the import filter excludes their status or date window, or when the order errors on a missing item, customer or mapping and waits in the Celigo error queue. They duplicate when a lookup misses the existing record, or when the order flow and customer flow create the same customer at the same moment. Open the error, read the code and message, fix the record or mapping, then retry.</p><div class="page-hero-ctas"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book a 30-minute call <span class="arrow">→</span></a></div></div></div></section>
+<section id="main" class="page-hero"><div class="container"><div class="page-hero-inner"><h1 class="display">Shopify to NetSuite sync errors in Celigo: what they mean and how to fix them</h1><p class="lede"><strong>Direct answer.</strong> Shopify orders go missing in NetSuite when the import filter excludes their status or date window, or when the order errors on a missing item, customer or mapping and waits in the Celigo error queue. They duplicate when a lookup misses the existing record, or when the order flow and customer flow create the same customer at the same moment. Open the error, read the code and message, fix the record or mapping, then retry.</p><p class="lede">If the same errors keep returning, book a 30-minute integration review. You leave with a written diagnosis and a ranked list of what to fix. No commitment.</p><div class="page-hero-ctas"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book the 30-minute review <span class="arrow">→</span></a><a href="#rescue-patterns" class="btn btn-secondary btn-big">See the failure patterns <span class="arrow">→</span></a></div></div></div></section>
+
+<section class="standard reveal" id="rescue-patterns"><div class="container"><div class="prose"><h2 class="h2">Failure patterns on live Shopify to NetSuite flows</h2>
+<p>These are common failure patterns on Celigo, Shopify and NetSuite order-to-cash flows. Each one uses the same Symptom, Root Cause, Fix format.</p></div>
+<div class="pattern-grid">
+<article class="pattern-card">
+<h3>SKU or item mapping mismatch</h3>
+<div class="pattern-row"><div class="pattern-label">Symptom</div><p>The order sits in the Celigo error queue with value_lookup_failed, "Please choose an item to add", or lines posted to a placeholder item. Inventory and revenue then land on the wrong NetSuite item.</p></div>
+<div class="pattern-row"><div class="pattern-label">Root cause</div><p>The Shopify variant SKU does not match the NetSuite item name, the SKU is empty, the item is inactive, a subsidiary restriction hides it, or a default item is catching unmatched lines.</p></div>
+<div class="pattern-row"><div class="pattern-label">Fix</div><p>Create or activate the NetSuite item, populate the Shopify SKU, check the connection role, and let unknown SKUs fail into the queue unless finance has signed off on a placeholder. Retry only after the item map is correct.</p></div>
+</article>
+<article class="pattern-card">
+<h3>Order and fulfillment status loop</h3>
+<div class="pattern-row"><div class="pattern-label">Symptom</div><p>NetSuite shows the order shipped, Shopify still shows unfulfilled, or a fulfillment export writes back to Shopify and the order import runs again, overwriting status or creating a second update.</p></div>
+<div class="pattern-row"><div class="pattern-label">Root cause</div><p>The fulfillment saved search does not match the export step, the NetSuite fulfillment is still Picked, the carrier name is unrecognized, or the order update flow treats a fulfillment write-back as a new Shopify edit.</p></div>
+<div class="pattern-row"><div class="pattern-label">Fix</div><p>Key the NetSuite sales order on the Shopify order ID, send fulfillment only from the Shipped item fulfillment, and stop the order import from treating fulfillment write-backs as edits. After fulfillment, route changes to a return or refund path.</p></div>
+</article>
+<article class="pattern-card">
+<h3>Payout or refund variance sync error</h3>
+<div class="pattern-row"><div class="pattern-label">Symptom</div><p>A Shopify refund posts, but NetSuite has no matching cash refund or credit memo. A payout deposit lands with a different amount than the orders, fees and refunds that should sit on it. The refund flow errors or posts against the wrong transaction.</p></div>
+<div class="pattern-row"><div class="pattern-label">Root cause</div><p>The refund flow keys off a payment ID that does not match the original cash sale or customer deposit, restock and refund-without-restock use different adjustment items, or payout fees and refunds are mapped to the same NetSuite field.</p></div>
+<div class="pattern-row"><div class="pattern-label">Fix</div><p>Map each Shopify refund type to a NetSuite transaction, find the original order by external ID, and post payout deposits, fees and refunds as separate records so the integration carries the Shopify amounts into NetSuite.</p></div>
+</article>
+<article class="pattern-card">
+<h3>Rate-limit or concurrency retry</h3>
+<div class="pattern-row"><div class="pattern-label">Symptom</div><p>The same order errors with a 429, a concurrency limit, or "This record already exists" after a retry. Duplicate customers appear when the order flow and the customer flow run in the same window.</p></div>
+<div class="pattern-row"><div class="pattern-label">Root cause</div><p>Shopify or NetSuite rate limits, overlapping Celigo schedules, or a retry that creates a record because the lookup did not find the first attempt by a stable external ID.</p></div>
+<div class="pattern-row"><div class="pattern-label">Fix</div><p>Retry connection and rate-limit errors after the connection is back. Find or create on the Shopify order ID or customer ID map. Stagger the customer flow so it does not collide with the order flow on a new buyer.</p></div>
+</article>
+<article class="pattern-card">
+<h3>Inventory sync drift</h3>
+<div class="pattern-row"><div class="pattern-label">Symptom</div><p>Shopify available quantity does not match NetSuite available quantity. One location oversells while another shows stock. Inventory export runs, but the storefront quantity does not change.</p></div>
+<div class="pattern-row"><div class="pattern-label">Root cause</div><p>NetSuite locations are not mapped to Shopify locations, the export uses on-hand instead of available, committed quantity is ignored, or a delayed inventory flow writes an older snapshot after a newer one.</p></div>
+<div class="pattern-row"><div class="pattern-label">Fix</div><p>Map locations explicitly, export the quantity Shopify should sell, and key inventory updates so a late run cannot overwrite a newer quantity. Confirm the item is the same SKU on both sides before chasing the quantity.</p></div>
+</article>
+</div>
+<div class="page-hero-ctas" style="margin-top:28px;"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book the 30-minute review <span class="arrow">→</span></a></div>
+</div></section>
 
 <section class="standard reveal"><div class="container"><div class="prose"><h2 class="h2">Start in the error queue, not the flow</h2>
 <p>Open the error in Celigo. It shows the source, code, message and time, and the retry data, which you can correct and retry (<a href="https://docs.celigo.com/hc/en-us/articles/26865968556955-Get-started-with-troubleshooting-Shopify-NetSuite-errors">Celigo: Get started with troubleshooting Shopify-NetSuite errors</a>). Read the code before you touch a mapping. Most errors name the missing item, customer, ship method or field.</p>
@@ -187,11 +240,13 @@ h3.faq-q-static{font-family:'Inter',sans-serif;font-weight:600;font-size:17px;le
 
 <section class="standard reveal" style="background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);"><div class="container"><div class="prose"><h2 class="h2">When the same errors keep coming back</h2>
 <p>A retry clears a record. It does not clear the cause. If the same error returns every week, the problem is the flow design, the item creation process or who owns the queue.</p>
-<ul><li>For an instance that is half-built, see the <a href="/celigo-audit/">Celigo audit</a>.</li><li>For orders that sync but still break downstream, see <a href="/order-to-cash/">NetSuite order exceptions</a>.</li><li>For a named owner on the queue after go-live, see <a href="/managed-services/">managed services</a>.</li></ul></div></div></section>
+<p>A 30-minute integration review covers that queue. You leave with a written diagnosis and a ranked list of what to fix. No commitment.</p>
+<ul><li>For an instance that is half-built, see the <a href="/celigo-audit/">Celigo audit</a>.</li><li>For orders that sync but still break downstream, see <a href="/order-to-cash/">NetSuite order exceptions</a>.</li><li>For a named owner on the queue after go-live, see <a href="/managed-services/">managed services</a>.</li></ul>
+<div class="page-hero-ctas" style="margin-top:8px;"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book the 30-minute review <span class="arrow">→</span></a><a href="/celigo-audit/" class="btn btn-secondary btn-big">Celigo audit for a half-built instance <span class="arrow">→</span></a></div></div></div></section>
 
-<section class="final-cta"><div class="final-beam" aria-hidden="true"><div class="beam-line"></div></div><div class="container"><div class="final-cta-content reveal"><h2 class="display">Talk through your error queue</h2><p class="lede">Schedule a 30-minute call. Bring the errors you clear by hand and we will tell you which are a quick fix and which are a flow problem.</p><div class="final-cta-actions"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book a 30-minute call <span class="arrow">→</span></a></div></div></div></section>
+<section class="final-cta"><div class="final-beam" aria-hidden="true"><div class="beam-line"></div></div><div class="container"><div class="final-cta-content reveal"><h2 class="display">Talk through your error queue</h2><p class="lede">Book a 30-minute integration review. Bring the errors you clear by hand. You leave with a written diagnosis and a ranked list of what to fix. No commitment.</p><div class="final-cta-actions"><a href="/contact" class="btn btn-primary btn-big" data-leadform>Book the 30-minute review <span class="arrow">→</span></a></div></div></div></section>
 
-<section class="standard reveal" style="background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);"><div class="container"><div class="faq-grid"><div class="faq-side"><h2 class="h2">Frequently asked questions</h2><p class="lede"><a href="/contact" class="faq-side-link" data-leadform>Book a 30-minute call →</a></p></div><div class="faq-list"><div class="faq-item"><h3 class="faq-q-static">Why are Shopify orders missing in NetSuite when we use Celigo?</h3><div class="faq-a"><p>Usually one of three things: the import filter does not include the order's financial status or date window, the order is pending payment and pending orders are not synced, or the order hit an error on an item, customer or mapping and is waiting in the Celigo error queue. Check the order's status in Shopify first, then the error queue.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Why are Shopify orders or customers duplicated in NetSuite?</h3><div class="faq-a"><p>Duplicate customers come from a customer with no matching Celigo customer ID map entry, or from the order flow and the customer flow creating the same new customer at the same moment. Duplicate orders come from a lookup that misses the existing record instead of finding it by a stable external ID. Fix the key, not the symptom.</p></div></div><div class="faq-item"><h3 class="faq-q-static">How do I fix a Shopify to NetSuite order sync that keeps failing?</h3><div class="faq-a"><p>Open the error in Celigo and read its code and message. Fix the cause at the source: the missing item, the unmapped ship or payment method, the missing currency or subsidiary mapping, or the customer record. Correct the retry data if needed, then retry. If the same error returns every week, the flow design or ownership needs attention, not another retry.</p></div></div><div class="faq-item"><h3 class="faq-q-static">What does "A customer record with this ID already exists" mean?</h3><div class="faq-a"><p>NetSuite refused to create a customer because the ID is taken. Celigo documents two causes. A customer with the same first and last name exists, and NetSuite's customer auto-numbering is off. Or the existing customer is the same person but its Celigo Shopify customer ID map entry is missing. Restore the map entry in the second case. Do not turn on auto-numbering for an existing customer, because it creates a duplicate.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Is it safe to retry errors in Celigo?</h3><div class="faq-a"><p>Only after the cause is fixed. Celigo lets you correct the retry data and retry the record. Retrying a connection or rate-limit error is usually fine once the connection is back. Retrying a mapping, item or customer error without fixing it returns the same error, and a retry against the wrong key can create a second record.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Do we need to replace Celigo to fix Shopify to NetSuite sync errors?</h3><div class="faq-a"><p>Usually not. Most of these errors come from import triggers, keys, mappings and exception handling, and they can be fixed on the Celigo flows you already run.</p></div></div></div></div></div></section>
+<section class="standard reveal" style="background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);"><div class="container"><div class="faq-grid"><div class="faq-side"><h2 class="h2">Frequently asked questions</h2><p class="lede"><a href="/contact" class="faq-side-link" data-leadform>Book the 30-minute review →</a></p></div><div class="faq-list"><div class="faq-item"><h3 class="faq-q-static">Why are Shopify orders missing in NetSuite when we use Celigo?</h3><div class="faq-a"><p>Usually one of three things: the import filter does not include the order's financial status or date window, the order is pending payment and pending orders are not synced, or the order hit an error on an item, customer or mapping and is waiting in the Celigo error queue. Check the order's status in Shopify first, then the error queue.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Why are Shopify orders or customers duplicated in NetSuite?</h3><div class="faq-a"><p>Duplicate customers come from a customer with no matching Celigo customer ID map entry, or from the order flow and the customer flow creating the same new customer at the same moment. Duplicate orders come from a lookup that misses the existing record instead of finding it by a stable external ID. Fix the key, not the symptom.</p></div></div><div class="faq-item"><h3 class="faq-q-static">How do I fix a Shopify to NetSuite order sync that keeps failing?</h3><div class="faq-a"><p>Open the error in Celigo and read its code and message. Fix the cause at the source: the missing item, the unmapped ship or payment method, the missing currency or subsidiary mapping, or the customer record. Correct the retry data if needed, then retry. If the same error returns every week, the flow design or ownership needs attention, not another retry.</p></div></div><div class="faq-item"><h3 class="faq-q-static">What does "A customer record with this ID already exists" mean?</h3><div class="faq-a"><p>NetSuite refused to create a customer because the ID is taken. Celigo documents two causes. A customer with the same first and last name exists, and NetSuite's customer auto-numbering is off. Or the existing customer is the same person but its Celigo Shopify customer ID map entry is missing. Restore the map entry in the second case. Do not turn on auto-numbering for an existing customer, because it creates a duplicate.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Is it safe to retry errors in Celigo?</h3><div class="faq-a"><p>Only after the cause is fixed. Celigo lets you correct the retry data and retry the record. Retrying a connection or rate-limit error is usually fine once the connection is back. Retrying a mapping, item or customer error without fixing it returns the same error, and a retry against the wrong key can create a second record.</p></div></div><div class="faq-item"><h3 class="faq-q-static">Do we need to replace Celigo to fix Shopify to NetSuite sync errors?</h3><div class="faq-a"><p>Usually not. Most of these errors come from import triggers, keys, mappings and exception handling, and they can be fixed on the Celigo flows you already run.</p></div></div><div class="faq-item"><h3 class="faq-q-static">What is the 30-minute integration review?</h3><div class="faq-a"><p>A 30-minute integration review of the Shopify, Celigo and NetSuite path you already run. You leave with a written diagnosis and a ranked list of what to fix. No commitment.</p></div></div></div></div></div></section>
 
 <footer>
   <div class="foot-pattern" aria-hidden="true"></div>
@@ -651,7 +706,7 @@ h3.faq-q-static{font-family:'Inter',sans-serif;font-weight:600;font-size:17px;le
 </script>
 <a href="/contact" class="sticky-cta" id="stickyCta">
   <span class="sticky-dot"></span>
-  <span>Book a 30-minute call</span>
+  <span>Book the 30-minute review</span>
   <span class="arrow">→</span>
 </a>
 <script>/* Mobile nav toggle */
