@@ -9,17 +9,17 @@ should later become Cloudflare Bulk Redirects (true 301s) if the domain is proxi
   var p = location.pathname.toLowerCase();
   if (p === '/' || p === '/404.html') return;
   var rules = [
-    [/^\/contact-us(\/|$)/, '/contact'],
-    [/^\/(portfolio|works|portfolio-item[^/]*)(\/|$)/, '/work'],
-    [/^\/services\/[^/]*netsuite/, '/netsuite-integration'],
-    [/^\/services\/[^/]*(ai|automation)/, '/ai-automation'],
-    [/^\/services\/[^/]*(dashboard|report)/, '/dashboards'],
-    [/^\/services(\/|$)/, '/celigo-ipaas'],
-    [/edi/, '/celigo-ipaas'],
-    [/quot|cash-flow|invoice/, '/netsuite-integration'],
-    [/return|order/, '/celigo-ipaas'],
+    [/^\/contact-us(\/|$)/, '/contact/'],
+    [/^\/(portfolio|works|portfolio-item[^/]*)(\/|$)/, '/work/'],
+    [/^\/services\/[^/]*netsuite/, '/netsuite-integration/'],
+    [/^\/services\/[^/]*(ai|automation)/, '/ai-automation/'],
+    [/^\/services\/[^/]*(dashboard|report)/, '/dashboards/'],
+    [/^\/services(\/|$)/, '/celigo-ipaas/'],
+    [/edi/, '/celigo-ipaas/'],
+    [/quot|cash-flow|invoice/, '/netsuite-integration/'],
+    [/return|order/, '/celigo-ipaas/'],
     [/^\/(sample-page|item-5|coming-soon|category|author|tag|20\d\d)(\/|$)/, '/'],
-    [/^\/(blog|news|insights)(\/|$)/, '/work']
+    [/^\/(blog|news|insights)(\/|$)/, '/work/']
   ];
   for (var i = 0; i < rules.length; i++) {
     if (rules[i][0].test(p)) { location.replace(rules[i][1]); return; }
@@ -75,13 +75,13 @@ should later become Cloudflare Bulk Redirects (true 301s) if the domain is proxi
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="/celigo-ipaas">iPaaS</a>
-      <a href="/netsuite-integration">ERP</a>
-      <a href="/ai-automation">AI Automation</a>
-      <a href="/dashboards">Dashboards</a>
-      <a href="/work">Work</a>
-      <a href="/about">About</a>
-      <a href="/blog">Blog</a>
+      <a href="/celigo-ipaas/">iPaaS</a>
+      <a href="/netsuite-integration/">ERP</a>
+      <a href="/ai-automation/">AI Automation</a>
+      <a href="/dashboards/">Dashboards</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a href="/blog/">Blog</a>
       <a href="/contact" class="btn btn-primary">Book a call <span class="arrow">→</span></a>
     </div>
   </div>
@@ -96,22 +96,22 @@ should later become Cloudflare Bulk Redirects (true 301s) if the domain is proxi
       <p class="lede" style="font-size: clamp(18px, 2.2vw, 22px); color: var(--ink-3); line-height: 1.5; margin-bottom: 40px;">Looks like that page got rerouted — try one of these instead.</p>
       <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px;">
         <a href="/" class="btn btn-primary btn-big">Back to home <span class="arrow">→</span></a>
-        <a href="/work" class="btn btn-secondary btn-big">See the work <span class="arrow">→</span></a>
+        <a href="/work/" class="btn btn-secondary btn-big">See the work <span class="arrow">→</span></a>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 640px; margin: 0 auto;">
-        <a href="/celigo-ipaas" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
+        <a href="/celigo-ipaas/" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">01 — iPaaS</span>
           <span style="font-weight: 600; font-size: 14px;">Celigo iPaaS</span>
         </a>
-        <a href="/netsuite-integration" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
+        <a href="/netsuite-integration/" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">02 — ERP</span>
           <span style="font-weight: 600; font-size: 14px;">NetSuite ERP</span>
         </a>
-        <a href="/ai-automation" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
+        <a href="/ai-automation/" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">03 — AI</span>
           <span style="font-weight: 600; font-size: 14px;">AI Automation</span>
         </a>
-        <a href="/dashboards" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
+        <a href="/dashboards/" style="display: flex; flex-direction: column; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); text-align: left; transition: all 0.25s var(--ease);">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">04 — Dashboards</span>
           <span style="font-weight: 600; font-size: 14px;">Operational Dashboards</span>
         </a>
@@ -134,30 +134,30 @@ should later become Cloudflare Bulk Redirects (true 301s) if the domain is proxi
       <div class="foot-col">
         <h4>Capabilities</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS</a></li>
-          <li><a href="/celigo-audit">Celigo Audit</a></li>
-          <li><a href="/3pl-cutover">3PL Cutover</a></li>
-          <li><a href="/netsuite-integration">NetSuite ERP</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
-          <li><a href="/dashboards">Operational Dashboards</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS</a></li>
+          <li><a href="/celigo-audit/">Celigo Audit</a></li>
+          <li><a href="/3pl-cutover/">3PL Cutover</a></li>
+          <li><a href="/netsuite-integration/">NetSuite ERP</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
+          <li><a href="/dashboards/">Operational Dashboards</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Partners</h4>
         <ul>
-          <li><a href="/celigo-ipaas">Celigo iPaaS Integration</a></li>
-          <li><a href="/netsuite-integration">NetSuite Platform Specialist</a></li>
-          <li><a href="/ai-automation">AI Automation</a></li>
+          <li><a href="/celigo-ipaas/">Celigo iPaaS Integration</a></li>
+          <li><a href="/netsuite-integration/">NetSuite Platform Specialist</a></li>
+          <li><a href="/ai-automation/">AI Automation</a></li>
         </ul>
       </div>
     </div>

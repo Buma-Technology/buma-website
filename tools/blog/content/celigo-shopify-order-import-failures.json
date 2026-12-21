@@ -14,7 +14,7 @@
   "assetSource": "tools/blog/content/celigo-shopify-order-import-failures",
   "author": {
     "name": "Buma Technology",
-    "url": "https://bumatechnology.com/about",
+    "url": "https://bumatechnology.com/about/",
     "line": "By the Buma Technology integration team",
     "role": "For ecommerce ops leads, NetSuite admins and finance teams running Shopify on Celigo",
     "person": "",
@@ -59,7 +59,7 @@
       "heading": "What does \"Shopify order sync\" actually mean?",
       "type": "prose",
       "paragraphs": [
-        "Our [order-to-cash teardown](/blog/netsuite-order-to-cash-failure-points) covers what happens after the order lands: the 3PL release, fulfillment, invoicing and close. This post is about the import itself, and the changes that follow it.",
+        "Our [order-to-cash teardown](/blog/netsuite-order-to-cash-failure-points/) covers what happens after the order lands: the 3PL release, fulfillment, invoicing and close. This post is about the import itself, and the changes that follow it.",
         "Some orders never arrive, because the import trigger excludes their financial status or the flow errors. A Shopify order isn't one record on Shopify's side either. It carries line items, discounts, tax lines, shipping lines, payment transactions, fulfillments, and sometimes later edits and refunds. Each piece maps to something in NetSuite, and the Celigo order flow has to get each one right."
       ],
       "diagram": "flow"
@@ -314,12 +314,12 @@
   },
   "related": [
     {
-      "href": "/order-to-cash",
+      "href": "/order-to-cash/",
       "title": "NetSuite order exceptions",
       "blurb": "Orders that will not match an item, a customer, or a 3PL status — fixed at the flow."
     },
     {
-      "href": "/celigo-audit",
+      "href": "/celigo-audit/",
       "title": "Celigo audit",
       "blurb": "You already bought Celigo. The flows are half-built."
     }
