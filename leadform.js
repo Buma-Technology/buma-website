@@ -28,7 +28,8 @@
   "use strict";
 
   /* ---------- configuration ---------- */
-  // Buma CRM form "Website Lead Intake" (id 6af3bc26b504b7a25ac32b99).
+  // Buma CRM form "Website Lead Intake". Public form id (not a secret), sent to GA4 as form_id.
+  var CRM_FORM_ID = "6af3bc26b504b7a25ac32b99";
   // CRM_FORM_TOKEN is the public token from Buma CRM -> Forms -> Website Lead Intake -> Copy link
   // (the part after /f/). It is a public, non-secret identifier (it appears in the share URL).
   var CRM_APP_ID = "6a5165a4bad7da9aadf2b7ca";
@@ -256,7 +257,18 @@
     }).then(function () {
       rememberSubmission(data.email, data.project_details);
       showThanks(form, root);
-      if (window.dataLayer) window.dataLayer.push({ event: "generate_lead", form_provider: "buma_crm" });
+      // consent.js sets window.gtag only after Accept. That function queues
+      // dataLayer.push(arguments), which is what gtag.js reads. A plain
+      // {event:...} object is the GTM format and is ignored on this site.
+      // The typeof check skips the call when consent was declined.
+      if (typeof window.gtag === "function") {
+        try {
+          window.gtag("event", "generate_lead", {
+            form_id: CRM_FORM_ID,
+            page_location: window.location.href
+          });
+        } catch (e) {}
+      }
     }).catch(function () {
       status(form, fail);
     }).then(function () { btn.disabled = false; btn.textContent = "Submit"; });
