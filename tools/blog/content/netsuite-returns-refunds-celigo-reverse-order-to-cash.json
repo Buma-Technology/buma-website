@@ -1,0 +1,501 @@
+{
+  "sample": false,
+  "slug": "netsuite-returns-refunds-celigo-reverse-order-to-cash",
+  "canonical": "https://bumatechnology.com/blog/netsuite-returns-refunds-celigo-reverse-order-to-cash/",
+  "kicker": "Returns and refunds teardown",
+  "title": "NetSuite Returns and Refunds on Celigo: Reverse Order-to-Cash",
+  "h1": "NetSuite returns and refunds on Celigo: where reverse order-to-cash breaks",
+  "description": "A storefront refund goes out, but NetSuite has no credit memo or return authorization. How returns and refunds map to NetSuite records through Celigo, and where they break.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "readingTime": "7 min read",
+  "audience": "For ecommerce ops leads, customer service leads, NetSuite admins and finance teams",
+  "source": "GTM final copy (blog post 9, trimmed 2026-12-21) from blog-post-9/post.html. Draft, not published.",
+  "assetSource": "tools/blog/content/netsuite-returns-refunds-celigo-reverse-order-to-cash",
+  "author": {
+    "name": "Buma Technology",
+    "url": "https://bumatechnology.com/about/",
+    "line": "By the Buma Technology integration team",
+    "role": "For ecommerce ops leads, customer service leads, NetSuite admins and finance teams",
+    "person": "",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "summary": {
+    "label": "The short answer",
+    "text": "Every reverse event needs to map to one NetSuite transaction tied to the original order, plus a return authorization and item receipt whenever goods come back. Celigo's Shopify-NetSuite app splits this across a returns flow (RA and item receipts) and a refund flow (cash refund, credit memo, or deposit refund based on how the sale was billed)."
+  },
+  "hero": {
+    "file": "header.png",
+    "webp": "header.webp",
+    "alt": "The refund went out. The credit memo is missing."
+  },
+  "ogImage": "header.png",
+  "diagrams": {
+    "flow": {
+      "svg": "diagram.svg",
+      "png": "diagram.png",
+      "alt": "Mapping of storefront and marketplace return and refund events to NetSuite records and inventory effects, including returns, refunds without a return, deposit refunds, exchanges, store credit, and Amazon seller-fulfilled, FBA and returnless refunds",
+      "caption": "Each reverse event maps to a NetSuite record and an inventory effect. Amazon rows show our suggested mapping.",
+      "width": 1000,
+      "height": 736
+    }
+  },
+  "about": [
+    "NetSuite returns",
+    "refunds",
+    "credit memo",
+    "return authorization",
+    "Celigo",
+    "Shopify"
+  ],
+  "citation": [
+    "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+    "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns",
+    "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+    "https://shopify.dev/docs/api/admin-graphql/latest/objects/return",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1303799.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305354.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305008.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1312244.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1310987.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4417991286.html",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N3662733.html",
+    "https://docs.celigo.com/hc/en-us/articles/228224387",
+    "https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify",
+    "https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns",
+    "https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns",
+    "https://developer-docs.amazon.com/sp-api/docs/report-type-values-fba",
+    "https://sell.amazon.com/blog/manage-customer-returns"
+  ],
+  "sections": [
+    {
+      "id": "what-reverse-order-to-cash-means",
+      "heading": "What does \"reverse order-to-cash\" mean in NetSuite?",
+      "type": "prose",
+      "paragraphs": [
+        "Reverse order-to-cash runs backward from a completed sale: issue and approve a return authorization, receive the items, credit the customer, refund the credit, and close any lines not coming back [^6](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1303799.html)."
+      ],
+      "list": true,
+      "items": [
+        "**Return authorization (RA).** Tracks expected returned items, linked to the original sale or entered standalone [^7](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305354.html).",
+        "**Item receipt.** Entered against the RA on arrival; checking Restock returns stock to inventory, while clearing it writes the item off [^8](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html).",
+        "**Credit memo.** Reduces what the customer owes and can be applied to a balance or refunded [^10](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1312244.html).",
+        "**Customer refund.** Records currency or check paid back to a customer [^11](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1310987.html) [^12](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4417991286.html).",
+        "**Cash refund.** Returns money from an immediate cash, check or card sale; NetSuite treats it as distinct from a customer refund [^11](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1310987.html) [^13](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N3662733.html)."
+      ],
+      "paragraphsAfter": [
+        "NetSuite's *Refund in Advance of Return* preference controls timing: off requires an item receipt before crediting; on allows crediting before goods arrive [^9](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305008.html) [^8](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html)."
+      ]
+    },
+    {
+      "id": "refund-went-out",
+      "heading": "The refund went out. Why is the credit memo missing?",
+      "type": "prose",
+      "paragraphs": [
+        "A customer returns two items. The card refund goes out the same day, the warehouse scans one item back a week later, and the second never arrives. In NetSuite, the order still shows as fully sold, no RA exists, and finance catches the gap only when the payout deposit is short.",
+        "Shopify treats returns and refunds separately: a return represents intent to ship items back and can hold its own refunds [^5](https://shopify.dev/docs/api/admin-graphql/latest/objects/return), and you can refund without a return, though you cannot create a return after refunding [^1](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders) [^3](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns). On the NetSuite side, Celigo's returns flow creates the RA while the refund flow creates the money record [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns) [^14](https://docs.celigo.com/hc/en-us/articles/228224387). If the returns flow is off, the refund flow credits the invoice directly with no RA, leaving stock wrong [^14](https://docs.celigo.com/hc/en-us/articles/228224387). If it is on, the refund flow waits until Shopify reaches Pending Refund, and any short shipment leaves the item receipt covering only what arrived [^14](https://docs.celigo.com/hc/en-us/articles/228224387) [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns) [^8](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html).",
+        "Forward flows are covered in [NetSuite order-to-cash failure points](/blog/netsuite-order-to-cash-failure-points/) and [Celigo Shopify order import failures](/blog/celigo-shopify-order-import-failures/). Below is the reverse path."
+      ]
+    },
+    {
+      "id": "refund-or-return-authorization",
+      "heading": "Should a refund create a return authorization in NetSuite, or only a credit memo?",
+      "type": "prose",
+      "paragraphs": [
+        "If goods are coming back, create the return before refunding so the warehouse has an RA to receive against and return reasons stay intact [^2](https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns) [^14](https://docs.celigo.com/hc/en-us/articles/228224387). If nothing is coming back, a money record alone is enough."
+      ]
+    },
+    {
+      "id": "which-netsuite-record",
+      "heading": "Which NetSuite record should each refund type create?",
+      "type": "prose",
+      "paragraphs": [
+        "The NetSuite record depends on how the original order was billed and whether goods return [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify) [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)."
+      ],
+      "headers": [
+        "Storefront or marketplace event",
+        "NetSuite record",
+        "Inventory effect"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Refund on a cash sale [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Cash refund [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Depends on restock"
+          ]
+        },
+        {
+          "cells": [
+            "Refund on an invoice [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Credit memo, then customer refund [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Depends on restock"
+          ]
+        },
+        {
+          "cells": [
+            "Refund before fulfillment (customer deposit held) [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Customer refund against the deposit [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "None; nothing shipped"
+          ]
+        },
+        {
+          "cells": [
+            "Return with goods coming back [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)",
+            "Return authorization, then item receipt [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)",
+            "Restocked or written off [^8](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html)"
+          ]
+        },
+        {
+          "cells": [
+            "Exchange [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)",
+            "RA for returned items; new sales order or cash sale for exchange items [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)",
+            "Returned item in; replacement ships on new order"
+          ]
+        },
+        {
+          "cells": [
+            "Refund to store credit [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Record using configured store credit payment method [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)",
+            "Depends on restock"
+          ]
+        },
+        {
+          "cells": [
+            "Amazon seller-fulfilled return [^17](https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns)",
+            "RA and item receipt if goods return; money record for refund",
+            "Back in stock on receipt"
+          ]
+        },
+        {
+          "cells": [
+            "Amazon returnless refund [^19](https://sell.amazon.com/blog/manage-customer-returns)",
+            "Money record only",
+            "None; buyer keeps item"
+          ]
+        }
+      ],
+      "paragraphsAfter": [
+        "Amazon right-hand column and \"depends\" notes are Buma mapping guidance; remaining rows reflect cited vendor docs."
+      ],
+      "diagram": "flow",
+      "diagramPlacement": "after-table"
+    },
+    {
+      "id": "partial-and-special-refunds",
+      "heading": "How should partial refunds, refunds without a return, and pre-fulfillment refunds post?",
+      "type": "prose",
+      "list": true,
+      "items": [
+        "**Partial refunds.** Require a single invoice or cash sale on the order; when multiple invoices exist, Celigo processes only the first [^14](https://docs.celigo.com/hc/en-us/articles/228224387). Use a custom refund adjustment item for partial amounts [^14](https://docs.celigo.com/hc/en-us/articles/228224387).",
+        "**Refunds without a return.** Post directly as a cash refund or credit memo against the original sale, with no RA or inventory change [^1](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders) [^14](https://docs.celigo.com/hc/en-us/articles/228224387).",
+        "**Refunds before fulfillment.** Post as a customer refund against the open customer deposit [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify).",
+        "**Order edits.** Removing items in Shopify creates a $0 refund that can trigger a cash refund on billed orders unless ignoreOrderEditRefunds is mapped [^14](https://docs.celigo.com/hc/en-us/articles/228224387)."
+      ]
+    },
+    {
+      "id": "where-returns-break",
+      "heading": "Where do returns and refunds break between a storefront and NetSuite?",
+      "type": "prose",
+      "paragraphs": [
+        "Most failures happen when the refund, receipt and credit land on different days, or when someone creates a record outside the flow."
+      ],
+      "subsections": [
+        {
+          "id": "money-only-refund",
+          "heading": "1. Refund syncs as money only, so stock never returns",
+          "paragraphs": [
+            "With the returns flow off, the refund credits the invoice with no RA, so inventory never updates [^14](https://docs.celigo.com/hc/en-us/articles/228224387) [^8](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html)."
+          ],
+          "fix": "Run the returns flow whenever physical items come back."
+        },
+        {
+          "id": "refund-before-receipt",
+          "heading": "2. Refunded before receipt, or received and never credited",
+          "paragraphs": [
+            "Celigo's returns lifecycle expects Shopify refunds after NetSuite receipt, and its received-RA flow skips RAs that lack an item receipt and remain open [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns) [^9](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305008.html)."
+          ],
+          "fix": "Align NetSuite's Refund in Advance of Return preference with your flow rules and monitor received-not-credited RAs."
+        },
+        {
+          "id": "partial-multi-invoice",
+          "heading": "3. Partial refunds hit multi-invoice orders",
+          "paragraphs": [
+            "Because Celigo targets only the first invoice on a multi-invoice order, partial refunds can misapply [^14](https://docs.celigo.com/hc/en-us/articles/228224387)."
+          ],
+          "fix": "Audit multi-invoice billing rules and map the custom refund adjustment item."
+        },
+        {
+          "id": "deposit-refunds",
+          "heading": "4. Deposit refunds fail to sync back to Shopify",
+          "paragraphs": [
+            "Customer refunds against an open deposit do not sync to Shopify when the custom refund adjustment item setting is enabled [^14](https://docs.celigo.com/hc/en-us/articles/228224387) [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)."
+          ],
+          "fix": "Verify that setting if pre-fulfillment refunds stall."
+        },
+        {
+          "id": "exchanges",
+          "heading": "5. Exchanges break fulfillment sync",
+          "paragraphs": [
+            "Native exchanges require \"Sync native exchanges as separate sales orders or cash sales\" or exchange fulfillments fail [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns). Legacy ExchangesV2 retires at the end of May 2026, and cash-sale orders without a sales order will not generate an RA [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)."
+          ],
+          "fix": "Confirm you are on native exchanges and check exchange orders for missing fulfillments."
+        },
+        {
+          "id": "split-store-credit",
+          "heading": "6. Split store-credit refunds",
+          "paragraphs": [
+            "Shopify allows splitting a refund across original payment and store credit, but Celigo supports one or the other (not a split) and requires store credit enabled with a mapped payment method [^1](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders) [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns) [^14](https://docs.celigo.com/hc/en-us/articles/228224387) [^15](https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify)."
+          ],
+          "fix": "Define a manual handling rule before CS splits refunds."
+        },
+        {
+          "id": "returns-apps",
+          "heading": "7. Third-party returns apps split line items",
+          "paragraphs": [
+            "Returns apps can split a multi-quantity refund into multiple entries sharing one line item ID; Celigo aggregates quantity, subtotal and tax onto the credit memo [^14](https://docs.celigo.com/hc/en-us/articles/228224387)."
+          ],
+          "fix": "Compare combined app entries against credit memo lines when totals look off."
+        },
+        {
+          "id": "manual-ras",
+          "heading": "8. Manually entered RAs block the refund flow",
+          "paragraphs": [
+            "If someone keys an RA manually in NetSuite with an eTail Order ID, Celigo's refund flow fails because it expects the returns flow to own RA creation [^14](https://docs.celigo.com/hc/en-us/articles/228224387)."
+          ],
+          "fix": "Route all storefront RAs through the returns flow."
+        },
+        {
+          "id": "duplicate-refunds",
+          "heading": "9. Duplicate refunds during error cleanup",
+          "paragraphs": [
+            "Celigo blocks duplicates using *Etail Refund ID* (Shopify to NetSuite) and the *Etail Refund Exported* checkbox (NetSuite to Shopify) [^14](https://docs.celigo.com/hc/en-us/articles/228224387)."
+          ],
+          "fix": "Never clear those fields during cleanup before checking whether the refund already posted."
+        }
+      ],
+      "paragraphsAfter": [
+        "Additional documented limits: never issue partial refunds from both NetSuite and Shopify on the same order; credit memo refunds require a paid invoice; the returns flow caps at 10 returned lines per Shopify return and omits shipping refunds on the RA [^14](https://docs.celigo.com/hc/en-us/articles/228224387) [^16](https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns)."
+      ]
+    },
+    {
+      "id": "marketplace-returns",
+      "heading": "How do marketplace returns reach NetSuite, and why do they land late?",
+      "type": "prose",
+      "paragraphs": [
+        "Amazon returns arrive through reports that split by fulfillment model [^17](https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns):"
+      ],
+      "list": true,
+      "items": [
+        "**Seller-fulfilled returns.** Pulled from Amazon's returns reports (return request date, RMA ID, reason code, refund amount); Amazon auto-authorizes eligible US returns and supports returnless refunds on low-cost items [^17](https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns) [^19](https://sell.amazon.com/blog/manage-customer-returns).",
+        "**FBA returns.** Pulled from the daily FBA returns report only after an Amazon fulfillment center receives the item, with reason and disposition [^18](https://developer-docs.amazon.com/sp-api/docs/report-type-values-fba)."
+      ],
+      "paragraphsAfter": [
+        "Seller-fulfilled requests appear before delivery, FBA returns appear after warehouse receipt, and returnless refunds need only a money record [^17](https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns) [^18](https://developer-docs.amazon.com/sp-api/docs/report-type-values-fba) [^19](https://sell.amazon.com/blog/manage-customer-returns). Key physical returns to the Amazon RMA ID and link every refund to the original marketplace order. (Walmart returns are omitted because we could not confirm report fields from a primary Walmart source.)"
+      ]
+    },
+    {
+      "id": "payout-does-not-tie",
+      "heading": "Why doesn't the payout tie to NetSuite after refunds?",
+      "type": "prose",
+      "paragraphs": [
+        "Shopify Payments deducts refunds from the next available payout, so bank deposits arrive net of refunds issued days earlier [^4](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds). Celigo writes Shopify transaction IDs into *Etail Transaction Id(s)* on orders, deposits and refunds so each payout line can be matched to the original order [^14](https://docs.celigo.com/hc/en-us/articles/228224387). Verify that ID populates on every refund record, then match each payout to those refund records."
+      ]
+    },
+    {
+      "id": "who-owns-exceptions",
+      "heading": "Who owns each refund exception?",
+      "type": "prose",
+      "headers": [
+        "Exception",
+        "Owner",
+        "What to check"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Refund issued, no NetSuite record",
+            "Customer service + integration owner",
+            "Refund flow errors; ignore rules"
+          ]
+        },
+        {
+          "cells": [
+            "RA received, not credited",
+            "Finance",
+            "Refund in Advance of Return setting; RA status"
+          ]
+        },
+        {
+          "cells": [
+            "Credited, item short or unreceived",
+            "Warehouse",
+            "Item receipt quantities vs RA"
+          ]
+        },
+        {
+          "cells": [
+            "Item received, wrong restock/write-off",
+            "Warehouse + finance",
+            "Restock checkbox on item receipt"
+          ]
+        },
+        {
+          "cells": [
+            "Payout deposit short by refund amount",
+            "Finance",
+            "Etail Transaction Id(s) on refund records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "heading": "A 30-minute returns self-check",
+      "type": "checklist",
+      "items": [
+        "Pick five refunds from the past two weeks: one full, one partial, one exchange, one store credit, and one pre-fulfillment.",
+        "Confirm each maps to the expected NetSuite record (cash refund, credit memo, or deposit refund) tied to the original order.",
+        "For physical returns, confirm an RA and item receipt exist with the right Restock flag.",
+        "Match one Shopify payout from that week line-by-line against NetSuite and assign every mismatch to the owner above."
+      ]
+    }
+  ],
+  "faq": {
+    "id": "faq",
+    "heading": "FAQ",
+    "intro": "",
+    "closing": "Related: [NetSuite order-to-cash failure points](/blog/netsuite-order-to-cash-failure-points/), [Celigo Shopify order import failures](/blog/celigo-shopify-order-import-failures/), and [order-to-cash integration](/order-to-cash/).",
+    "items": [
+      {
+        "q": "How do Shopify returns and refunds sync to NetSuite through Celigo?",
+        "a": "Celigo's Shopify-NetSuite app splits the work across two flows. The returns flow creates a return authorization and records item receipts when goods return. The refund flow creates the cash refund, credit memo and customer refund, or deposit refund based on how the original order was billed."
+      },
+      {
+        "q": "Why is there a refund on my storefront with no matching credit memo in NetSuite?",
+        "a": "Common causes are a disabled or erroring refund flow, an unpaid invoice, a Shopify return not yet in Pending Refund status, a manually entered RA carrying an eTail Order ID, or a flow rule set to ignore that refund type. Check the refund flow's error queue for that order first."
+      },
+      {
+        "q": "What is the difference between a credit memo and a cash refund in NetSuite?",
+        "a": "A credit memo reduces what a customer owes on an invoice and can be applied or refunded. A cash refund returns money paid upfront by card, cash or check on a cash sale."
+      },
+      {
+        "q": "Should a refund create a return authorization in NetSuite?",
+        "a": "Yes whenever physical goods are coming back, because the warehouse receives stock against the RA. A money-only refund with no return, such as goodwill or shipping, needs only the money record."
+      },
+      {
+        "q": "How do Amazon returns get into NetSuite?",
+        "a": "Through separate reports: seller-fulfilled returns come from Amazon's returns reports (with RMA ID, reason and amount), while FBA returns come from the daily FBA returns report. Returnless refunds are excluded from seller-fulfilled returns reports."
+      },
+      {
+        "q": "Why doesn't the payout match NetSuite after refunds?",
+        "a": "Shopify Payments deducts refunds from the next available payout, so deposits arrive net of refunds issued days earlier. Every refund must post in NetSuite against its original order for the payout to tie."
+      }
+    ]
+  },
+  "related": [
+    {
+      "href": "/blog/netsuite-order-to-cash-failure-points/",
+      "title": "NetSuite order-to-cash failure points",
+      "blurb": "Seven places Celigo and NetSuite order flows fail after the order syncs."
+    },
+    {
+      "href": "/blog/celigo-shopify-order-import-failures/",
+      "title": "Celigo Shopify order import failures",
+      "blurb": "Shopify orders landing in NetSuite with wrong totals, missing lines or duplicate customers."
+    },
+    {
+      "href": "/order-to-cash/",
+      "title": "Order-to-cash integration",
+      "blurb": "How we map ecommerce and wholesale order flows into NetSuite, including the reverse path."
+    }
+  ],
+  "cta": {
+    "heading": "Bring one refund that didn't match NetSuite.",
+    "body": "We'll trace it from the storefront to the credit memo. We specialize in Celigo and NetSuite integrations for ecommerce and order-to-cash, and we run these connections day to day for ecommerce teams on NetSuite.",
+    "button": "Book a 30-minute call",
+    "href": "/contact"
+  },
+  "sourcesNote": "Vendor documentation checked Dec. 17, 2026. Integration app behavior depends on version and settings; verify your own configuration.",
+  "sources": [
+    {
+      "title": "Shopify Help Center, Refunding orders",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders"
+    },
+    {
+      "title": "Shopify Help Center, Creating returns and exchanges",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns"
+    },
+    {
+      "title": "Shopify Help Center, Processing and managing returns",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns"
+    },
+    {
+      "title": "Shopify Help Center, Shopify Payments refunds",
+      "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds"
+    },
+    {
+      "title": "Shopify GraphQL Admin API, Return object",
+      "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/return"
+    },
+    {
+      "title": "NetSuite Help, Customer Returns Process",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1303799.html"
+    },
+    {
+      "title": "NetSuite Help, Entering a Standalone Return Authorization",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305354.html"
+    },
+    {
+      "title": "NetSuite Help, Receiving a Customer Return",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1307628.html"
+    },
+    {
+      "title": "NetSuite Help, Preferences for Customer Returns",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1305008.html"
+    },
+    {
+      "title": "NetSuite Help, Crediting an Authorized Customer Return",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1312244.html"
+    },
+    {
+      "title": "NetSuite Help, Customer Credits and Refunds",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1310987.html"
+    },
+    {
+      "title": "NetSuite Help, Customer Refunds",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4417991286.html"
+    },
+    {
+      "title": "NetSuite Help, Cash Refund (SOAP web services records guide)",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N3662733.html"
+    },
+    {
+      "title": "Celigo Help Center, Sync order refunds between Shopify and NetSuite",
+      "url": "https://docs.celigo.com/hc/en-us/articles/228224387"
+    },
+    {
+      "title": "Celigo Help Center, Sync order refunds between NetSuite and Shopify",
+      "url": "https://docs.celigo.com/hc/en-us/articles/49643853259547-Sync-order-refunds-between-NetSuite-and-Shopify"
+    },
+    {
+      "title": "Celigo Help Center, Support for Shopify Native Exchanges and Returns",
+      "url": "https://docs.celigo.com/hc/en-us/articles/44716705749659-Support-for-Shopify-Native-Exchanges-and-Returns"
+    },
+    {
+      "title": "Amazon Selling Partner API, Returns Reports",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/report-type-values-returns"
+    },
+    {
+      "title": "Amazon Selling Partner API, Fulfillment by Amazon Reports (FBA Returns Report)",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/report-type-values-fba"
+    },
+    {
+      "title": "Sell on Amazon, How to manage Amazon customer returns for seller-fulfilled orders",
+      "url": "https://sell.amazon.com/blog/manage-customer-returns"
+    }
+  ]
+}

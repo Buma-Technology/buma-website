@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 736" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="1000" height="736" fill="#F4F4F2"/>
+<text x="20" y="34" font-size="13" letter-spacing="2" fill="#666">REVERSE ORDER-TO-CASH: EVENT TO NETSUITE RECORD TO INVENTORY</text>
+<text x="20" y="80" font-size="12" letter-spacing="1.5" fill="#21203F" font-weight="700">STOREFRONT OR MARKETPLACE EVENT</text>
+<text x="360" y="80" font-size="12" letter-spacing="1.5" fill="#21203F" font-weight="700">NETSUITE RECORD</text>
+<text x="730" y="80" font-size="12" letter-spacing="1.5" fill="#21203F" font-weight="700">INVENTORY EFFECT</text>
+<rect x="20" y="110" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="137.0" text-anchor="middle" font-size="15" fill="#21203F">Return with goods</text><text x="165.0" y="157.0" text-anchor="middle" font-size="15" fill="#21203F">coming back</text>
+<line x1="310" y1="141.0" x2="352" y2="141.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,136.0 L360,141.0 L352,146.0 Z" fill="#21203F"/>
+<rect x="360" y="110" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="137.0" text-anchor="middle" font-size="15" fill="#fff">Return authorization</text><text x="510.0" y="157.0" text-anchor="middle" font-size="15" fill="#fff">+ item receipt</text>
+<line x1="660" y1="141.0" x2="722" y2="141.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,136.0 L730,141.0 L722,146.0 Z" fill="#21203F"/>
+<rect x="730" y="110" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="137.0" text-anchor="middle" font-size="15" fill="#21203F">Back in stock if restocked,</text><text x="855.0" y="157.0" text-anchor="middle" font-size="15" fill="#21203F">written off if not</text>
+<rect x="20" y="182" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="209.0" text-anchor="middle" font-size="15" fill="#21203F">Refund without a return</text><text x="165.0" y="229.0" text-anchor="middle" font-size="15" fill="#21203F">(goodwill, shipping only)</text>
+<line x1="310" y1="213.0" x2="352" y2="213.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,208.0 L360,213.0 L352,218.0 Z" fill="#21203F"/>
+<rect x="360" y="182" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="209.0" text-anchor="middle" font-size="15" fill="#fff">Cash refund, or credit memo</text><text x="510.0" y="229.0" text-anchor="middle" font-size="15" fill="#fff">+ customer refund, by billing</text>
+<line x1="660" y1="213.0" x2="722" y2="213.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,208.0 L730,213.0 L722,218.0 Z" fill="#21203F"/>
+<rect x="730" y="182" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="209.0" text-anchor="middle" font-size="15" fill="#21203F">None, unless items</text><text x="855.0" y="229.0" text-anchor="middle" font-size="15" fill="#21203F">are restocked</text>
+<rect x="20" y="254" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="281.0" text-anchor="middle" font-size="15" fill="#21203F">Refund before fulfillment</text><text x="165.0" y="301.0" text-anchor="middle" font-size="15" fill="#21203F">(deposit held)</text>
+<line x1="310" y1="285.0" x2="352" y2="285.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,280.0 L360,285.0 L352,290.0 Z" fill="#21203F"/>
+<rect x="360" y="254" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="281.0" text-anchor="middle" font-size="15" fill="#fff">Customer refund</text><text x="510.0" y="301.0" text-anchor="middle" font-size="15" fill="#fff">against the deposit</text>
+<line x1="660" y1="285.0" x2="722" y2="285.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,280.0 L730,285.0 L722,290.0 Z" fill="#21203F"/>
+<rect x="730" y="254" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="290.0" text-anchor="middle" font-size="15" fill="#21203F">None</text>
+<rect x="20" y="326" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="362.0" text-anchor="middle" font-size="15" fill="#21203F">Exchange</text>
+<line x1="310" y1="357.0" x2="352" y2="357.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,352.0 L360,357.0 L352,362.0 Z" fill="#21203F"/>
+<rect x="360" y="326" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="353.0" text-anchor="middle" font-size="15" fill="#fff">RA for returned items;</text><text x="510.0" y="373.0" text-anchor="middle" font-size="15" fill="#fff">new order for replacements</text>
+<line x1="660" y1="357.0" x2="722" y2="357.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,352.0 L730,357.0 L722,362.0 Z" fill="#21203F"/>
+<rect x="730" y="326" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="353.0" text-anchor="middle" font-size="15" fill="#21203F">Returned items back in;</text><text x="855.0" y="373.0" text-anchor="middle" font-size="15" fill="#21203F">replacement ships</text>
+<rect x="20" y="398" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="434.0" text-anchor="middle" font-size="15" fill="#21203F">Refund to store credit</text>
+<line x1="310" y1="429.0" x2="352" y2="429.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,424.0 L360,429.0 L352,434.0 Z" fill="#21203F"/>
+<rect x="360" y="398" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="425.0" text-anchor="middle" font-size="15" fill="#fff">Refund record with the store</text><text x="510.0" y="445.0" text-anchor="middle" font-size="15" fill="#fff">credit payment method</text>
+<line x1="660" y1="429.0" x2="722" y2="429.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,424.0 L730,429.0 L722,434.0 Z" fill="#21203F"/>
+<rect x="730" y="398" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="434.0" text-anchor="middle" font-size="15" fill="#21203F">Depends on restock</text>
+<rect x="20" y="470" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="497.0" text-anchor="middle" font-size="15" fill="#21203F">Amazon seller-fulfilled</text><text x="165.0" y="517.0" text-anchor="middle" font-size="15" fill="#21203F">return</text>
+<line x1="310" y1="501.0" x2="352" y2="501.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,496.0 L360,501.0 L352,506.0 Z" fill="#21203F"/>
+<rect x="360" y="470" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="497.0" text-anchor="middle" font-size="15" fill="#fff">RA + item receipt</text><text x="510.0" y="517.0" text-anchor="middle" font-size="15" fill="#fff">if goods come back</text>
+<line x1="660" y1="501.0" x2="722" y2="501.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,496.0 L730,501.0 L722,506.0 Z" fill="#21203F"/>
+<rect x="730" y="470" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="506.0" text-anchor="middle" font-size="15" fill="#21203F">Back in stock on receipt</text>
+<rect x="20" y="542" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="578.0" text-anchor="middle" font-size="15" fill="#21203F">Amazon FBA return</text>
+<line x1="310" y1="573.0" x2="352" y2="573.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,568.0 L360,573.0 L352,578.0 Z" fill="#21203F"/>
+<rect x="360" y="542" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="569.0" text-anchor="middle" font-size="15" fill="#fff">Receipt at Amazon's</text><text x="510.0" y="589.0" text-anchor="middle" font-size="15" fill="#fff">fulfillment center</text>
+<line x1="660" y1="573.0" x2="722" y2="573.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,568.0 L730,573.0 L722,578.0 Z" fill="#21203F"/>
+<rect x="730" y="542" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="578.0" text-anchor="middle" font-size="15" fill="#21203F">Per disposition</text>
+<rect x="20" y="614" width="290" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="165.0" y="650.0" text-anchor="middle" font-size="15" fill="#21203F">Amazon returnless refund</text>
+<line x1="310" y1="645.0" x2="352" y2="645.0" stroke="#21203F" stroke-width="1.5"/><path d="M352,640.0 L360,645.0 L352,650.0 Z" fill="#21203F"/>
+<rect x="360" y="614" width="300" height="62" fill="#21203F" stroke="#21203F" stroke-width="1.5"/><text x="510.0" y="650.0" text-anchor="middle" font-size="15" fill="#fff">Money record only</text>
+<line x1="660" y1="645.0" x2="722" y2="645.0" stroke="#21203F" stroke-width="1.5"/><path d="M722,640.0 L730,645.0 L722,650.0 Z" fill="#21203F"/>
+<rect x="730" y="614" width="250" height="62" fill="#fff" stroke="#21203F" stroke-width="1.5"/><text x="855.0" y="650.0" text-anchor="middle" font-size="15" fill="#21203F">None; buyer keeps item</text>
+<text x="20" y="718" font-size="12" fill="#666">Based on NetSuite, Shopify, Celigo and Amazon documentation listed in the post. Amazon rows show our suggested mapping.</text>
+</svg>

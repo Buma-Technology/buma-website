@@ -143,6 +143,7 @@
     {
       "id": "common-errors",
       "heading": "What do common Shopify order sync errors mean?",
+      "intro": "For each message, the likely cause and the fix, see [Shopify to NetSuite sync errors in Celigo](/shopify-netsuite-sync-errors/).",
       "type": "failure-table",
       "headers": [
         "What you see",
