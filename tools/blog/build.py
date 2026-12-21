@@ -27,7 +27,7 @@ CHROME_SRC = ROOT / "order-to-cash" / "index.html"
 BLOG_DIR = ROOT / "blog"
 SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://bumatechnology.com"
-TODAY = date(2026, 11, 25)
+TODAY = date(2026, 12, 21)
 
 NAV_TEMPLATE = """\
 <nav class="site-nav" id="nav">
@@ -469,6 +469,16 @@ def render_named_diagram(post: dict, key: str) -> str:
         return ""
     caption = diagram.get("caption") or ""
     cap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+    if diagram.get("inline") and str(src).endswith(".svg"):
+        svg_path = BLOG_DIR / post["slug"] / src
+        if not svg_path.is_file():
+            content_svg = CONTENT_DIR / post["slug"] / src
+            svg_path = content_svg if content_svg.is_file() else svg_path
+        if not svg_path.is_file():
+            fail(f"inline diagram missing for {post['slug']}: {src}")
+        svg = svg_path.read_text().strip()
+        svg = re.sub(r"<svg\b", '<svg class="blog-diagram"', svg, count=1)
+        return f'<figure class="blog-figure">\n  {svg}\n  {cap}\n</figure>\n'
     img = picture(
         post,
         src,
