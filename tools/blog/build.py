@@ -576,7 +576,7 @@ def render_sections(post: dict) -> str:
                 out.append(render_named_diagram(post, section["diagram"]))
             for sub in section.get("subsections") or []:
                 out.append(render_subsection(sub, post))
-        if section.get("diagram") and placement not in ("after-heading", "after-paragraphs"):
+        if section.get("diagram") and placement not in ("after-heading", "after-paragraphs", "after-table"):
             out.append(render_named_diagram(post, section["diagram"]))
         # A prose section can carry a table after its body. Failure tables
         # already rendered above, so this does not change posts that use type.
@@ -584,6 +584,8 @@ def render_sections(post: dict) -> str:
             out.append(render_table(section))
         if section.get("paragraphsAfter"):
             out.append(render_paragraphs(section["paragraphsAfter"]))
+        if section.get("diagram") and placement == "after-table":
+            out.append(render_named_diagram(post, section["diagram"]))
         if section.get("closing"):
             out.append(f'<div class="blog-callout"><p>{rich(section["closing"])}</p></div>')
     return "\n".join(p for p in out if p)
