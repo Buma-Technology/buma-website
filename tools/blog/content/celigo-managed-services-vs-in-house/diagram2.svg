@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 520" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="deadline-title deadline-desc">
+  <title id="deadline-title">January 2027 and later Celigo, Shopify and NetSuite deadlines</title>
+  <desc id="deadline-desc">Timeline of platform changes: Shopify API 2026-01 retires January 16 2027, Celigo Bundle 20038 retires January 31 2027, NetSuite 2027.1 ends new token-based authentication and SOAP integrations, and NetSuite 2028.2 phases out SOAP web services.</desc>
+  <rect width="390" height="520" fill="#F4F4F2"/>
+  <text x="20" y="32" font-size="11" letter-spacing="1.4" fill="#666">DATED PLATFORM CHANGES</text>
+  <text x="20" y="58" font-size="18" font-weight="700" fill="#21203F">Work that lands on the owner</text>
+
+  <line x1="36" y1="88" x2="36" y2="340" stroke="#21203F" stroke-width="2"/>
+
+  <g fill="#21203F">
+    <circle cx="36" cy="100" r="7" fill="#21203F"/>
+    <text x="58" y="96" font-size="14" font-weight="700">Jan 16, 2027</text>
+    <text x="58" y="116" font-size="13" fill="#444">Shopify API 2026-01 retires</text>
+
+    <circle cx="36" cy="160" r="7" fill="#21203F"/>
+    <text x="58" y="156" font-size="14" font-weight="700">Jan 31, 2027</text>
+    <text x="58" y="176" font-size="13" fill="#444">Bundle 20038 V1/V2 flows stop</text>
+
+    <circle cx="36" cy="220" r="7" fill="#fff" stroke="#21203F" stroke-width="2"/>
+    <text x="58" y="216" font-size="14" font-weight="700">NetSuite 2027.1</text>
+    <text x="58" y="236" font-size="13" fill="#444">No new TBA or SOAP builds</text>
+
+    <circle cx="36" cy="280" r="7" fill="#fff" stroke="#21203F" stroke-width="2"/>
+    <text x="58" y="276" font-size="14" font-weight="700">NetSuite 2028.2</text>
+    <text x="58" y="296" font-size="13" fill="#444">SOAP web services phased out</text>
+  </g>
+
+  <text x="20" y="360" font-size="12" fill="#21203F">Filled marks are calendar dates.</text>
+  <text x="20" y="378" font-size="12" fill="#21203F">Open marks are NetSuite releases.</text>
+  <text x="20" y="410" font-size="12" fill="#444">A NetSuite administrator must install</text>
+  <text x="20" y="428" font-size="12" fill="#444">or update the integrator.io SuiteApp.</text>
+  <text x="20" y="446" font-size="12" fill="#444">Confirm the current SuiteApp date</text>
+  <text x="20" y="464" font-size="12" fill="#444">with Celigo.</text>
+  <text x="20" y="496" font-size="12" fill="#666">Check the linked notice before you</text>
+  <text x="20" y="512" font-size="12" fill="#666">plan around a date.</text>
+</svg>

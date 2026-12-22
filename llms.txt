@@ -27,6 +27,9 @@
 
 ## Guides
 
+- [Celigo managed services vs in-house](https://bumatechnology.com/blog/celigo-managed-services-vs-in-house/):
+  Who should run Celigo and NetSuite integrations after go-live: in-house, shared or
+  managed support, and when each model fits.
 - [Choosing a Celigo Partner](https://bumatechnology.com/choosing-a-celigo-partner/): A buyer's
   checklist for choosing a Celigo partner for NetSuite: stack fit, who builds, error
   handling, scope, references and who owns it after go-live.

@@ -1,0 +1,360 @@
+{
+  "sample": false,
+  "slug": "celigo-managed-services-vs-in-house",
+  "canonical": "https://bumatechnology.com/blog/celigo-managed-services-vs-in-house/",
+  "kicker": "Celigo support after go-live",
+  "title": "Celigo Managed Services vs In-House Support After Go-Live",
+  "h1": "Celigo managed services vs in-house: who should run your NetSuite integrations after go-live?",
+  "description": "Compare in-house, shared and managed support for Celigo and NetSuite integrations after go-live, and when each model fits.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "readingTime": "7 min read",
+  "audience": "For CIOs, CTOs, VPs of IT, systems admins and COOs",
+  "source": "GTM Draft 1 (2026-12-21) from draft-1-celigo-managed-services-vs-in-house.md. Draft, not published.",
+  "assetSource": "tools/blog/content/celigo-managed-services-vs-in-house",
+  "author": {
+    "name": "Buma Technology",
+    "url": "https://bumatechnology.com/about/",
+    "line": "By the Buma Technology integration team",
+    "role": "For CIOs, CTOs, VPs of IT, systems admins and COOs",
+    "person": "",
+    "photo": "",
+    "photoAlt": ""
+  },
+  "summary": {
+    "label": "The short answer",
+    "text": "Ongoing support for Celigo and NetSuite integrations after go-live can come from your own NetSuite or integration admin, from a shared arrangement, or from a managed services partner such as Buma. The right choice depends on who sees a failed order today, how many hours a week the error queue and change requests take, and how many platform changes are coming. Run it in-house when a named owner has the time and current runbooks. Use managed support when the person watching the queue also carries five other jobs, or when channels, 3PLs and trading partners are being added faster than the team can change flows."
+  },
+  "hero": {
+    "file": "header.png",
+    "webp": "header.webp",
+    "alt": "Who runs your Celigo flows after go-live?"
+  },
+  "ogImage": "header.png",
+  "diagrams": {
+    "path": {
+      "svg": "diagram.svg",
+      "inline": true,
+      "alt": "Path of a failed order: order flow error, alert, who reads it, fix, then retry or hold, with in-house, shared and managed lanes showing who does each step",
+      "caption": "Path of a failed order. Business decisions on exceptions stay with your team in every model.",
+      "width": 390,
+      "height": 860
+    },
+    "deadlines": {
+      "svg": "diagram2.svg",
+      "inline": true,
+      "alt": "Timeline of Shopify API 2026-01 retirement on January 16 2027, Celigo Bundle 20038 retirement on January 31 2027, NetSuite 2027.1 token-based authentication and SOAP changes, and NetSuite 2028.2 SOAP phase-out",
+      "caption": "Dated platform changes. Filled marks are calendar dates. Open marks are NetSuite releases.",
+      "width": 390,
+      "height": 520
+    }
+  },
+  "about": [
+    "Celigo",
+    "NetSuite",
+    "Managed services",
+    "Celigo managed services"
+  ],
+  "citation": [
+    "https://docs.celigo.com/hc/en-us/articles/8961419557019-Set-up-error-notifications",
+    "https://docs.celigo.com/hc/en-us/articles/53099097276955-Error-management-overview",
+    "https://docs.celigo.com/hc/en-us/articles/16182564553371-Retry-or-resolve-flow-errors",
+    "https://docs.celigo.com/hc/en-us/articles/5349100943003-Integration-lifecycle-management-ILM-overview",
+    "https://docs.celigo.com/hc/en-us/articles/54251394106779-Migrate-your-legacy-SuiteScript-framework-V1-V2-flows-to-integrator-io",
+    "https://docs.celigo.com/hc/en-us/articles/54916543775643-Upcoming-NetSuite-platform-changes",
+    "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_2104046421.html",
+    "https://tray.ai/blog/api-deprecation-tracker/",
+    "https://docs.celigo.com/hc/en-us/articles/360050643132-Install-and-use-the-integrator-io-SuiteApp"
+  ],
+  "sections": [
+    {
+      "id": "who-gets-the-alert",
+      "heading": "Who gets the error alert six weeks after go-live?",
+      "type": "prose",
+      "paragraphs": [
+        "The go-live test order posted cleanly. The implementation team rolled off. The error alerts still go to the mailbox of the consultant who set them up, or to an admin who left in the spring.",
+        "Six weeks later the storefront adds a payment method. The order flow rejects it. Nobody is subscribed to that flow's alerts, so the error waits in the queue until month-end, when finance asks why a batch of orders never invoiced.",
+        "The build did its job on go-live day. The question after that is who owns the queue, the changes and the upgrades."
+      ]
+    },
+    {
+      "id": "what-support-includes",
+      "heading": "What does ongoing support for Celigo and NetSuite integrations include?",
+      "type": "prose",
+      "paragraphs": [
+        "It covers five jobs:",
+        "1. **Monitoring.** Someone is subscribed to flow error and connection alerts, and someone checks for failures that raise no alert, such as a sales order with no fulfillment after the warehouse should have shipped.",
+        "2. **Error queue.** Each error gets an owner and a cause, and gets retried only when a retry is safe.",
+        "3. **Change requests.** A new payment method, storefront, 3PL file format or EDI trading partner gets built in a non-production copy, tested and promoted.",
+        "4. **Upgrades.** Someone tracks platform changes that touch your flows and fixes them before the date arrives.",
+        "5. **Documentation.** Runbooks, mappings, credentials and environments stay current, so the next person can pick up the work.",
+        "Celigo gives you the tools for the first two. integrator.io checks for new and resolved errors every 15 minutes and emails subscribed users a summary, and subscriptions are set per environment, so a production subscription does not cover sandbox [^1](https://docs.celigo.com/hc/en-us/articles/8961419557019-Set-up-error-notifications). The tool sends the alert. It does not decide who reads it."
+      ]
+    },
+    {
+      "id": "in-house",
+      "heading": "What does running Celigo in-house require?",
+      "type": "prose",
+      "paragraphs": [
+        "In-house support works when four things are true:"
+      ],
+      "list": true,
+      "items": [
+        "A named person, usually a NetSuite admin or integration owner, has time set aside each week for the error queue.",
+        "That person has Manage access to the integrations and knows how to read a flow, a mapping and a connection.",
+        "Runbooks and mappings are current, including the custom logic someone wrote for a specific retailer or 3PL.",
+        "Someone covers the queue when that person is on vacation or leaves."
+      ],
+      "paragraphsAfter": [
+        "Celigo's error process is monitor, notify, organize, delegate, investigate, then retry or resolve [^2](https://docs.celigo.com/hc/en-us/articles/53099097276955-Error-management-overview). In-house teams run the same process. The risk is coverage: when one person holds the mappings in their head, the queue stops moving the week they are out."
+      ]
+    },
+    {
+      "id": "managed-partner",
+      "heading": "What does a managed services partner take on?",
+      "type": "prose",
+      "paragraphs": [
+        "A managed services partner takes on the monitoring, the error queue, change requests, upgrade readiness and documentation, while your team keeps the business decisions.",
+        "The split matters on retries. A connection error needs credentials fixed, a duplicate error needs a mapping corrected, and a missing value needs the source record fixed [^3](https://docs.celigo.com/hc/en-us/articles/16182564553371-Retry-or-resolve-flow-errors). A retry without the fix can post a record twice. Errors that need a business call, such as an unknown SKU or a price outside tolerance, still go to the person at your company who owns that call.",
+        "Changes follow the same pattern. The partner builds the change in a non-production copy, tests it with real records and promotes it with a way back. Celigo's integration lifecycle management supports this with clones, pulls, snapshots and reverts [^4](https://docs.celigo.com/hc/en-us/articles/5349100943003-Integration-lifecycle-management-ILM-overview).",
+        "At Buma, managed services follows a fixed-fee build or a [fixed-fee Celigo audit](/celigo-audit/) and is scoped separately. Ongoing support is optional. Every build ships with monitoring, runbooks and a trained team, so your team can run the flows in-house if it prefers. Details are on our [managed integration services](/managed-services/) page."
+      ]
+    },
+    {
+      "id": "how-the-work-divides",
+      "heading": "In-house, shared or managed: how the work divides",
+      "type": "failure-table",
+      "diagram": "path",
+      "diagramPlacement": "after-heading",
+      "headers": [
+        "Task",
+        "In-house",
+        "Shared",
+        "Managed services"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Subscribed to error and connection alerts",
+            "Your admin",
+            "Partner sets up; your team receives",
+            "Partner monitors and triages"
+          ]
+        },
+        {
+          "cells": [
+            "Investigate and fix errors",
+            "Your admin",
+            "Your admin fixes routine errors; partner takes complex ones",
+            "Partner finds the cause and fixes the mapping or record"
+          ]
+        },
+        {
+          "cells": [
+            "Business decisions on exceptions (unknown SKU, price tolerance)",
+            "Your team",
+            "Your team",
+            "Your team"
+          ]
+        },
+        {
+          "cells": [
+            "Change requests for new channels, 3PLs, trading partners",
+            "Your admin",
+            "Partner builds larger changes",
+            "Partner builds, tests, promotes"
+          ]
+        },
+        {
+          "cells": [
+            "Platform upgrade readiness",
+            "Your admin tracks dates",
+            "Partner flags dates; your team fixes",
+            "Partner checks flows against each change and fixes ahead of the date"
+          ]
+        },
+        {
+          "cells": [
+            "Runbooks and mappings",
+            "Your admin keeps current",
+            "Both",
+            "Partner keeps current; your team reviews"
+          ]
+        },
+        {
+          "cells": [
+            "Coverage when the owner is out",
+            "Needs a backup on staff",
+            "Partner is the backup for complex work",
+            "Partner covers"
+          ]
+        },
+        {
+          "cells": [
+            "Best fit",
+            "Named owner with time, stable stack",
+            "Small team, occasional complex change",
+            "Owner stretched thin, stack changing often"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "january-2027",
+      "heading": "Why do January 2027 deadlines change the answer?",
+      "type": "prose",
+      "diagram": "deadlines",
+      "paragraphs": [
+        "Several dated platform changes land in the first weeks of 2027, and each one adds work to whoever owns your integrations."
+      ],
+      "headers": [
+        "Date",
+        "Change",
+        "Source"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Jan 16, 2027",
+            "Shopify API version 2026-01 retires",
+            "Tray.ai API Deprecation Tracker [^8](https://tray.ai/blog/api-deprecation-tracker/), updated 12/11/2026"
+          ]
+        },
+        {
+          "cells": [
+            "Jan 31, 2027",
+            "Celigo's legacy SuiteScript-based Integrator (NetSuite Bundle 20038) is retired; its V1 and V2 flows stop running",
+            "Celigo: Migrate legacy SuiteScript framework flows [^5](https://docs.celigo.com/hc/en-us/articles/54251394106779-Migrate-your-legacy-SuiteScript-framework-V1-V2-flows-to-integrator-io)"
+          ]
+        },
+        {
+          "cells": [
+            "NetSuite 2027.1",
+            "Token-based authentication is deprecated in favor of OAuth 2.0, and no new SOAP integrations can be built",
+            "Celigo: Upcoming NetSuite platform changes [^6](https://docs.celigo.com/hc/en-us/articles/54916543775643-Upcoming-NetSuite-platform-changes); Oracle: SOAP Removal Plans FAQ [^7](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_2104046421.html)"
+          ]
+        },
+        {
+          "cells": [
+            "NetSuite 2028.2",
+            "SOAP web services are phased out",
+            "Same two sources [^6](https://docs.celigo.com/hc/en-us/articles/54916543775643-Upcoming-NetSuite-platform-changes) [^7](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_2104046421.html)"
+          ]
+        }
+      ],
+      "paragraphsAfter": [
+        "To install or update the integrator.io SuiteApp, you must be signed in to NetSuite as an administrator [^9](https://docs.celigo.com/hc/en-us/articles/360050643132-Install-and-use-the-integrator-io-SuiteApp). Confirm any SuiteApp deadline with Celigo before you plan around a date.",
+        "Celigo estimates 1 to 2 hours per simple legacy flow to move off Bundle 20038, and 1 to 2 days for flows with hooks, chained flows or real-time triggers. Celigo also warns never to run the legacy flow and the new integrator.io flow at the same time, because both create records in the destination system [^5](https://docs.celigo.com/hc/en-us/articles/54251394106779-Migrate-your-legacy-SuiteScript-framework-V1-V2-flows-to-integrator-io).",
+        "A team that handles the queue comfortably in a quiet month can fall behind when several of these land together. That is a reasonable time to check who owns each flow and whether the runbooks name them."
+      ]
+    },
+    {
+      "id": "how-do-you-decide",
+      "heading": "How do you decide?",
+      "type": "prose",
+      "paragraphs": [
+        "Five questions settle most of it:",
+        "1. Who is subscribed to production error alerts today, and did that person leave?",
+        "2. How many hours a week does the error queue take, and who covers it on vacation?",
+        "3. How many changes (channels, 3PLs, trading partners, payment methods) did your flows absorb in the last six months?",
+        "4. Which of your flows touch Bundle 20038, token-based authentication, SOAP or a retiring Shopify API version?",
+        "5. Could a new admin run your flows from the runbooks alone?",
+        "If the answers point to a named owner with time, current runbooks and a stable stack, stay in-house. If they point to an owner with no spare hours, undocumented mappings, or several platform changes landing at once, shared or managed support is worth comparing against the cost of the errors that wait until month-end.",
+        "Buma has shipped 500+ integration projects. If you want a second read on who should own your Celigo and NetSuite flows, [book a 30-minute call](/contact). We will walk through your flows, who sees the errors today, and whether the next step is an audit, a build, managed support, or staying in-house."
+      ]
+    }
+  ],
+  "faq": {
+    "id": "faq",
+    "heading": "Frequently asked questions",
+    "intro": "",
+    "items": [
+      {
+        "q": "Who can provide ongoing managed support for our Celigo and NetSuite integrations after go-live?",
+        "a": "A managed services partner such as Buma can. Buma monitors the flows, works the error queue, handles change requests, prepares for platform upgrades and keeps the documentation current. The service follows a fixed-fee build or audit and is scoped separately, so it stays optional."
+      },
+      {
+        "q": "Is managed services required after a Celigo implementation?",
+        "a": "No. A team with a named owner, time for the queue and current runbooks can run Celigo in-house. Managed support fits when that owner is stretched across other jobs or the stack is changing quickly."
+      },
+      {
+        "q": "Can a partner manage Celigo flows it did not build?",
+        "a": "Usually, after reading what is running: which flows exist, how errors are handled, what is documented and which environments are live. At Buma that review is the fixed-fee Celigo audit, which ends with a written picture before any support agreement."
+      },
+      {
+        "q": "What is shared support for Celigo integrations?",
+        "a": "Your team handles routine errors and daily checks, and a partner takes the complex fixes, larger change requests and upgrade preparation. It suits small teams that have an admin but no backup for difficult changes."
+      },
+      {
+        "q": "Does a managed services partner make business decisions on failed orders?",
+        "a": "No. Exceptions that need a business call, such as an unknown SKU or a price outside tolerance, go to the person at your company who owns that decision. The partner fixes technical causes and retries only when a retry is safe."
+      },
+      {
+        "q": "How do the January 2027 Celigo and NetSuite deadlines affect who supports our integrations?",
+        "a": "The Jan 31 retirement of legacy Bundle 20038 flows, the Jan 16 Shopify API 2026-01 retirement, and the NetSuite 2027.1 changes to token-based authentication add work in the same few weeks. Whoever owns the integrations needs time to inventory the affected flows, test changes in sandbox and cut over without running old and new flows together."
+      }
+    ]
+  },
+  "related": [
+    {
+      "href": "/managed-services/",
+      "title": "Managed integration services",
+      "blurb": "Optional ongoing support for Celigo and NetSuite flows after go-live."
+    },
+    {
+      "href": "/celigo-audit/",
+      "title": "Celigo audit",
+      "blurb": "A written picture of a live Celigo instance before any support agreement."
+    },
+    {
+      "href": "/choosing-a-celigo-partner/",
+      "title": "Choosing a Celigo partner",
+      "blurb": "A buyer's checklist, including who owns the flows after go-live."
+    }
+  ],
+  "cta": {
+    "heading": "Want a second read on who should own your flows?",
+    "body": "We will walk through your Celigo and NetSuite flows, who sees the errors today, and whether the next step is an audit, a build, managed support, or staying in-house.",
+    "button": "Book a 30-minute call",
+    "href": "/contact"
+  },
+  "sourcesNote": "Public Celigo, Oracle and Tray.ai pages were checked on Dec. 21, 2026. Vendors move dates; check the linked notice before you plan around one.",
+  "sources": [
+    {
+      "title": "Celigo Help Center, Set up error notifications (updated Nov. 23, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/8961419557019-Set-up-error-notifications"
+    },
+    {
+      "title": "Celigo Help Center, Error management overview (updated Dec. 18, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/53099097276955-Error-management-overview"
+    },
+    {
+      "title": "Celigo Help Center, Retry or resolve flow errors (updated Nov. 23, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/16182564553371-Retry-or-resolve-flow-errors"
+    },
+    {
+      "title": "Celigo Help Center, Integration lifecycle management (ILM) overview (updated Nov. 19, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/5349100943003-Integration-lifecycle-management-ILM-overview"
+    },
+    {
+      "title": "Celigo Help Center, Migrate your legacy SuiteScript framework (V1/V2) flows to integrator.io (updated Aug. 17, 2026; retirement Jan. 31, 2027)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/54251394106779-Migrate-your-legacy-SuiteScript-framework-V1-V2-flows-to-integrator-io"
+    },
+    {
+      "title": "Celigo Help Center, Upcoming NetSuite platform changes (updated Sep. 1, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/54916543775643-Upcoming-NetSuite-platform-changes"
+    },
+    {
+      "title": "Oracle NetSuite Help, SOAP Removal Plans FAQ",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_2104046421.html"
+    },
+    {
+      "title": "Tray.ai, API Deprecation Tracker (updated Dec. 11, 2026)",
+      "url": "https://tray.ai/blog/api-deprecation-tracker/"
+    },
+    {
+      "title": "Celigo Help Center, Install and use the integrator.io SuiteApp (updated Aug. 27, 2026)",
+      "url": "https://docs.celigo.com/hc/en-us/articles/360050643132-Install-and-use-the-integrator-io-SuiteApp"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 860" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Path of a failed order across in-house, shared and managed support</title>
+  <desc id="diagram-desc">A failed order raises an alert. The diagram shows who reads the alert, who fixes the cause, and who retries or holds the record under in-house, shared and managed support. Business decisions stay with your team in every model.</desc>
+  <rect width="390" height="860" fill="#F4F4F2"/>
+  <text x="20" y="32" font-size="11" letter-spacing="1.4" fill="#666">PATH OF A FAILED ORDER</text>
+  <text x="20" y="58" font-size="18" font-weight="700" fill="#21203F">Who reads, fixes, retries</text>
+
+  <g font-size="14" fill="#21203F">
+    <rect x="20" y="76" width="350" height="40" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <text x="34" y="101">1. Order flow error, then alert sent</text>
+    <rect x="20" y="124" width="350" height="40" fill="#21203F"/>
+    <text x="34" y="149" fill="#fff">2. Who reads the alert</text>
+    <rect x="20" y="172" width="350" height="40" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <text x="34" y="197">3. Fix the cause, then retry or hold</text>
+  </g>
+
+  <g font-size="13" fill="#21203F">
+    <rect x="20" y="232" width="350" height="180" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <rect x="20" y="232" width="350" height="36" fill="#21203F"/>
+    <text x="34" y="256" fill="#fff" font-size="15" font-weight="700">In-house</text>
+    <text x="34" y="292">Reads: your admin, if subscribed</text>
+    <text x="34" y="316">Fixes: your admin</text>
+    <text x="34" y="340">Retry: only when a retry is safe</text>
+    <text x="34" y="372" fill="#444">Needs a backup when that person is out.</text>
+
+    <rect x="20" y="428" width="350" height="180" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <rect x="20" y="428" width="350" height="36" fill="#3F3F46"/>
+    <text x="34" y="452" fill="#fff" font-size="15" font-weight="700">Shared</text>
+    <text x="34" y="488">Reads: your team receives the alert</text>
+    <text x="34" y="512">Fixes: admin for routine errors,</text>
+    <text x="34" y="532">partner for complex ones</text>
+    <text x="34" y="556">Retry: whoever fixed the cause</text>
+    <text x="34" y="584" fill="#444">Business exceptions still go to your team.</text>
+
+    <rect x="20" y="624" width="350" height="180" fill="#fff" stroke="#21203F" stroke-width="1.5"/>
+    <rect x="20" y="624" width="350" height="36" fill="#21203F"/>
+    <text x="34" y="648" fill="#fff" font-size="15" font-weight="700">Managed</text>
+    <text x="34" y="684">Reads: partner monitors and triages</text>
+    <text x="34" y="708">Fixes: partner finds the cause</text>
+    <text x="34" y="728">and repairs the mapping or record</text>
+    <text x="34" y="752">Retry: partner, only when safe</text>
+    <text x="34" y="780" fill="#444">Unknown SKU and price calls stay with your team.</text>
+  </g>
+  <text x="20" y="832" font-size="12" fill="#666">Business decisions stay with your team</text>
+  <text x="20" y="848" font-size="12" fill="#666">in every model.</text>
+</svg>
