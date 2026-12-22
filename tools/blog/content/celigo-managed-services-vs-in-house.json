@@ -245,7 +245,8 @@
       "paragraphsAfter": [
         "To install or update the integrator.io SuiteApp, you must be signed in to NetSuite as an administrator [^9](https://docs.celigo.com/hc/en-us/articles/360050643132-Install-and-use-the-integrator-io-SuiteApp). Confirm any SuiteApp deadline with Celigo before you plan around a date.",
         "Celigo estimates 1 to 2 hours per simple legacy flow to move off Bundle 20038, and 1 to 2 days for flows with hooks, chained flows or real-time triggers. Celigo also warns never to run the legacy flow and the new integrator.io flow at the same time, because both create records in the destination system [^5](https://docs.celigo.com/hc/en-us/articles/54251394106779-Migrate-your-legacy-SuiteScript-framework-V1-V2-flows-to-integrator-io).",
-        "A team that handles the queue comfortably in a quiet month can fall behind when several of these land together. That is a reasonable time to check who owns each flow and whether the runbooks name them."
+        "A team that handles the queue comfortably in a quiet month can fall behind when several of these land together. That is a reasonable time to check who owns each flow and whether the runbooks name them.",
+        "If any of those dates touch your Celigo or NetSuite flows, the inventory and cutover steps are on our [NetSuite and Celigo 2027 migration](/netsuite-migration-2027/) page."
       ]
     },
     {
