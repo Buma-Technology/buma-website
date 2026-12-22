@@ -52,7 +52,6 @@
     "web design agency",
     "guest post",
     "we can rank your website",
-    "white label",
     "boost your traffic"
   ];
 
