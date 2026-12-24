@@ -20,6 +20,14 @@
   sequencing so orders keep shipping while you switch 3PLs.
 - [NetSuite ERP](https://bumatechnology.com/netsuite-integration/): NetSuite as the system of
   record — order sync, revenue recognition, subsidiary mapping, audit-ready flows.
+- [NetSuite and Celigo 2027 Migration](https://bumatechnology.com/netsuite-migration-2027/):
+  Inventory the Celigo SuiteApp, legacy Bundle 20038 flows and NetSuite 2027.1 SOAP, TBA
+  and NLAuth changes, then migrate each flow before its cutoff.
+- [NetSuite Order Exceptions](https://bumatechnology.com/order-to-cash/): Shopify sync errors,
+  EDI 856 chargebacks, and 3PL fulfillments that will not post, fixed at the flow.
+- [EDI Trading Partner Onboarding](https://bumatechnology.com/edi-onboarding/): Onboard retail
+  EDI trading partners on Celigo and NetSuite so the 850 becomes a NetSuite sales order,
+  the 856 is built from what the warehouse shipped, and the 810 follows.
 - [AI Automation](https://bumatechnology.com/ai-automation/): AI agents for invoice parsing,
   cash application, email classification, and order-exception resolution.
 - [Operational Dashboards](https://bumatechnology.com/dashboards/): Real-time, action-oriented
@@ -36,6 +44,20 @@
 - [Shopify to NetSuite Sync Errors](https://bumatechnology.com/shopify-netsuite-sync-errors/):
   Shopify orders missing, duplicated or failing in NetSuite with Celigo. Common error
   messages, the likely cause and the fix, sourced to Celigo Help Center.
+- [Blog](https://bumatechnology.com/blog/): Field notes on broken flows. Practical write-ups
+  of the handoffs that stall ecommerce and order-to-cash.
+- [EDI chargebacks on NetSuite](https://bumatechnology.com/blog/edi-chargebacks-sps-vs-celigo-b2b-manager/):
+  Where retailer EDI quietly costs NetSuite brands money: late ASNs, 810 mismatches,
+  missing 855s, deductions nobody disputes. Then SPS vs Celigo B2B Manager.
+- [NetSuite EDI on Celigo](https://bumatechnology.com/blog/netsuite-edi-celigo-order-to-cash-breaks/):
+  Retailer EDI landing in NetSuite wrong: bad item codes, ship-to mismatches, late ASNs,
+  short-paid invoices. Eight places the flow breaks and the fix for each.
+- [Shopify to NetSuite order sync](https://bumatechnology.com/blog/celigo-shopify-order-import-failures/):
+  Shopify orders landing in NetSuite with wrong totals, missing lines or duplicate
+  customers: seven places the Celigo import breaks, and the fix for each.
+- [NetSuite order-to-cash integration issues](https://bumatechnology.com/blog/netsuite-order-to-cash-failure-points/):
+  The order reached NetSuite, but order-to-cash still breaks. Seven places Celigo and
+  NetSuite order flows fail after sync, how to diagnose them, and how to fix them.
 
 ## Work
 
